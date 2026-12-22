@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import dev.frostbound.escalation.Config;
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.RewardCommands;
 import dev.frostbound.escalation.item.ModItems;
 import dev.frostbound.escalation.mob.MobScaling;
 import dev.frostbound.escalation.weather.Blizzard;
@@ -46,6 +47,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -142,9 +144,12 @@ public final class FrostNight {
         if (victory) {
             int cores = Config.CORES_PER_PLAYER.get();
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                if (participants.contains(player.getUUID()) && player.isAlive() && cores > 0) {
-                    ItemStack stack = new ItemStack(ModItems.FROST_CORE.get(), cores);
-                    if (!player.getInventory().add(stack)) player.drop(stack, false);
+                if (participants.contains(player.getUUID()) && player.isAlive()) {
+                    if (cores > 0) {
+                        ItemStack stack = new ItemStack(ModItems.FROST_CORE.get(), cores);
+                        if (!player.getInventory().add(stack)) player.drop(stack, false);
+                    }
+                    RewardCommands.run(player, Config.NIGHT_SURVIVED_COMMANDS.get());
                 }
                 title(player, Component.translatable("title.frostescalation.night_survived").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
                         participants.contains(player.getUUID())
@@ -279,6 +284,14 @@ public final class FrostNight {
         if (event.getEntity().level() instanceof ServerLevel level && WorldDays.get(level.getServer()).nightActive()) {
             event.setProblem(Player.BedSleepingProblem.OTHER_PROBLEM);
             event.getEntity().displayClientMessage(Component.translatable("message.frostescalation.no_sleep").withStyle(ChatFormatting.RED), true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onHeraldDeath(LivingDeathEvent event) {
+        if (event.getEntity().getPersistentData().getBoolean(HERALD_TAG)
+                && event.getSource().getEntity() instanceof ServerPlayer killer) {
+            RewardCommands.run(killer, Config.HERALD_KILL_COMMANDS.get());
         }
     }
 

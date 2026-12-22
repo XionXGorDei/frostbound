@@ -10,3 +10,4 @@ mods/*/build/
 mods/*/.gradle/
 mods/*/run/
 mods/*/repo/
+server2/

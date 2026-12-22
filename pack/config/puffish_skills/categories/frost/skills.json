@@ -1,0 +1,63 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "f_root",
+    "root": true
+  },
+  "b0_1": {
+    "x": 25,
+    "y": -25,
+    "definition": "f_reflect"
+  },
+  "b0_2": {
+    "x": 51,
+    "y": -51,
+    "definition": "f_steal"
+  },
+  "b0_3": {
+    "x": 76,
+    "y": -76,
+    "definition": "f_reflect"
+  },
+  "b0_4": {
+    "x": 102,
+    "y": -102,
+    "definition": "f_key"
+  },
+  "b1_1": {
+    "x": 0,
+    "y": 36,
+    "definition": "f_stealth"
+  },
+  "b1_2": {
+    "x": 0,
+    "y": 72,
+    "definition": "f_shred"
+  },
+  "b1_3": {
+    "x": 0,
+    "y": 108,
+    "definition": "f_damp"
+  },
+  "b1_4": {
+    "x": 0,
+    "y": 144,
+    "definition": "f_shred"
+  },
+  "b2_1": {
+    "x": -34,
+    "y": -12,
+    "definition": "f_damp"
+  },
+  "b2_2": {
+    "x": -68,
+    "y": -25,
+    "definition": "f_steal"
+  },
+  "b2_3": {
+    "x": -101,
+    "y": -37,
+    "definition": "f_stealth"
+  }
+}

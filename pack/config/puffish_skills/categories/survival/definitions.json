@@ -1,0 +1,362 @@
+{
+  "s_damp": {
+    "title": {
+      "text": "Морозостойкость"
+    },
+    "description": {
+      "text": "Замерзаешь на 6% медленнее."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_dampening",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "s_eat": {
+    "title": {
+      "text": "Быстрый перекус"
+    },
+    "description": {
+      "text": "Ешь и пьёшь на 15% быстрее."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bread"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:consuming_speed",
+          "value": 0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "s_fall": {
+    "title": {
+      "text": "Мягкий снег"
+    },
+    "description": {
+      "text": "Урон от падения −10%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:snow_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "s_heal": {
+    "title": {
+      "text": "Живучесть"
+    },
+    "description": {
+      "text": "Любое лечение +8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "s_hp": {
+    "title": {
+      "text": "Крепкое здоровье"
+    },
+    "description": {
+      "text": "+1 сердце."
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:health_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "s_key_cold": {
+    "title": {
+      "text": "Дитя зимы"
+    },
+    "description": {
+      "text": "Замерзаешь на 20% медленнее, урон от холода −15%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blue_ice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_dampening",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "s_key_life": {
+    "title": {
+      "text": "Второе дыхание"
+    },
+    "description": {
+      "text": "+2 сердца, лечение +20%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:totem_of_undying"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.2,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "s_key_walk": {
+    "title": {
+      "text": "Следопыт"
+    },
+    "description": {
+      "text": "Скорость +8%, урон от падения −25%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_boots"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "s_regen": {
+    "title": {
+      "text": "Быстрое восстановление"
+    },
+    "description": {
+      "text": "Естественная регенерация +10%."
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:regeneration"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ]
+  },
+  "s_res": {
+    "title": {
+      "text": "Толстая кожа"
+    },
+    "description": {
+      "text": "Урон от холода −8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_hide"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_resistance",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "s_root": {
+    "title": {
+      "text": "Закалка"
+    },
+    "description": {
+      "text": "Холод пробирает чуть медленнее."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:snowball"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_dampening",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

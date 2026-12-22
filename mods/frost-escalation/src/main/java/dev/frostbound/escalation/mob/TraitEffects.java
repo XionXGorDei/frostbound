@@ -3,10 +3,12 @@ package dev.frostbound.escalation.mob;
 import java.util.EnumSet;
 
 import dev.frostbound.escalation.Config;
+import dev.frostbound.escalation.RewardCommands;
 import dev.frostbound.escalation.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -64,7 +66,13 @@ public final class TraitEffects {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
-        if (!(dead.level() instanceof ServerLevel level) || !Trait.has(dead, Trait.EXPLOSIVE)) return;
+        if (!(dead.level() instanceof ServerLevel level)) return;
+        EnumSet<Trait> traits = Trait.of(dead);
+        if (traits.isEmpty()) return;
+        if (event.getSource().getEntity() instanceof ServerPlayer killer) {
+            RewardCommands.run(killer, Config.ELITE_KILL_COMMANDS.get());
+        }
+        if (!traits.contains(Trait.EXPLOSIVE)) return;
         // Explosive: frost burst that hurts and freezes nearby players, never breaks blocks.
         level.sendParticles(ParticleTypes.SNOWFLAKE, dead.getX(), dead.getY() + 1, dead.getZ(), 80, 1.5, 1, 1.5, 0.15);
         level.playSound(null, dead.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.5f, 0.5f);

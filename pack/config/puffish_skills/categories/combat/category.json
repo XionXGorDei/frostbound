@@ -1,0 +1,17 @@
+{
+  "title": {
+    "text": "⚔ Бой"
+  },
+  "description": {
+    "text": "Опыт: убийства мобов (элиты дают втрое больше). Роль выбирается один раз."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true
+}

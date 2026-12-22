@@ -1,0 +1,16 @@
+{
+  "title": {
+    "text": "⚙ Промышленник"
+  },
+  "description": {
+    "text": "Опыт: добыча камня и руд."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_pickaxe"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true
+}

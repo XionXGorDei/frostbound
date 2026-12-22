@@ -1,0 +1,230 @@
+{
+  "f_damp": {
+    "title": {
+      "text": "Внутренний лёд"
+    },
+    "description": {
+      "text": "Замерзаешь на 8% медленнее."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_dampening",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "f_key": {
+    "title": {
+      "text": "Повелитель стужи"
+    },
+    "description": {
+      "text": "Урон от холода −40%, замерзаешь на 25% медленнее, урон по тебе −5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "frostescalation:frost_core"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_resistance",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_dampening",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 4,
+    "required_spent_points": 10
+  },
+  "f_reflect": {
+    "title": {
+      "text": "Ледяная корка"
+    },
+    "description": {
+      "text": "Отражаешь 4% полученного урона."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:packed_ice"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "f_root": {
+    "title": {
+      "text": "Ледяное сердце"
+    },
+    "description": {
+      "text": "Урон от холода −10%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "frostescalation:frost_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "cold_sweat:cold_resistance",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "f_shred": {
+    "title": {
+      "text": "Морозный укус"
+    },
+    "description": {
+      "text": "Пробивание брони +5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:prismarine_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "f_steal": {
+    "title": {
+      "text": "Холодная жажда"
+    },
+    "description": {
+      "text": "Вампиризм +2%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:life_steal",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "f_stealth": {
+    "title": {
+      "text": "Метельный призрак"
+    },
+    "description": {
+      "text": "Мобы замечают тебя позже (скрытность +10%)."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:white_wool"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  }
+}

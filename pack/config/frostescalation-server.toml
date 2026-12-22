@@ -173,3 +173,10 @@
 	# Default: 1
 	# Range: 0 ~ 64
 	coresPerPlayer = 1
+
+#Commands run as the server for rewards; {player} is replaced with the player name.
+#Used to feed the Pufferfish's Skills tree "Frost soul" (puffish_skills:frost). Failing commands are ignored.
+[rewardCommands]
+	eliteKill = ["puffish_skills experience add {player} puffish_skills:frost 25"]
+	heraldKill = ["puffish_skills experience add {player} puffish_skills:frost 150"]
+	nightSurvived = ["puffish_skills experience add {player} puffish_skills:frost 100"]

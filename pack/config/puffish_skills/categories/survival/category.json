@@ -1,0 +1,16 @@
+{
+  "title": {
+    "text": "❄ Выживание"
+  },
+  "description": {
+    "text": "Опыт: еда, полученный урон, пройденный путь."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:campfire"
+    }
+  },
+  "background": "minecraft:textures/block/snow.png",
+  "unlocked_by_default": true
+}

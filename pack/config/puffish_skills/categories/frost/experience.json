@@ -1,0 +1,9 @@
+{
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(50 + level * 25, 400)"
+    }
+  },
+  "sources": []
+}

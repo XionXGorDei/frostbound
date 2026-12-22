@@ -1,0 +1,110 @@
+{
+  "b0_0": {
+    "x": 0,
+    "y": -36,
+    "definition": "c_root_berserk",
+    "root": true
+  },
+  "b0_1": {
+    "x": 0,
+    "y": -72,
+    "definition": "c_melee"
+  },
+  "b0_2": {
+    "x": 0,
+    "y": -108,
+    "definition": "c_aspeed"
+  },
+  "b0_3": {
+    "x": 0,
+    "y": -144,
+    "definition": "c_melee"
+  },
+  "b0_4": {
+    "x": 0,
+    "y": -180,
+    "definition": "c_lifesteal"
+  },
+  "b0_5": {
+    "x": 0,
+    "y": -216,
+    "definition": "c_aspeed"
+  },
+  "b0_6": {
+    "x": 0,
+    "y": -252,
+    "definition": "c_key_berserk"
+  },
+  "b1_0": {
+    "x": 31,
+    "y": 18,
+    "definition": "c_root_guard",
+    "root": true
+  },
+  "b1_1": {
+    "x": 62,
+    "y": 36,
+    "definition": "c_armor"
+  },
+  "b1_2": {
+    "x": 94,
+    "y": 54,
+    "definition": "c_resist"
+  },
+  "b1_3": {
+    "x": 125,
+    "y": 72,
+    "definition": "c_hp"
+  },
+  "b1_4": {
+    "x": 156,
+    "y": 90,
+    "definition": "c_kb"
+  },
+  "b1_5": {
+    "x": 187,
+    "y": 108,
+    "definition": "c_resist"
+  },
+  "b1_6": {
+    "x": 218,
+    "y": 126,
+    "definition": "c_key_guard"
+  },
+  "b2_0": {
+    "x": -31,
+    "y": 18,
+    "definition": "c_root_ranger",
+    "root": true
+  },
+  "b2_1": {
+    "x": -62,
+    "y": 36,
+    "definition": "c_ranged"
+  },
+  "b2_2": {
+    "x": -94,
+    "y": 54,
+    "definition": "c_bowspeed"
+  },
+  "b2_3": {
+    "x": -125,
+    "y": 72,
+    "definition": "c_speed"
+  },
+  "b2_4": {
+    "x": -156,
+    "y": 90,
+    "definition": "c_ranged"
+  },
+  "b2_5": {
+    "x": -187,
+    "y": 108,
+    "definition": "c_bowspeed"
+  },
+  "b2_6": {
+    "x": -218,
+    "y": 126,
+    "definition": "c_key_ranger"
+  }
+}

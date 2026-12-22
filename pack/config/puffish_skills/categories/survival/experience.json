@@ -1,0 +1,92 @@
+{
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(25 + level * 10, 250)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:eat_food",
+      "data": {
+        "variables": {
+          "nutrition": {
+            "operations": [
+              {
+                "type": "get_eaten_item_stack"
+              },
+              {
+                "type": "get_item"
+              },
+              {
+                "type": "get_nutrition"
+              }
+            ]
+          }
+        },
+        "experience": "nutrition"
+      }
+    },
+    {
+      "type": "puffish_skills:take_damage",
+      "data": {
+        "variables": {
+          "damage": {
+            "operations": [
+              {
+                "type": "get_taken_damage"
+              }
+            ]
+          }
+        },
+        "experience": "min(damage, 10)"
+      }
+    },
+    {
+      "type": "puffish_skills:increase_stat",
+      "data": {
+        "variables": {
+          "amount": {
+            "operations": [
+              {
+                "type": "get_increase_amount"
+              }
+            ]
+          },
+          "walk": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.walk_one_cm"
+                }
+              }
+            ]
+          },
+          "sprint": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.sprint_one_cm"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "walk | sprint",
+            "expression": "amount / 1500"
+          }
+        ]
+      }
+    }
+  ]
+}

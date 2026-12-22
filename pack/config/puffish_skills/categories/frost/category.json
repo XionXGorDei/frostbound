@@ -1,0 +1,16 @@
+{
+  "title": {
+    "text": "✦ Ледяная душа"
+  },
+  "description": {
+    "text": "Опыт: убийство элит (25), Вестника мороза (150), пережитая Ледяная ночь (100)."
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "frostescalation:frost_core"
+    }
+  },
+  "background": "minecraft:textures/block/blue_ice.png",
+  "unlocked_by_default": true
+}

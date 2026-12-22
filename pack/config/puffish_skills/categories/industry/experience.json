@@ -1,0 +1,53 @@
+{
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(40 + level * 15, 350)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:mine_block",
+      "data": {
+        "variables": {
+          "stone": {
+            "operations": [
+              {
+                "type": "get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:base_stone_overworld"
+                }
+              }
+            ]
+          },
+          "ore": {
+            "operations": [
+              {
+                "type": "get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "ore",
+            "expression": "10"
+          },
+          {
+            "condition": "stone & !ore",
+            "expression": "1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -65,6 +65,10 @@ public final class Config {
     public static final ModConfigSpec.IntValue HERALD_CORES;
     public static final ModConfigSpec.IntValue CORES_PER_PLAYER;
 
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ELITE_KILL_COMMANDS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HERALD_KILL_COMMANDS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> NIGHT_SURVIVED_COMMANDS;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -162,6 +166,16 @@ public final class Config {
                 .defineInRange("heraldCores", 2, 0, 64);
         CORES_PER_PLAYER = b.comment("Frost Cores given to every participant who survives the night")
                 .defineInRange("coresPerPlayer", 1, 0, 64);
+        b.pop();
+
+        b.comment("Commands run as the server for rewards; {player} is replaced with the player name.",
+                "Used to feed the Pufferfish's Skills tree \"Frost soul\" (puffish_skills:frost). Failing commands are ignored.").push("rewardCommands");
+        ELITE_KILL_COMMANDS = b.defineListAllowEmpty("eliteKill",
+                List.of("puffish_skills experience add {player} puffish_skills:frost 25"), () -> "", o -> o instanceof String);
+        HERALD_KILL_COMMANDS = b.defineListAllowEmpty("heraldKill",
+                List.of("puffish_skills experience add {player} puffish_skills:frost 150"), () -> "", o -> o instanceof String);
+        NIGHT_SURVIVED_COMMANDS = b.defineListAllowEmpty("nightSurvived",
+                List.of("puffish_skills experience add {player} puffish_skills:frost 100"), () -> "", o -> o instanceof String);
         b.pop();
 
         SPEC = b.build();

@@ -1,0 +1,98 @@
+{
+  "root": {
+    "x": 0,
+    "y": 0,
+    "definition": "s_root",
+    "root": true
+  },
+  "b0_1": {
+    "x": 0,
+    "y": -36,
+    "definition": "s_damp"
+  },
+  "b0_2": {
+    "x": 0,
+    "y": -72,
+    "definition": "s_res"
+  },
+  "b0_3": {
+    "x": 0,
+    "y": -108,
+    "definition": "s_damp"
+  },
+  "b0_4": {
+    "x": 0,
+    "y": -144,
+    "definition": "s_res"
+  },
+  "b0_5": {
+    "x": 0,
+    "y": -180,
+    "definition": "s_damp"
+  },
+  "b0_6": {
+    "x": 0,
+    "y": -216,
+    "definition": "s_key_cold"
+  },
+  "b1_1": {
+    "x": 31,
+    "y": 18,
+    "definition": "s_hp"
+  },
+  "b1_2": {
+    "x": 62,
+    "y": 36,
+    "definition": "s_regen"
+  },
+  "b1_3": {
+    "x": 94,
+    "y": 54,
+    "definition": "s_hp"
+  },
+  "b1_4": {
+    "x": 125,
+    "y": 72,
+    "definition": "s_heal"
+  },
+  "b1_5": {
+    "x": 156,
+    "y": 90,
+    "definition": "s_hp"
+  },
+  "b1_6": {
+    "x": 187,
+    "y": 108,
+    "definition": "s_key_life"
+  },
+  "b2_1": {
+    "x": -31,
+    "y": 18,
+    "definition": "s_eat"
+  },
+  "b2_2": {
+    "x": -62,
+    "y": 36,
+    "definition": "s_fall"
+  },
+  "b2_3": {
+    "x": -94,
+    "y": 54,
+    "definition": "s_eat"
+  },
+  "b2_4": {
+    "x": -125,
+    "y": 72,
+    "definition": "s_fall"
+  },
+  "b2_5": {
+    "x": -156,
+    "y": 90,
+    "definition": "s_regen"
+  },
+  "b2_6": {
+    "x": -187,
+    "y": 108,
+    "definition": "s_key_walk"
+  }
+}
