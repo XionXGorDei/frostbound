@@ -9,7 +9,21 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$baseUrl = $ManifestUrl.Substring(0, $ManifestUrl.LastIndexOf('/') + 1) -replace 'dist/$', ''
+# Streamed download with timeouts: WebClient has none and can hang forever on a stalled CDN.
+function Get-Remote([string]$url, [string]$outFile) {
+    $req = [Net.HttpWebRequest]::Create($url)
+    $req.Timeout = 30000
+    $req.ReadWriteTimeout = 60000
+    $req.UserAgent = 'Frostbound-Updater'
+    $resp = $req.GetResponse()
+    try {
+        $in = $resp.GetResponseStream()
+        $out = [IO.File]::Create($outFile)
+        try { $in.CopyTo($out) } finally { $out.Dispose(); $in.Dispose() }
+    } finally { $resp.Dispose() }
+}
+
+$baseUrl =$ManifestUrl.Substring(0, $ManifestUrl.LastIndexOf('/') + 1) -replace 'dist/$', ''
 $stateFile = Join-Path $GameDir '.frostbound-state.json'
 
 Write-Host "Frostbound: загружаю список файлов..." -ForegroundColor Cyan
@@ -42,18 +56,21 @@ foreach ($f in $wanted) {
     if ($url -notmatch '^https?://') { $url = $baseUrl + $url }
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest)) | Out-Null
     Write-Host ("  [{0}/{1}] {2}" -f $i, $wanted.Count, $f.path)
-    $tmp = [IO.Path]::GetTempFileName()
-    try {
-        (New-Object Net.WebClient).DownloadFile($url, $tmp)
-        if ((Get-FileHash -LiteralPath $tmp -Algorithm $f.hashAlgo).Hash -ne $f.hash.ToUpper()) { throw "хэш не совпал" }
-        if ([IO.File]::Exists($dest)) { [IO.File]::Delete($dest) }
-        [IO.File]::Move($tmp, $dest)
-        $downloaded++
-    } catch {
-        Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-        Write-Host "    ОШИБКА: $($_.Exception.Message)" -ForegroundColor Red
-        $failed++
+    $ok = $false
+    for ($try = 1; $try -le 3 -and -not $ok; $try++) {
+        $tmp = [IO.Path]::GetTempFileName()
+        try {
+            Get-Remote $url $tmp
+            if ((Get-FileHash -LiteralPath $tmp -Algorithm $f.hashAlgo).Hash -ne $f.hash.ToUpper()) { throw "хэш не совпал" }
+            if ([IO.File]::Exists($dest)) { [IO.File]::Delete($dest) }
+            [IO.File]::Move($tmp, $dest)
+            $ok = $true
+        } catch {
+            Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+            Write-Host "    попытка $try не удалась: $($_.Exception.Message)" -ForegroundColor Yellow
+        }
     }
+    if ($ok) { $downloaded++ } else { Write-Host "    ОШИБКА: не скачался $($f.path)" -ForegroundColor Red; $failed++ }
 }
 
 [IO.File]::WriteAllText($stateFile, (ConvertTo-Json -InputObject @($wanted | ForEach-Object { $_.path })))
