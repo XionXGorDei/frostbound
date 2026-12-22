@@ -85,3 +85,36 @@
 	# Default: 120
 	# Range: 0 ~ 1000
 	icyFreezeTicks = 120
+
+#Daytime blizzards
+[blizzard]
+	#First epoch (0..4) in which blizzards start on their own
+	# Default: 2
+	# Range: 0 ~ 4
+	minEpoch = 2
+	#Expected number of blizzards per day once allowed
+	# Default: 0.5
+	# Range: 0.0 ~ 10.0
+	chancePerDay = 0.5
+	# Default: 150
+	# Range: 10 ~ 3600
+	minDurationSeconds = 150
+	# Default: 360
+	# Range: 10 ~ 3600
+	maxDurationSeconds = 360
+	#Frost overlay on players outdoors, in freeze ticks (140+ deals freeze damage)
+	# Default: 100
+	# Range: 0 ~ 300
+	frostCap = 100
+	#Ticks between extra mob spawns around each outdoor player
+	# Default: 200
+	# Range: 20 ~ 12000
+	spawnIntervalTicks = 200
+	# Default: 2
+	# Range: 0 ~ 20
+	spawnCount = 2
+	#No extra spawns if this many monsters are already within 48 blocks
+	# Default: 20
+	# Range: 0 ~ 200
+	nearbyMobLimit = 20
+	mobs = ["minecraft:stray", "minecraft:stray", "minecraft:zombie", "minecraft:skeleton"]

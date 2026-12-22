@@ -12,6 +12,7 @@ public class WorldDays extends SavedData {
 
     private long onlineTicks;
     private Epoch lastAnnouncedEpoch = Epoch.FIRST_SNOW;
+    private int blizzardTicks;
 
     public static WorldDays get(MinecraftServer server) {
         return server.overworld().getDataStorage()
@@ -23,6 +24,7 @@ public class WorldDays extends SavedData {
         data.onlineTicks = tag.getLong("onlineTicks");
         int epoch = tag.getInt("lastEpoch");
         data.lastAnnouncedEpoch = Epoch.values()[Math.min(Math.max(epoch, 0), Epoch.values().length - 1)];
+        data.blizzardTicks = tag.getInt("blizzardTicks");
         return data;
     }
 
@@ -30,6 +32,7 @@ public class WorldDays extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putLong("onlineTicks", onlineTicks);
         tag.putInt("lastEpoch", lastAnnouncedEpoch.ordinal());
+        tag.putInt("blizzardTicks", blizzardTicks);
         return tag;
     }
 
@@ -54,6 +57,19 @@ public class WorldDays extends SavedData {
 
     public void setDay(long day) {
         onlineTicks = day * Config.TICKS_PER_DAY.get();
+        setDirty();
+    }
+
+    public int blizzardTicks() {
+        return blizzardTicks;
+    }
+
+    public boolean blizzardActive() {
+        return blizzardTicks > 0;
+    }
+
+    public void setBlizzardTicks(int ticks) {
+        blizzardTicks = Math.max(ticks, 0);
         setDirty();
     }
 

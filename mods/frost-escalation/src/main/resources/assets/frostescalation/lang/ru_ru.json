@@ -21,5 +21,11 @@
   "hud.frostescalation.day": "День %s",
   "command.frostescalation.info": "❄ День %s · %s · шанс элиты %s%%",
   "command.frostescalation.day_set": "День мира установлен: %s",
-  "frostescalation.configuration.hudEnabled": "Показывать HUD"
+  "frostescalation.configuration.hudEnabled": "Показывать HUD",
+  "message.frostescalation.blizzard_start": "❄ Надвигается метель! Укройтесь — снаружи ничего не видно, а мобы выходят даже днём.",
+  "message.frostescalation.blizzard_end": "Метель стихает.",
+  "hud.frostescalation.blizzard": "Метель",
+  "command.frostescalation.blizzard_started": "Метель запущена на %s сек.",
+  "command.frostescalation.elite_spawned": "Призвана элита: %s",
+  "command.frostescalation.not_a_mob": "Это не моб"
 }

@@ -8,6 +8,7 @@ public final class ClientState {
     public static long day;
     public static int epoch;
     public static float dayProgress;
+    public static boolean blizzard;
 
     private ClientState() {}
 
@@ -16,5 +17,6 @@ public final class ClientState {
         day = payload.day();
         epoch = payload.epoch();
         dayProgress = payload.dayProgress();
+        blizzard = payload.blizzard();
     }
 }

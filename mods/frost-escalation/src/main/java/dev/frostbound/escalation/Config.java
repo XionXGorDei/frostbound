@@ -37,6 +37,16 @@ public final class Config {
     public static final ModConfigSpec.DoubleValue ELITE_SHARD_CHANCE;
     public static final ModConfigSpec.IntValue ICY_FREEZE_TICKS;
 
+    public static final ModConfigSpec.IntValue BLIZZARD_MIN_EPOCH;
+    public static final ModConfigSpec.DoubleValue BLIZZARD_CHANCE_PER_DAY;
+    public static final ModConfigSpec.IntValue BLIZZARD_MIN_SECONDS;
+    public static final ModConfigSpec.IntValue BLIZZARD_MAX_SECONDS;
+    public static final ModConfigSpec.IntValue BLIZZARD_FROST_CAP;
+    public static final ModConfigSpec.IntValue BLIZZARD_SPAWN_INTERVAL;
+    public static final ModConfigSpec.IntValue BLIZZARD_SPAWN_COUNT;
+    public static final ModConfigSpec.IntValue BLIZZARD_MOB_LIMIT;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> BLIZZARD_MOBS;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -82,6 +92,24 @@ public final class Config {
                 .defineInRange("shardChance", 0.25, 0, 1);
         ICY_FREEZE_TICKS = b.comment("Freeze ticks added by an Icy hit (140 = fully frozen)")
                 .defineInRange("icyFreezeTicks", 120, 0, 1000);
+        b.pop();
+
+        b.comment("Daytime blizzards").push("blizzard");
+        BLIZZARD_MIN_EPOCH = b.comment("First epoch (0..4) in which blizzards start on their own")
+                .defineInRange("minEpoch", 2, 0, 4);
+        BLIZZARD_CHANCE_PER_DAY = b.comment("Expected number of blizzards per day once allowed")
+                .defineInRange("chancePerDay", 0.5, 0, 10);
+        BLIZZARD_MIN_SECONDS = b.defineInRange("minDurationSeconds", 150, 10, 3600);
+        BLIZZARD_MAX_SECONDS = b.defineInRange("maxDurationSeconds", 360, 10, 3600);
+        BLIZZARD_FROST_CAP = b.comment("Frost overlay on players outdoors, in freeze ticks (140+ deals freeze damage)")
+                .defineInRange("frostCap", 100, 0, 300);
+        BLIZZARD_SPAWN_INTERVAL = b.comment("Ticks between extra mob spawns around each outdoor player")
+                .defineInRange("spawnIntervalTicks", 200, 20, 12000);
+        BLIZZARD_SPAWN_COUNT = b.defineInRange("spawnCount", 2, 0, 20);
+        BLIZZARD_MOB_LIMIT = b.comment("No extra spawns if this many monsters are already within 48 blocks")
+                .defineInRange("nearbyMobLimit", 20, 0, 200);
+        BLIZZARD_MOBS = b.defineList("mobs", List.of("minecraft:stray", "minecraft:stray", "minecraft:zombie", "minecraft:skeleton"),
+                () -> "minecraft:stray", o -> o instanceof String);
         b.pop();
 
         SPEC = b.build();

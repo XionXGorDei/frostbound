@@ -6,16 +6,23 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FogType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Client-only wiring: HUD layer and client config. Only loaded on the physical client. */
+/** Client-only wiring: HUD layer, blizzard fog and client config. Only loaded on the physical client. */
 public final class ClientSetup {
     private static final ModConfigSpec CLIENT_SPEC;
     private static final ModConfigSpec.BooleanValue HUD_ENABLED;
@@ -32,6 +39,43 @@ public final class ClientSetup {
         container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener(ClientSetup::registerLayers);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::onClientTick);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::onRenderFog);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::onFogColor);
+    }
+
+    /** 0..1, eased towards 1 while a blizzard is active and the player is outdoors in the overworld. */
+    private static float blizzardFog;
+    private static float blizzardFogPrev;
+
+    private static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        blizzardFogPrev = blizzardFog;
+        boolean exposed = ClientState.blizzard && mc.level != null && mc.player != null
+                && mc.level.dimension() == Level.OVERWORLD
+                && mc.level.canSeeSky(BlockPos.containing(mc.player.getEyePosition()));
+        float target = exposed ? 1f : 0f;
+        blizzardFog += Mth.clamp(target - blizzardFog, -0.02f, 0.02f);
+    }
+
+    private static float fog(double partialTick) {
+        return Mth.lerp((float) partialTick, blizzardFogPrev, blizzardFog);
+    }
+
+    private static void onRenderFog(ViewportEvent.RenderFog event) {
+        float f = fog(event.getPartialTick());
+        if (f <= 0 || event.getType() != FogType.NONE) return;
+        event.setNearPlaneDistance(Mth.lerp(f, event.getNearPlaneDistance(), 0f));
+        event.setFarPlaneDistance(Mth.lerp(f, event.getFarPlaneDistance(), 22f));
+        event.setCanceled(true);
+    }
+
+    private static void onFogColor(ViewportEvent.ComputeFogColor event) {
+        float f = fog(event.getPartialTick());
+        if (f <= 0) return;
+        event.setRed(Mth.lerp(f, event.getRed(), 0.82f));
+        event.setGreen(Mth.lerp(f, event.getGreen(), 0.87f));
+        event.setBlue(Mth.lerp(f, event.getBlue(), 0.93f));
     }
 
     private static void registerLayers(RegisterGuiLayersEvent event) {
@@ -46,6 +90,10 @@ public final class ClientSetup {
                 .append(Component.translatable("hud.frostescalation.day", ClientState.day).withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(Component.translatable(epoch.key()).withStyle(ChatFormatting.AQUA));
+        if (ClientState.blizzard) {
+            line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("hud.frostescalation.blizzard").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+        }
         graphics.drawString(mc.font, line, 4, 4, 0xFFFFFF, true);
         // Thin bar showing how much of the current day has passed.
         int width = mc.font.width(line);

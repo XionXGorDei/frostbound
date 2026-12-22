@@ -21,5 +21,11 @@
   "hud.frostescalation.day": "Day %s",
   "command.frostescalation.info": "❄ Day %s · %s · elite chance %s%%",
   "command.frostescalation.day_set": "World day set to %s",
-  "frostescalation.configuration.hudEnabled": "Show HUD"
+  "frostescalation.configuration.hudEnabled": "Show HUD",
+  "message.frostescalation.blizzard_start": "❄ A blizzard is coming! Take cover — you can't see a thing outside and mobs roam even by day.",
+  "message.frostescalation.blizzard_end": "The blizzard dies down.",
+  "hud.frostescalation.blizzard": "Blizzard",
+  "command.frostescalation.blizzard_started": "Blizzard started for %s s",
+  "command.frostescalation.elite_spawned": "Spawned elite: %s",
+  "command.frostescalation.not_a_mob": "That is not a mob"
 }
