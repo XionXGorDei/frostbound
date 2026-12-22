@@ -10,7 +10,7 @@ hash = "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8"
 
 [[files]]
 file = "config/frostescalation-server.toml"
-hash = "5ab3a114efdde7b801dc6cedad32d8e6ce959bfaf6137bb66b64a2d0638d034c"
+hash = "5ff16520eb4bcdc80a748d061bbdd5b6503782e9b46b8cfc768457d00648ba0e"
 
 [[files]]
 file = "config/hordes-common.toml"
@@ -21,12 +21,124 @@ file = "config/improvedmobs/common.toml"
 hash = "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd"
 
 [[files]]
+file = "config/puffish_skills/categories/combat/category.json"
+hash = "b10bb9f3c891c5f5441f8f3fb8365e5cf6077c290c2eff521f8b1c8ee7af073f"
+
+[[files]]
+file = "config/puffish_skills/categories/combat/connections.json"
+hash = "1244bcf480bb1c999647e2e4118d7e29cd3599e49348fc1324d9b4f900bf73ba"
+
+[[files]]
+file = "config/puffish_skills/categories/combat/definitions.json"
+hash = "b4ab526dd21753f1d4466b0972337ceebc0995a26e3cca313d8018784b8b6a87"
+
+[[files]]
+file = "config/puffish_skills/categories/combat/experience.json"
+hash = "abd2db0ce9f4555186605e704564cce57b867d81ab577c34d1207cc97379bced"
+
+[[files]]
+file = "config/puffish_skills/categories/combat/skills.json"
+hash = "3ed0765ae930fdb7ffe3d07ca569209d8e6b5a3df11d7cb18abde151e1eb4365"
+
+[[files]]
+file = "config/puffish_skills/categories/frost/category.json"
+hash = "d556bcbc6953bf4407d90dec56a6689743384dcc1dc4b6f012a07eeb5842e71d"
+
+[[files]]
+file = "config/puffish_skills/categories/frost/connections.json"
+hash = "9654288d91e01f2516dc686f295f15b8b3ff7a3e0fcb418926f79f02597cb74f"
+
+[[files]]
+file = "config/puffish_skills/categories/frost/definitions.json"
+hash = "6ab341c097548307fe2e8c2891a47891176870cfcd57ccecce37c6db40094f40"
+
+[[files]]
+file = "config/puffish_skills/categories/frost/experience.json"
+hash = "7a8bcd345bd227d324be72b888de01ccb36d2a79b96075ee6e7db07760797dae"
+
+[[files]]
+file = "config/puffish_skills/categories/frost/skills.json"
+hash = "516840400ffc9b8c0efba491f64b940491fa5ee263082f2b4426f25f285f895a"
+
+[[files]]
+file = "config/puffish_skills/categories/industry/category.json"
+hash = "e62918dac7b9b1da8784d920cce09e1347502a7636ce1e4b86f757bccdc7d85f"
+
+[[files]]
+file = "config/puffish_skills/categories/industry/connections.json"
+hash = "96a508fd4d12d7e4cb650e72b2025a7b097cae952eda6e7a5dbf107ea72cfa0f"
+
+[[files]]
+file = "config/puffish_skills/categories/industry/definitions.json"
+hash = "fe7b2d7e43f6e5b030c9d9f55290618b026c2ccc4ba7ecf28c1b91f41b0573b5"
+
+[[files]]
+file = "config/puffish_skills/categories/industry/experience.json"
+hash = "080e4bd6614119c74afe017430d56f5c7553f8bbedb853d62f76ae6aebd2cb3b"
+
+[[files]]
+file = "config/puffish_skills/categories/industry/skills.json"
+hash = "397501a485aec265a31b356d5b34267ae283b27eed6a16f0a6e65c9974cb010b"
+
+[[files]]
+file = "config/puffish_skills/categories/survival/category.json"
+hash = "2e26b1818713a81eae813d0817768a671398d287d3793d533503d9ac2bb91df1"
+
+[[files]]
+file = "config/puffish_skills/categories/survival/connections.json"
+hash = "b18d9924335dc6594a79028ce64b84d13d4a61cdfad897e05f20094372405014"
+
+[[files]]
+file = "config/puffish_skills/categories/survival/definitions.json"
+hash = "bd2932ca25751cefd3291685b51149ca34426a99edd14475be3cd238bfba48bf"
+
+[[files]]
+file = "config/puffish_skills/categories/survival/experience.json"
+hash = "23eb6b7077737ce1b6915bdd1670b5eb03a4bbae90ed648c4036f5c2307a592f"
+
+[[files]]
+file = "config/puffish_skills/categories/survival/skills.json"
+hash = "834d38f71e404a7468fde05496982aa54622fb3c2c539119e3c1a9ab796571dd"
+
+[[files]]
+file = "config/puffish_skills/config.json"
+hash = "4904a28811fc89c0a097b8f702626ddfe5349923e23948829615f0d6094b86cf"
+
+[[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "af60db3e4734f073dea57495337142d3e14b828251fdab56f53d53db8d24734a"
 
 [[files]]
 file = "config/snowrealmagic-common.yaml"
 hash = "b14041e13b1a0716a7e18a673c4134616ae816ddb336d8c4364c94be38f1cfe0"
+
+[[files]]
+file = "kubejs/client_scripts/tooltips.js"
+hash = "a697dc1530f4b46ae19aab126375e7da7a1ecb268f8a2c9e87f37d4a39dc3d6b"
+
+[[files]]
+file = "kubejs/server_scripts/t0_survival.js"
+hash = "238e3d32a36bdb1ccb53f416d455d222a579edacdf5c66397da2ea0c42bb5507"
+
+[[files]]
+file = "kubejs/server_scripts/t1_create.js"
+hash = "77a44f2a85eccbd0210f41ed1c8ade8d41994f56f3343457683162effabbdc18"
+
+[[files]]
+file = "kubejs/server_scripts/t2_immersive.js"
+hash = "2e7503d77323730a7bbfb5f2828d25136583652e5193381bdca4b9b74c7504dd"
+
+[[files]]
+file = "kubejs/server_scripts/t3_ae2.js"
+hash = "42d4e070167d8a20a67711888c258daca8be3c6b9b0a8ce7e3a86c264275fd80"
+
+[[files]]
+file = "kubejs/server_scripts/t4_mekanism.js"
+hash = "43518595471f2ef86a99630a1f47cda36282adbaddfbc258daa1a4de6b4031d8"
+
+[[files]]
+file = "kubejs/server_scripts/t5_endgame.js"
+hash = "197f0449bbbfb7befb52ed1360801de6543e16671353b708cd0875da97dc85fa"
 
 [[files]]
 file = "mods/advancedae.pw.toml"
@@ -56,6 +168,11 @@ metafile = true
 [[files]]
 file = "mods/atlas-lib.pw.toml"
 hash = "57d314558add15212267a2a73439def174a8d8179e3cbd6abf8926f23fbca2e5"
+metafile = true
+
+[[files]]
+file = "mods/attributes.pw.toml"
+hash = "acebd1b64e0dd1a2dbd112629cc6df124d11ea902a1bf9bfa7ee4a7f864428f2"
 metafile = true
 
 [[files]]
@@ -144,8 +261,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.3.0.jar"
-hash = "97f88de6fd79b14438ed4a948b9313c7a74f36f4c5ffcfa727b42859eb62b8f0"
+file = "mods/frostescalation-0.4.0.jar"
+hash = "bff259767c6bf14abea85e994e2d1f0dc7eb105c095fe98753a045d4e7a2fe7a"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
