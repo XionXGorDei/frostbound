@@ -90,6 +90,16 @@ public final class ClientSetup {
                 .append(Component.translatable("hud.frostescalation.day", ClientState.day).withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                 .append(Component.translatable(epoch.key()).withStyle(ChatFormatting.AQUA));
+        if (ClientState.nightActive) {
+            line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("hud.frostescalation.night_active").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        } else if (ClientState.nightInDays == 0) {
+            line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("hud.frostescalation.night_tonight").withStyle(ChatFormatting.RED));
+        } else if (ClientState.nightInDays > 0) {
+            line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                    .append(Component.translatable("hud.frostescalation.night_in", ClientState.nightInDays).withStyle(ChatFormatting.GRAY));
+        }
         if (ClientState.blizzard) {
             line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                     .append(Component.translatable("hud.frostescalation.blizzard").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));

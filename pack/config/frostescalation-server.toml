@@ -118,3 +118,58 @@
 	# Range: 0 ~ 200
 	nearbyMobLimit = 20
 	mobs = ["minecraft:stray", "minecraft:stray", "minecraft:zombie", "minecraft:skeleton"]
+
+#Frost Night sieges
+[frostNight]
+	#Days between Frost Nights in epochs 0..4 (0 = none)
+	intervalPerEpoch = [0, 4, 3, 3, 2]
+	#Waves per night in epochs 0..4
+	wavesPerEpoch = [3, 3, 4, 4, 5]
+	#Wave size multiplier in epochs 0..4
+	sizeMultiplierPerEpoch = [1.0, 1.0, 1.0, 1.25, 1.5]
+	#Mobs per wave for a single player on day 0
+	# Default: 4
+	# Range: 0 ~ 100
+	baseMobs = 4
+	# Default: 0.3
+	# Range: 0.0 ~ 10.0
+	mobsPerDay = 0.3
+	#Extra wave size per additional player in the same group (0.5 = +50%)
+	# Default: 0.5
+	# Range: 0.0 ~ 5.0
+	groupBonus = 0.5
+	# Default: 40
+	# Range: 1 ~ 300
+	maxMobsPerWave = 40
+	#Players this close to each other are besieged as one group
+	# Default: 48
+	# Range: 8 ~ 512
+	groupRadius = 48
+	# Default: 24
+	# Range: 4 ~ 128
+	spawnMinDistance = 24
+	# Default: 40
+	# Range: 8 ~ 128
+	spawnMaxDistance = 40
+	#Length in ticks of a night started by command during the day
+	# Default: 6000
+	# Range: 600 ~ 24000
+	forcedDurationTicks = 6000
+	#Siege mob pool; repeat an id to make it more common, unknown ids are skipped
+	mobs = ["minecraft:zombie", "minecraft:zombie", "minecraft:zombie", "minecraft:skeleton", "minecraft:skeleton", "minecraft:stray", "minecraft:stray", "minecraft:spider", "minecraft:creeper", "minecraft:husk", "minecraft:witch"]
+	#First epoch in which a Frost Herald leads the last wave
+	# Default: 3
+	# Range: 0 ~ 5
+	heraldMinEpoch = 3
+	# Default: 3.0
+	# Range: 1.0 ~ 50.0
+	heraldHealthMultiplier = 3.0
+	heraldMobs = ["minecraft:zombie", "minecraft:skeleton", "minecraft:stray", "minecraft:vindicator"]
+	#Frost Cores dropped by a Frost Herald
+	# Default: 2
+	# Range: 0 ~ 64
+	heraldCores = 2
+	#Frost Cores given to every participant who survives the night
+	# Default: 1
+	# Range: 0 ~ 64
+	coresPerPlayer = 1

@@ -9,6 +9,8 @@ public final class ClientState {
     public static int epoch;
     public static float dayProgress;
     public static boolean blizzard;
+    public static int nightInDays = -1;
+    public static boolean nightActive;
 
     private ClientState() {}
 
@@ -18,5 +20,7 @@ public final class ClientState {
         epoch = payload.epoch();
         dayProgress = payload.dayProgress();
         blizzard = payload.blizzard();
+        nightInDays = payload.nightInDays();
+        nightActive = payload.nightActive();
     }
 }

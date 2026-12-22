@@ -47,6 +47,24 @@ public final class Config {
     public static final ModConfigSpec.IntValue BLIZZARD_MOB_LIMIT;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BLIZZARD_MOBS;
 
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> NIGHT_INTERVAL_PER_EPOCH;
+    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> NIGHT_WAVES_PER_EPOCH;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> NIGHT_SIZE_PER_EPOCH;
+    public static final ModConfigSpec.IntValue NIGHT_BASE_MOBS;
+    public static final ModConfigSpec.DoubleValue NIGHT_MOBS_PER_DAY;
+    public static final ModConfigSpec.DoubleValue NIGHT_GROUP_BONUS;
+    public static final ModConfigSpec.IntValue NIGHT_MAX_MOBS_PER_WAVE;
+    public static final ModConfigSpec.IntValue NIGHT_GROUP_RADIUS;
+    public static final ModConfigSpec.IntValue NIGHT_MIN_DIST;
+    public static final ModConfigSpec.IntValue NIGHT_MAX_DIST;
+    public static final ModConfigSpec.IntValue NIGHT_FORCED_DURATION;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> NIGHT_MOBS;
+    public static final ModConfigSpec.IntValue HERALD_MIN_EPOCH;
+    public static final ModConfigSpec.DoubleValue HERALD_HEALTH_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> HERALD_MOBS;
+    public static final ModConfigSpec.IntValue HERALD_CORES;
+    public static final ModConfigSpec.IntValue CORES_PER_PLAYER;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -110,6 +128,40 @@ public final class Config {
                 .defineInRange("nearbyMobLimit", 20, 0, 200);
         BLIZZARD_MOBS = b.defineList("mobs", List.of("minecraft:stray", "minecraft:stray", "minecraft:zombie", "minecraft:skeleton"),
                 () -> "minecraft:stray", o -> o instanceof String);
+        b.pop();
+
+        b.comment("Frost Night sieges").push("frostNight");
+        NIGHT_INTERVAL_PER_EPOCH = b.comment("Days between Frost Nights in epochs 0..4 (0 = none)")
+                .defineList("intervalPerEpoch", List.of(0, 4, 3, 3, 2), () -> 0, o -> o instanceof Integer i && i >= 0);
+        NIGHT_WAVES_PER_EPOCH = b.comment("Waves per night in epochs 0..4")
+                .defineList("wavesPerEpoch", List.of(3, 3, 4, 4, 5), () -> 3, o -> o instanceof Integer i && i >= 1);
+        NIGHT_SIZE_PER_EPOCH = b.comment("Wave size multiplier in epochs 0..4")
+                .defineList("sizeMultiplierPerEpoch", List.of(1.0, 1.0, 1.0, 1.25, 1.5), () -> 1.0, o -> o instanceof Double d && d >= 0);
+        NIGHT_BASE_MOBS = b.comment("Mobs per wave for a single player on day 0")
+                .defineInRange("baseMobs", 4, 0, 100);
+        NIGHT_MOBS_PER_DAY = b.defineInRange("mobsPerDay", 0.3, 0, 10);
+        NIGHT_GROUP_BONUS = b.comment("Extra wave size per additional player in the same group (0.5 = +50%)")
+                .defineInRange("groupBonus", 0.5, 0, 5);
+        NIGHT_MAX_MOBS_PER_WAVE = b.defineInRange("maxMobsPerWave", 40, 1, 300);
+        NIGHT_GROUP_RADIUS = b.comment("Players this close to each other are besieged as one group")
+                .defineInRange("groupRadius", 48, 8, 512);
+        NIGHT_MIN_DIST = b.defineInRange("spawnMinDistance", 24, 4, 128);
+        NIGHT_MAX_DIST = b.defineInRange("spawnMaxDistance", 40, 8, 128);
+        NIGHT_FORCED_DURATION = b.comment("Length in ticks of a night started by command during the day")
+                .defineInRange("forcedDurationTicks", 6000, 600, 24000);
+        NIGHT_MOBS = b.comment("Siege mob pool; repeat an id to make it more common, unknown ids are skipped")
+                .defineList("mobs", List.of("minecraft:zombie", "minecraft:zombie", "minecraft:zombie", "minecraft:skeleton",
+                        "minecraft:skeleton", "minecraft:stray", "minecraft:stray", "minecraft:spider", "minecraft:creeper",
+                        "minecraft:husk", "minecraft:witch"), () -> "minecraft:zombie", o -> o instanceof String);
+        HERALD_MIN_EPOCH = b.comment("First epoch in which a Frost Herald leads the last wave")
+                .defineInRange("heraldMinEpoch", 3, 0, 5);
+        HERALD_HEALTH_MULTIPLIER = b.defineInRange("heraldHealthMultiplier", 3.0, 1, 50);
+        HERALD_MOBS = b.defineList("heraldMobs", List.of("minecraft:zombie", "minecraft:skeleton", "minecraft:stray", "minecraft:vindicator"),
+                () -> "minecraft:zombie", o -> o instanceof String);
+        HERALD_CORES = b.comment("Frost Cores dropped by a Frost Herald")
+                .defineInRange("heraldCores", 2, 0, 64);
+        CORES_PER_PLAYER = b.comment("Frost Cores given to every participant who survives the night")
+                .defineInRange("coresPerPlayer", 1, 0, 64);
         b.pop();
 
         SPEC = b.build();

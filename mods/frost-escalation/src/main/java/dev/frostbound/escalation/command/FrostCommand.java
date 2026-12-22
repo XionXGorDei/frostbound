@@ -15,6 +15,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import dev.frostbound.escalation.mob.MobScaling;
 import dev.frostbound.escalation.mob.Trait;
 import dev.frostbound.escalation.mob.TraitEffects;
+import dev.frostbound.escalation.siege.FrostNight;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import dev.frostbound.escalation.world.Epoch;
@@ -37,7 +38,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** /frost info | day [set n] | blizzard start [s]|stop | elite [entity] [traits] */
+/** /frost info | day [set n] | blizzard start [s]|stop | night start|stop | elite [entity] [traits] */
 public final class FrostCommand {
     private static final SimpleCommandExceptionType NOT_A_MOB =
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.not_a_mob"));
@@ -60,6 +61,15 @@ public final class FrostCommand {
                                 .then(Commands.argument("seconds", IntegerArgumentType.integer(5, 3600))
                                         .executes(ctx -> startBlizzard(ctx, IntegerArgumentType.getInteger(ctx, "seconds")))))
                         .then(Commands.literal("stop").executes(FrostCommand::stopBlizzard)))
+                .then(Commands.literal("night").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("start").executes(ctx -> {
+                            FrostNight.start(ctx.getSource().getServer());
+                            return 1;
+                        }))
+                        .then(Commands.literal("stop").executes(ctx -> {
+                            FrostNight.finish(ctx.getSource().getServer(), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("elite").requires(s -> s.hasPermission(2))
                         .executes(ctx -> spawnElite(ctx, EntityType.ZOMBIE, null))
                         .then(Commands.argument("entity", ResourceArgument.resource(context, Registries.ENTITY_TYPE))
@@ -79,8 +89,12 @@ public final class FrostCommand {
         WorldDays data = WorldDays.get(ctx.getSource().getServer());
         Epoch epoch = data.epoch();
         long day = data.day();
+        long next = data.nextNightDay();
+        Component night = data.nightActive() ? Component.translatable("hud.frostescalation.night_active")
+                : next < 0 ? Component.translatable("command.frostescalation.no_night")
+                : Component.translatable("hud.frostescalation.night_in", Math.max(0, next - day));
         ctx.getSource().sendSuccess(() -> Component.translatable("command.frostescalation.info",
-                day, epoch.title(), Math.round(MobScaling.eliteChance(day) * 100)), false);
+                day, epoch.title(), Math.round(MobScaling.eliteChance(day) * 100), night), false);
         return (int) day;
     }
 

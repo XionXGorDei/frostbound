@@ -13,6 +13,13 @@ public class WorldDays extends SavedData {
     private long onlineTicks;
     private Epoch lastAnnouncedEpoch = Epoch.FIRST_SNOW;
     private int blizzardTicks;
+    private long nextNightDay = -1;
+    private long warnedNightDay = -1;
+    private boolean nightActive;
+    private long nightStartTick;
+    private long nightEndTick;
+    private int nightWavesSpawned;
+    private int nightWavesTotal;
 
     public static WorldDays get(MinecraftServer server) {
         return server.overworld().getDataStorage()
@@ -25,6 +32,13 @@ public class WorldDays extends SavedData {
         int epoch = tag.getInt("lastEpoch");
         data.lastAnnouncedEpoch = Epoch.values()[Math.min(Math.max(epoch, 0), Epoch.values().length - 1)];
         data.blizzardTicks = tag.getInt("blizzardTicks");
+        data.nextNightDay = tag.contains("nextNightDay") ? tag.getLong("nextNightDay") : -1;
+        data.warnedNightDay = tag.contains("warnedNightDay") ? tag.getLong("warnedNightDay") : -1;
+        data.nightActive = tag.getBoolean("nightActive");
+        data.nightStartTick = tag.getLong("nightStartTick");
+        data.nightEndTick = tag.getLong("nightEndTick");
+        data.nightWavesSpawned = tag.getInt("nightWavesSpawned");
+        data.nightWavesTotal = tag.getInt("nightWavesTotal");
         return data;
     }
 
@@ -33,6 +47,13 @@ public class WorldDays extends SavedData {
         tag.putLong("onlineTicks", onlineTicks);
         tag.putInt("lastEpoch", lastAnnouncedEpoch.ordinal());
         tag.putInt("blizzardTicks", blizzardTicks);
+        tag.putLong("nextNightDay", nextNightDay);
+        tag.putLong("warnedNightDay", warnedNightDay);
+        tag.putBoolean("nightActive", nightActive);
+        tag.putLong("nightStartTick", nightStartTick);
+        tag.putLong("nightEndTick", nightEndTick);
+        tag.putInt("nightWavesSpawned", nightWavesSpawned);
+        tag.putInt("nightWavesTotal", nightWavesTotal);
         return tag;
     }
 
@@ -70,6 +91,66 @@ public class WorldDays extends SavedData {
 
     public void setBlizzardTicks(int ticks) {
         blizzardTicks = Math.max(ticks, 0);
+        setDirty();
+    }
+
+    // --- Frost Night ---
+
+    /** Day on which the next Frost Night happens, or -1 if not scheduled yet. */
+    public long nextNightDay() {
+        return nextNightDay;
+    }
+
+    public void setNextNightDay(long day) {
+        nextNightDay = day;
+        setDirty();
+    }
+
+    public long warnedNightDay() {
+        return warnedNightDay;
+    }
+
+    public void setWarnedNightDay(long day) {
+        warnedNightDay = day;
+        setDirty();
+    }
+
+    public boolean nightActive() {
+        return nightActive;
+    }
+
+    public long nightStartTick() {
+        return nightStartTick;
+    }
+
+    public long nightEndTick() {
+        return nightEndTick;
+    }
+
+    public int nightWavesSpawned() {
+        return nightWavesSpawned;
+    }
+
+    public int nightWavesTotal() {
+        return nightWavesTotal;
+    }
+
+    public void beginNight(long startTick, long endTick, int waves) {
+        nightActive = true;
+        nightStartTick = startTick;
+        nightEndTick = endTick;
+        nightWavesSpawned = 0;
+        nightWavesTotal = waves;
+        setDirty();
+    }
+
+    public void countWave() {
+        nightWavesSpawned++;
+        setDirty();
+    }
+
+    public void endNight() {
+        nightActive = false;
         setDirty();
     }
 
