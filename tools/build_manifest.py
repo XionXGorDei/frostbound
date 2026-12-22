@@ -21,6 +21,15 @@ def curseforge_url(file_id: int, filename: str) -> str:
     return f"https://mediafilez.forgecdn.net/files/{file_id // 1000}/{file_id % 1000}/{filename}"
 
 
+def served_bytes(f: Path) -> bytes:
+    """File content as GitHub serves it: .gitattributes stores text files with LF,
+    so a CRLF working copy (files written by Python on Windows) must be hashed as LF."""
+    data = f.read_bytes()
+    if f.suffix == ".jar" or b"\0" in data[:8000]:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
 def main() -> None:
     pack = tomllib.loads((PACK / "pack.toml").read_text(encoding="utf-8"))
     files = []
@@ -49,7 +58,7 @@ def main() -> None:
             "path": rel,
             "url": f"pack/{rel}",
             "hashAlgo": "SHA256",
-            "hash": hashlib.sha256(f.read_bytes()).hexdigest(),
+            "hash": hashlib.sha256(served_bytes(f)).hexdigest(),
             "side": "both",
         })
 
