@@ -6,3 +6,7 @@ tools/bin/
 tools/dl/
 server/
 *.log
+mods/*/build/
+mods/*/.gradle/
+mods/*/run/
+mods/*/repo/

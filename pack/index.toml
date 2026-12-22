@@ -9,6 +9,10 @@ file = "config/coldsweat/world.toml"
 hash = "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8"
 
 [[files]]
+file = "config/frostescalation-server.toml"
+hash = "0d180e47b379cf80ac50bedd25d982b41ab0754e22e498628290da6a4bf9a9e5"
+
+[[files]]
 file = "config/hordes-common.toml"
 hash = "d67bbb5646d8f98d4e86e700ea3d21d5ffb0474db6c16831f5435bfb274d6152"
 
@@ -140,6 +144,10 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
+file = "mods/frostescalation-0.1.0.jar"
+hash = "558f8f9e91bd76166ca370b704df88d6c0fbe489eff0600cb4d50649b2e9a471"
+
+[[files]]
 file = "mods/ftb-library-forge.pw.toml"
 hash = "7b6106fe1b2d49a4ef126c49bdc59259734ff6f0c69911aac9c45f6c1c86c4f1"
 metafile = true
@@ -172,11 +180,6 @@ metafile = true
 [[files]]
 file = "mods/guideme.pw.toml"
 hash = "afbf995d300c4337cc36704087731f5c9a3d7bc49f9110bcfe72b9c345f24bd7"
-metafile = true
-
-[[files]]
-file = "mods/hostile-mobs-improve-over-time.pw.toml"
-hash = "6221154a0872c156032adccca907d603fc3b35b757cd926ae6913adb12bed9cb"
 metafile = true
 
 [[files]]

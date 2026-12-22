@@ -1,0 +1,87 @@
+#World day counter
+[days]
+	#Length of one Frost Escalation day in ticks (24000 = 20 real minutes)
+	# Default: 24000
+	# Range: 1200 ~ 240000
+	ticksPerDay = 24000
+	#Days only advance while at least one player is online
+	countOnlyWithPlayers = true
+	#First day of epochs 1..4 (epoch 0 starts at day 0)
+	epochStartDays = [5, 12, 24, 40]
+
+#Per-day mob attribute growth. perDay is a fraction (0.05 = +5% per day), cap is the maximum bonus
+[scaling]
+	# Default: 0.05
+	# Range: 0.0 ~ 10.0
+	healthPerDay = 0.05
+	# Default: 4.0
+	# Range: 0.0 ~ 100.0
+	healthCap = 4.0
+	# Default: 0.03
+	# Range: 0.0 ~ 10.0
+	damagePerDay = 0.03
+	# Default: 2.5
+	# Range: 0.0 ~ 100.0
+	damageCap = 2.5
+	#Flat armor points per day
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	armorPerDay = 0.25
+	# Default: 20.0
+	# Range: 0.0 ~ 100.0
+	armorCap = 20.0
+	# Default: 0.005
+	# Range: 0.0 ~ 1.0
+	speedPerDay = 0.005
+	# Default: 0.25
+	# Range: 0.0 ~ 5.0
+	speedCap = 0.25
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	followRangePerDay = 0.01
+	# Default: 1.0
+	# Range: 0.0 ~ 5.0
+	followRangeCap = 1.0
+	#Flat knockback resistance per day (1.0 = immune)
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	knockbackPerDay = 0.01
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	knockbackCap = 0.6
+	#Bosses (#c:bosses and extraBosses) get this fraction of the normal bonus
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	bossFactor = 0.3
+	#Extra entity ids treated as bosses
+	extraBosses = []
+	#Entity ids that are never scaled or made elite
+	blacklist = []
+
+#Elite mobs
+[elites]
+	# Default: 5
+	# Range: 0 ~ 10000
+	startDay = 5
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	startChance = 0.03
+	# Default: 40
+	# Range: 0 ~ 10000
+	maxChanceDay = 40
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	maxChance = 0.35
+	#Max traits an elite can roll in epochs 0..4
+	maxTraitsPerEpoch = [0, 1, 2, 3, 3]
+	# Default: 3
+	# Range: 1 ~ 100
+	xpMultiplier = 3
+	#Chance for an elite to drop a Frost Shard
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	shardChance = 0.25
+	#Freeze ticks added by an Icy hit (140 = fully frozen)
+	# Default: 120
+	# Range: 0 ~ 1000
+	icyFreezeTicks = 120

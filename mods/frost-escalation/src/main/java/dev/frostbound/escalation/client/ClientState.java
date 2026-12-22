@@ -1,0 +1,20 @@
+package dev.frostbound.escalation.client;
+
+import dev.frostbound.escalation.net.SyncPayload;
+
+/** Last state received from the server. Plain data, safe to reference from common code. */
+public final class ClientState {
+    public static boolean received;
+    public static long day;
+    public static int epoch;
+    public static float dayProgress;
+
+    private ClientState() {}
+
+    public static void update(SyncPayload payload) {
+        received = true;
+        day = payload.day();
+        epoch = payload.epoch();
+        dayProgress = payload.dayProgress();
+    }
+}

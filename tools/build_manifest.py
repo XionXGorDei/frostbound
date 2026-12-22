@@ -1,7 +1,7 @@
 """Builds dist/manifest.json for the client updater (client/update.ps1).
 
 Mods come from packwiz metafiles in pack/mods. Any other file in pack/
-(config/, kubejs/, defaultconfigs/, ...) is shipped as-is; its url is
+(our own mod jars in mods/, config/, kubejs/, ...) is shipped as-is; its url is
 relative to the manifest, so the updater fetches it from the same repo.
 
 Usage: python tools/build_manifest.py
@@ -43,7 +43,7 @@ def main() -> None:
 
     for f in sorted(PACK.rglob("*")):
         rel = f.relative_to(PACK).as_posix()
-        if f.is_dir() or rel in SKIP or rel.startswith("mods/"):
+        if f.is_dir() or rel in SKIP or rel.endswith(".pw.toml"):
             continue
         files.append({
             "path": rel,

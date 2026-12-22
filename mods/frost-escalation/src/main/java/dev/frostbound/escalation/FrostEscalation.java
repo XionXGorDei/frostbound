@@ -1,0 +1,51 @@
+package dev.frostbound.escalation;
+
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+
+import dev.frostbound.escalation.command.FrostCommand;
+import dev.frostbound.escalation.item.ModItems;
+import dev.frostbound.escalation.mob.MobScaling;
+import dev.frostbound.escalation.mob.TraitEffects;
+import dev.frostbound.escalation.net.SyncPayload;
+import dev.frostbound.escalation.world.DayTicker;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+@Mod(FrostEscalation.MODID)
+public final class FrostEscalation {
+    public static final String MODID = "frostescalation";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public FrostEscalation(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+        ModItems.ITEMS.register(modBus);
+        modBus.addListener(ModItems::addToTabs);
+        modBus.addListener(FrostEscalation::registerPayloads);
+
+        NeoForge.EVENT_BUS.register(DayTicker.class);
+        NeoForge.EVENT_BUS.register(MobScaling.class);
+        NeoForge.EVENT_BUS.register(TraitEffects.class);
+        NeoForge.EVENT_BUS.register(FrostCommand.class);
+
+        if (FMLEnvironment.dist.isClient()) {
+            dev.frostbound.escalation.client.ClientSetup.init(modBus, container);
+        }
+    }
+
+    private static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(SyncPayload.TYPE, SyncPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> dev.frostbound.escalation.client.ClientState.update(payload)));
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+}

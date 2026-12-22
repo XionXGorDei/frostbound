@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.2.0",
+ "version": "0.3.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -212,13 +212,6 @@
    "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/QeYKsstN/guideme-21.1.22.jar",
    "hashAlgo": "SHA512",
    "hash": "2a7b29143c1bef18375f221c337c6e744d04b79bc3cc10cadac46b7d6bb217ad78c51a3c33cd802b221cc7b38ff04a3f7064bd63d292e53bf9f3e09047eeda24",
-   "side": "both"
-  },
-  {
-   "path": "mods/hostile-mobs-improve-over-time-1.10.1b.jar",
-   "url": "https://cdn.modrinth.com/data/ku4JD9TH/versions/Zlc5Ede5/hostile-mobs-improve-over-time-1.10.1b.jar",
-   "hashAlgo": "SHA512",
-   "hash": "5da6eeb60e38faf9dc53ffa811a61e0257ac036f1dc5ab208d9e5645e3a3cd2fa7e86e71025e008f26202a3193a2dde8f616424e432c6a3cb65d4602cd8a329b",
    "side": "both"
   },
   {
@@ -516,6 +509,13 @@
    "side": "both"
   },
   {
+   "path": "config/frostescalation-server.toml",
+   "url": "pack/config/frostescalation-server.toml",
+   "hashAlgo": "SHA256",
+   "hash": "0d180e47b379cf80ac50bedd25d982b41ab0754e22e498628290da6a4bf9a9e5",
+   "side": "both"
+  },
+  {
    "path": "config/hordes-common.toml",
    "url": "pack/config/hordes-common.toml",
    "hashAlgo": "SHA256",
@@ -541,6 +541,13 @@
    "url": "pack/config/snowrealmagic-common.yaml",
    "hashAlgo": "SHA256",
    "hash": "b14041e13b1a0716a7e18a673c4134616ae816ddb336d8c4364c94be38f1cfe0",
+   "side": "both"
+  },
+  {
+   "path": "mods/frostescalation-0.1.0.jar",
+   "url": "pack/mods/frostescalation-0.1.0.jar",
+   "hashAlgo": "SHA256",
+   "hash": "558f8f9e91bd76166ca370b704df88d6c0fbe489eff0600cb4d50649b2e9a471",
    "side": "both"
   }
  ]
