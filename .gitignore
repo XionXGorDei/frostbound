@@ -1,0 +1,8 @@
+tools/jdk21/
+tools/go/
+tools/gopath/
+tools/gocache/
+tools/bin/
+tools/dl/
+server/
+*.log

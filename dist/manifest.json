@@ -1,0 +1,505 @@
+{
+ "name": "Frostbound",
+ "version": "0.1.0",
+ "minecraft": "1.21.1",
+ "neoforge": "21.1.268",
+ "files": [
+  {
+   "path": "mods/AdvancedAE-1.6.12-1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/rxYaglEe/versions/ablTMAjP/AdvancedAE-1.6.12-1.21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "ab61c57355649a967a0bcf6b9413cd6b62728d26e914543b3231eea33bde5571536bd589ae1ac026d46799711508c942284c3419e19ff5d5bf80f1045442f33a",
+   "side": "both"
+  },
+  {
+   "path": "mods/appliedenergistics2-19.2.20.jar",
+   "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/7Ac6mXbf/appliedenergistics2-19.2.20.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5caab83d4f4134d0161f22307aaf642c6ba89756490a2170986b236efca9ce2b2aa95a1ba82d483227702369bc3cac7aaa4e45fec885059f8b5da4f0d30205b9",
+   "side": "both"
+  },
+  {
+   "path": "mods/almostunified-neoforge-1.21.1-1.5.0.jar",
+   "url": "https://cdn.modrinth.com/data/sdaSaQEz/versions/EFuxmU6A/almostunified-neoforge-1.21.1-1.5.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "80b8bbeb3e04a1899c78d27b06708a4022f9fe69659c432c9f903eecb022b32981ad6159b33022c626e9eda8c14317e040ed7fb0bc628e2b8f757315e8f466ab",
+   "side": "both"
+  },
+  {
+   "path": "mods/architectury-13.0.12-neoforge.jar",
+   "url": "https://mediafilez.forgecdn.net/files/9608/861/architectury-13.0.12-neoforge.jar",
+   "hashAlgo": "SHA1",
+   "hash": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+   "side": "both"
+  },
+  {
+   "path": "mods/artifacts-neoforge-13.2.5.jar",
+   "url": "https://cdn.modrinth.com/data/P0Mu4wcQ/versions/lMfuK0o7/artifacts-neoforge-13.2.5.jar",
+   "hashAlgo": "SHA512",
+   "hash": "9079bc8a22c237881b22b38027bbab2a8a2e685a1f49c1e1e0e5796f3e0a5509a130d73753c7b2980f12e4f00845f8e8c967ee969f1eadcd52139c2780afe09d",
+   "side": "both"
+  },
+  {
+   "path": "mods/Atlas-Lib-1.21.0-1.1.14.jar",
+   "url": "https://cdn.modrinth.com/data/G6VHtQr4/versions/bpOrAZJe/Atlas-Lib-1.21.0-1.1.14.jar",
+   "hashAlgo": "SHA512",
+   "hash": "386fde446c14ed0885f4c76190752c03419c76b2938afcdffdc7362851ecf406eef4ef0b24179971194eb27c4d60cf19b32327ad666e2d3d987de3dea8848b5f",
+   "side": "both"
+  },
+  {
+   "path": "mods/better-advanced-tooltips-2101.1.0-build.5.jar",
+   "url": "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar",
+   "hashAlgo": "SHA512",
+   "hash": "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab1de9da3f2c4632592f4a1a5db254bd0543e6778897c8ccd260894142",
+   "side": "both"
+  },
+  {
+   "path": "mods/born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
+   "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
+   "hashAlgo": "SHA512",
+   "hash": "69310fffb1d60f27c75ece2bf2f6feb06f9b364cd772917544fad06cacf24b195f838c6fc3807ca8d5ae84675fb08db59179ced4d18de71b9b7d8ddabe4b0fe7",
+   "side": "both"
+  },
+  {
+   "path": "mods/Chunky-NeoForge-1.4.23.jar",
+   "url": "https://cdn.modrinth.com/data/fALzjamp/versions/LuFhm4eU/Chunky-NeoForge-1.4.23.jar",
+   "hashAlgo": "SHA512",
+   "hash": "2db769dd723f243a21e1881e7c9f825e9c193da6f2bed454b70cb6fa9e51c57f63fdcf017c0657bbd26f7bba30815413e27c74d3c7be0783390a96ee9baa4bf7",
+   "side": "both"
+  },
+  {
+   "path": "mods/ColdSweat-2.4.5.jar",
+   "url": "https://cdn.modrinth.com/data/uXhSmPjd/versions/LTu4f6QB/ColdSweat-2.4.5.jar",
+   "hashAlgo": "SHA512",
+   "hash": "d47b2a66bb7f3057629c5d1af40601b4ec95ea281dce9e077584785c72f64b6aada63afb346cae10806822b96e48d6c68edbe02765c060b669439f50ab3d60f9",
+   "side": "both"
+  },
+  {
+   "path": "mods/ConstructionSticks-1.21.1-1.5.1.jar",
+   "url": "https://cdn.modrinth.com/data/ooyjDLZt/versions/HVUkpyhj/ConstructionSticks-1.21.1-1.5.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "7855bb57fd9c3a006fad3d7d0f34717917aff9d1aa1210352337a51a11479f222e2428d6e09f93ed9e04712c0d5618d2bdb9979d12581209ca25ba97e48544d9",
+   "side": "both"
+  },
+  {
+   "path": "mods/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
+   "url": "https://cdn.modrinth.com/data/ziOp6EO8/versions/Za7PInLk/Corgilib-NeoForge-1.21.1-5.0.0.10.jar",
+   "hashAlgo": "SHA512",
+   "hash": "38107fc4823b54dee5107abb916231f2a9b18a1ae2947ed4c4d9e1af68e70cfa6d8a84019633074bcba478541b9723a9ed26abfb2e14b28b716180cf70efbca2",
+   "side": "both"
+  },
+  {
+   "path": "mods/corpse-neoforge-1.21.1-1.1.22.jar",
+   "url": "https://cdn.modrinth.com/data/WrpuIfhw/versions/SElnDbg1/corpse-neoforge-1.21.1-1.1.22.jar",
+   "hashAlgo": "SHA512",
+   "hash": "22261271a46bdbbf8b27bf34304abe69561612d5c3b56947170910948426566b812b3f72153880b64a223fff5858b5ae1e8290d46deb9271ecf6dc88b0ba3f9b",
+   "side": "both"
+  },
+  {
+   "path": "mods/create_cold_sweat-1.1.2.jar",
+   "url": "https://cdn.modrinth.com/data/Arx7g8V4/versions/4B4BwhGn/create_cold_sweat-1.1.2.jar",
+   "hashAlgo": "SHA512",
+   "hash": "738b939c9bceae91282b00e029f702ca3486ab433a1b69754a74784b10526d3c28db263f7ade947152c0c129ff321169e1ed32fb422572308567ab83860bc418",
+   "side": "both"
+  },
+  {
+   "path": "mods/create-1.21.1-6.0.10.jar",
+   "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+   "hashAlgo": "SHA512",
+   "hash": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+   "side": "both"
+  },
+  {
+   "path": "mods/createaddition-1.7.2.jar",
+   "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+   "hashAlgo": "SHA512",
+   "hash": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff",
+   "side": "both"
+  },
+  {
+   "path": "mods/curios-neoforge-9.6.1+1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0",
+   "side": "both"
+  },
+  {
+   "path": "mods/Data_Anchor-neoforge-1.21.1-2.0.0.18.jar",
+   "url": "https://cdn.modrinth.com/data/z2XEADmE/versions/WwTx4TaQ/Data_Anchor-neoforge-1.21.1-2.0.0.18.jar",
+   "hashAlgo": "SHA512",
+   "hash": "4bcce405d9cf535a42ad11fbada8d9c56ce020bd67c3b3cd4411a037381ccea84198e48fffdd7c8e4a308645209e7cf328c2d1651c76836a59c96de49462f74e",
+   "side": "both"
+  },
+  {
+   "path": "mods/Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar",
+   "url": "https://cdn.modrinth.com/data/ugCWUHV9/versions/b5tyRnjL/Enhanced-Celestials-2-Core-NeoForge-1.21.1-2.0.3.4.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5c075c16ca9390cd9c313e8086342e8a4fcf1a7f83d8fe96c8be5156eaf1ea59d60ffc005a70be44861dbfc5590d52382ce4a8491d9d758261d9339ac3ce5b13",
+   "side": "both"
+  },
+  {
+   "path": "mods/Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar",
+   "url": "https://cdn.modrinth.com/data/19P0GlZk/versions/oqNjcnKK/Enhanced-Celestials-2-Default-Lunar-Events-NeoForge-1.21.1-2.0.1.4.jar",
+   "hashAlgo": "SHA512",
+   "hash": "41d079b127da22340265b4f99469490cdb2f54f794510a954ad12d2bc3bb62cc3876e9f955ef8f1f47d1e569092615ea6d19e3caad7f272d89c2e9f363ae7fe3",
+   "side": "both"
+  },
+  {
+   "path": "mods/ExtendedAE-1.21-2.2.35-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/JiOqfoFM/versions/bC302UUP/ExtendedAE-1.21-2.2.35-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "e5b76a50802087d999bf6c113bc635e8ade9f20e06f4d3276a144f4eaa3090fc3b6c67b9b6a1f7d0d036e48e69f601114a0cc92c5a8d45953f895718f806348c",
+   "side": "both"
+  },
+  {
+   "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
+   "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+   "hashAlgo": "SHA512",
+   "hash": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90",
+   "side": "both"
+  },
+  {
+   "path": "mods/ferritecore-7.0.3-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+   "side": "both"
+  },
+  {
+   "path": "mods/ftb-library-neoforge-2101.1.41.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10116/940/ftb-library-neoforge-2101.1.41.jar",
+   "hashAlgo": "SHA1",
+   "hash": "74f01c5288fa370996e18260597b46ec58bc4c55",
+   "side": "both"
+  },
+  {
+   "path": "mods/ftb-quests-neoforge-2101.1.42.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10412/788/ftb-quests-neoforge-2101.1.42.jar",
+   "hashAlgo": "SHA1",
+   "hash": "d9572906eaf9d35737ccef7c9fcea5b1681b7950",
+   "side": "both"
+  },
+  {
+   "path": "mods/ftb-teams-neoforge-2101.1.12.jar",
+   "url": "https://mediafilez.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar",
+   "hashAlgo": "SHA1",
+   "hash": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
+   "side": "both"
+  },
+  {
+   "path": "mods/geckolib-neoforge-1.21.1-4.9.6.jar",
+   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
+   "hashAlgo": "SHA512",
+   "hash": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33",
+   "side": "both"
+  },
+  {
+   "path": "mods/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+   "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+   "hashAlgo": "SHA512",
+   "hash": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32",
+   "side": "both"
+  },
+  {
+   "path": "mods/Glodium-1.21-2.2-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/UhW5uCKw/versions/pfbmdJ3b/Glodium-1.21-2.2-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "56a387a1bdaf0146c9a7e14de0aca8b6f53f25d3ba9d46255f142043387282ed9e4fa0011d309e32d9ffe5362b129c07e301226dd4ac11eda9a4f42f27c0b5d1",
+   "side": "both"
+  },
+  {
+   "path": "mods/guideme-21.1.22.jar",
+   "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/QeYKsstN/guideme-21.1.22.jar",
+   "hashAlgo": "SHA512",
+   "hash": "2a7b29143c1bef18375f221c337c6e744d04b79bc3cc10cadac46b7d6bb217ad78c51a3c33cd802b221cc7b38ff04a3f7064bd63d292e53bf9f3e09047eeda24",
+   "side": "both"
+  },
+  {
+   "path": "mods/hostile-mobs-improve-over-time-1.10.1b.jar",
+   "url": "https://cdn.modrinth.com/data/ku4JD9TH/versions/Zlc5Ede5/hostile-mobs-improve-over-time-1.10.1b.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5da6eeb60e38faf9dc53ffa811a61e0257ac036f1dc5ab208d9e5645e3a3cd2fa7e86e71025e008f26202a3193a2dde8f616424e432c6a3cb65d4602cd8a329b",
+   "side": "both"
+  },
+  {
+   "path": "mods/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+   "url": "https://cdn.modrinth.com/data/tIm2nV03/versions/uNRARSH2/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+   "hashAlgo": "SHA512",
+   "hash": "862523e84747a8b7eaa65f9b3c337fa832ef9efd0545c27f68e350e01f482c7a1242d0e4bdc2caff3d7eb033508b43a353fcd7150c9b544d0c05765ca2a551b3",
+   "side": "both"
+  },
+  {
+   "path": "mods/improvedmobs-1.21.1-1.16.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/23MovWyi/versions/KVvfBlMx/improvedmobs-1.21.1-1.16.1-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "37acebf6210bc7ac7ae7b4771f8656d25a95fc281788a3d368b2bda03a57d5d6949a158481ae78474e950d325ab013e9a6b26e030ef003a796db247721a397bb",
+   "side": "both"
+  },
+  {
+   "path": "mods/incontrol-1.21-10.5.0.jar",
+   "url": "https://cdn.modrinth.com/data/KpICtuVx/versions/fobJgvIJ/incontrol-1.21-10.5.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "9291bedbde29de10582772921db10fb7125b86791a124c4a5ae928510ba0b3987610d472c2f6961e354d7a21e822a6eb112691fd9fa82ea2a78b44c7a548eabc",
+   "side": "both"
+  },
+  {
+   "path": "mods/Jade-1.21.1-NeoForge-15.11.0.jar",
+   "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "c26cc015e2282eaad9e8810e78bbb418cdfeb4393734ef7bcfeafa8217769fdf297b03e11613457a34f06350f8ef6984c118dfb7324f8dd22a95cbc65db4ddf4",
+   "side": "both"
+  },
+  {
+   "path": "mods/jei-1.21.1-neoforge-19.76.1.484.jar",
+   "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+   "hashAlgo": "SHA512",
+   "hash": "ba1534370217b888f4cec4381139029745ff99339fe8b0a787c10d9aa1544d178fa621766a26b01a4ea6503a249e1a3ae20275de5787aa107dff4ac007d9a9e8",
+   "side": "both"
+  },
+  {
+   "path": "mods/Kiwi-1.21.1-NeoForge-15.8.9.jar",
+   "url": "https://cdn.modrinth.com/data/ufdDoWPd/versions/YOY80nwg/Kiwi-1.21.1-NeoForge-15.8.9.jar",
+   "hashAlgo": "SHA512",
+   "hash": "b1be3f9721cf58bd72e10c17a616fe2db3d4cac7c32b86830a32fc1fc10815516f2f3e0e3f4e1dfd94ea71bebce485137af9a64777678172bcf88dd24a4ab2f9",
+   "side": "both"
+  },
+  {
+   "path": "mods/kubejs-neoforge-2101.7.2-build.381.jar",
+   "url": "https://cdn.modrinth.com/data/umyGl7zF/versions/GDXCpKlp/kubejs-neoforge-2101.7.2-build.381.jar",
+   "hashAlgo": "SHA512",
+   "hash": "f8286f9f371d0c1fb2b37e56b1dbb359dcfc5a9064a7384cbf6722450f5b5a77f05f55688d7a338b500a6f49590d51e3d3541664dfc0296e50fe573a34e5a529",
+   "side": "both"
+  },
+  {
+   "path": "mods/L_Ender's Cataclysm 1.21.1-3.33.jar",
+   "url": "https://cdn.modrinth.com/data/46KJle7n/versions/PsPYpoCC/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
+   "hashAlgo": "SHA512",
+   "hash": "289f6e8364a6e432f34803a47cff8381899a1df0fdc675170323b43fd1c09579b1320d8b4e0de5df65c609b738d450c13c89e240d6d79f607888da26b7724947",
+   "side": "both"
+  },
+  {
+   "path": "mods/lionfishapi-3.1.jar",
+   "url": "https://cdn.modrinth.com/data/FoVacERa/versions/fTRMVgyZ/lionfishapi-3.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "fdd90f19d0424c3a837111291d6ac1547d62cbcedd43b74d3a8946912f9c5212a5ea239a6969eccf678289bcb77cbb9a937db01fdaf60e57826f9a99893d19cb",
+   "side": "both"
+  },
+  {
+   "path": "mods/lootjs-neoforge-1.21.1-3.7.0.jar",
+   "url": "https://cdn.modrinth.com/data/fJFETWDN/versions/5AZDyUSn/lootjs-neoforge-1.21.1-3.7.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "fab507e70197e74ffba43bd400066f55ef58c2f91cb213efedf4acd2a2ad7876d9de905f02788a0b6831304c2177fdc9996c435bcf855eabdb4daca7581270bc",
+   "side": "both"
+  },
+  {
+   "path": "mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/GURcjz8O/versions/aQ7rY7ng/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "e98e476324229564132288f0a59bfcc897cff4cda7d12fe218563ca48d382d880662375687c69d1b4619144262ae09cbef130f4330474d8eacd37a21e8e9afb4",
+   "side": "both"
+  },
+  {
+   "path": "mods/mcw-doors-1.1.5-mc1.21.1neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/kNxa8z3e/versions/u7BRX44F/mcw-doors-1.1.5-mc1.21.1neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "43ddf00be46af91c009a95392a094f05017155214c46c7980042cbcf871864dc792416497019e688eb558897c87848bd70c282ec4a6d7b268e1ba30389ba987a",
+   "side": "both"
+  },
+  {
+   "path": "mods/mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/GmwLse2I/versions/jVdb0r4W/mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "9bf496a8db8c6074ab32374042ae15e87fe87d897e21de29d459556fa8d7d0e73f2718f28a0236181cfb3c1bc66c776b4d079f0a7084696ad490275ab1b9eb6e",
+   "side": "both"
+  },
+  {
+   "path": "mods/mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/B8jaH3P1/versions/jiXRXiSt/mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "c0e82a3d0a3ab2f2fac5fb0bdd7c7c228f084feaa816540d3d9524f341c8b108c3bb1afecadae2e8118e6c93f0e73280c62da1af4349aca87b6aa337e5e22ae4",
+   "side": "both"
+  },
+  {
+   "path": "mods/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/C7I0BCni/versions/rQUE4LCz/mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "7628aa390a689a211013e5856cca1c695729b1faa7e20da16fa1f8a3822d5b569631829e91222caa8f1b27c4a7d28ab49110502551551216de2fb471b6f2549f",
+   "side": "both"
+  },
+  {
+   "path": "mods/megacells-4.11.0.jar",
+   "url": "https://cdn.modrinth.com/data/jjuIRIVr/versions/RPG4EriK/megacells-4.11.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "a4d35f68a5103443930b132684bb30e715d7c92c8cb3b7c6b4151e728ae05b1d5d8d39ea33df0826f6cb5ca94dca5948a0b220119d76f5597d1e3cb881bfeca0",
+   "side": "both"
+  },
+  {
+   "path": "mods/MekanismGenerators-1.21.1-10.7.20.86.jar",
+   "url": "https://cdn.modrinth.com/data/OFVYKsAk/versions/iOQs2QhH/MekanismGenerators-1.21.1-10.7.20.86.jar",
+   "hashAlgo": "SHA512",
+   "hash": "884ca0754f680c665a1920860d47867df07724634a11fc96b79ac0344e1977a5e2b330821f9bacd3322006c588e27d3b73567d2121ce207425da000cff619d84",
+   "side": "both"
+  },
+  {
+   "path": "mods/Mekanism-1.21.1-10.7.20.86.jar",
+   "url": "https://cdn.modrinth.com/data/Ce6I4WUE/versions/FySlQ9qE/Mekanism-1.21.1-10.7.20.86.jar",
+   "hashAlgo": "SHA512",
+   "hash": "713b88099d6bf6cf2c0c6d49a13583b0cb4519b43ccb2d7df448e14029ea3e1e06731402e3e3cc7b383c8566fbee8b4bfaae2b8cb0c59c458f414f191a8cb143",
+   "side": "both"
+  },
+  {
+   "path": "mods/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+   "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+   "hashAlgo": "SHA512",
+   "hash": "66c19ab4325f1e1291ec9e1c8b3c8b66c6f8deac45084eba4d2b8a4b9d1e22e4365da68963e489cf66a6fc9a8c8858b2eb09ef0ab8c18bd9ccd5d507dbd10396",
+   "side": "both"
+  },
+  {
+   "path": "mods/modernfix-neoforge-5.28.0+mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "360e6f10ca3c88c65d3a579a17990bb9a385221376948e69b07856f71400b283815b746b7e8c844a1cb53830a2bf34fb7d4f2f060fda46a8355f45b3a2b88d90",
+   "side": "both"
+  },
+  {
+   "path": "mods/moonlight-1.21.1-3.9.6-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "1171fe7c097b62342049a68ab7b02b1d208aeac50617f5aea8adef11ae452cc09f634887014bbccb1cfa7dd2baa4590258cf57598bd53330f2f826f379d74c71",
+   "side": "both"
+  },
+  {
+   "path": "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+   "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "f95c0cc881211ee0442434976775e07aae40b4a2ba4e3a85455bc57ca9d3c991e239cd98374a8abd442dc9c378dcd9001e2caa1bf69991d424b5652dd7f3483b",
+   "side": "client"
+  },
+  {
+   "path": "mods/mowziesmobs-1.21.1-1.8.2.jar",
+   "url": "https://cdn.modrinth.com/data/BFbX9xcm/versions/xgAXTl17/mowziesmobs-1.21.1-1.8.2.jar",
+   "hashAlgo": "SHA512",
+   "hash": "ab10d2f759df613d5094bac26c5a8bbe144786699018f7e4ae027fc4a86632aa7f96206f2c8be9970338eadef42539614a19b41d0d70b6216c3ed1c4c4421f0a",
+   "side": "both"
+  },
+  {
+   "path": "mods/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/ZekDWLzZ/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "cb43838600b6dd2532ae6ca989aa78e698ba838103e39f38dd9a26b805b52a30c15b13c60206861c3b335bdc35edd37ea7d2d7fe98dc829e277534883abe126f",
+   "side": "both"
+  },
+  {
+   "path": "mods/rhino-2101.2.7-build.85.jar",
+   "url": "https://cdn.modrinth.com/data/sk9knFPE/versions/cQ4POTah/rhino-2101.2.7-build.85.jar",
+   "hashAlgo": "SHA512",
+   "hash": "0a6c7f4410281aeb03b815ec03487a8e80a4d3dae013d81282e447bf9c08144ef57318af614ea6d40b7d9a8c25031c557890ec792a5895a82467c1643116f693",
+   "side": "both"
+  },
+  {
+   "path": "mods/[1.21.1] SecurityCraft v1.10.2.1.jar",
+   "url": "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5dcd5a43fd3086d15e1d00cdcdd6e305aece216d769466a809ca77044ec22a799a519504845ffd6fdfd95e632b050e9dbc5e32c918fd88ce3e0e240b587a6b4f",
+   "side": "both"
+  },
+  {
+   "path": "mods/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+   "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+   "hashAlgo": "SHA512",
+   "hash": "a85209de65af7999b29af850e05ad3a045c208a005ec3a7e4e66a58f1c9d90fda501ba80a6245209a4aad856ee053c21c4f679efe8c02981746e907915e31fe1",
+   "side": "both"
+  },
+  {
+   "path": "mods/voicechat-neoforge-1.21.1-2.6.28.jar",
+   "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/1xbK8gcD/voicechat-neoforge-1.21.1-2.6.28.jar",
+   "hashAlgo": "SHA512",
+   "hash": "65d9f51d263928a670d8dda07b0240d4463a57bb40acc9758921f7adbaa3b32c2963d9dd6fabbee13307a887bdba691f0b52761395f31d664fc5680fedc3ef2f",
+   "side": "both"
+  },
+  {
+   "path": "mods/puffish_skills-0.19.2-1.21-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/8tfcI2wU/puffish_skills-0.19.2-1.21-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "0dd07a6ca391ce00975f5b6c147cd993ce83d4ab3dde634885bc124f2d7fdfdcb631425539e2dbfdf7e0925795737c27bd4560aa5a6940ac0547dbd72c130b7f",
+   "side": "both"
+  },
+  {
+   "path": "mods/SnowRealMagic-1.21.1-NeoForge-12.2.11.jar",
+   "url": "https://cdn.modrinth.com/data/iJNje1E8/versions/fPiIkYkt/SnowRealMagic-1.21.1-NeoForge-12.2.11.jar",
+   "hashAlgo": "SHA512",
+   "hash": "8522d2186b04e407fa367e41f0a854f6a0a6e56a2783b34368a69f4ee63d887f4061fb94c642c0723b2d81652ea5c9fa5544979aa881d4b266701ef22019772f",
+   "side": "both"
+  },
+  {
+   "path": "mods/snowundertrees-1.21.1-1.7.jar",
+   "url": "https://cdn.modrinth.com/data/Q3vyMuj2/versions/OYaUDns6/snowundertrees-1.21.1-1.7.jar",
+   "hashAlgo": "SHA512",
+   "hash": "1dfa76b08955af43652732360670b08fb2cb363ab9ac2531d81df16fc86f59f835ef8259fa61bbe86744a7729df6eeea7cb0328da268200f0e2d2ac8b23711d9",
+   "side": "both"
+  },
+  {
+   "path": "mods/sodium-neoforge-0.8.15+mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "6908e26136de93527135ac8985e2db6908a44f4d6177caae384a435a9cc1ca5f8f9bea8caa074ccee683284c5ee3512d30129011ae990eebacdab7a5ef8715a4",
+   "side": "client"
+  },
+  {
+   "path": "mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+   "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/vhkbiwCN/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+   "hashAlgo": "SHA512",
+   "hash": "cfeccf7af77b0fa6143d7f6371e22f4eb0901d5b05e774bc59e31ffc2ab2463e392d685ee7d3b857bd546916f51b7a065152b4bb1c7420d8ec1a9935e7cc0afc",
+   "side": "both"
+  },
+  {
+   "path": "mods/sophisticatedcore-1.21.1-1.5.52.2544.jar",
+   "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/1LO8b7wj/sophisticatedcore-1.21.1-1.5.52.2544.jar",
+   "hashAlgo": "SHA512",
+   "hash": "e300d8686fec214bfdcb2e547f8a89c7bed7036c2ee45e7352294a16546a2b5f054c6212d5c52350ba1694b4114270495eaf4787dcb0a4595fc92a114b00f7e9",
+   "side": "both"
+  },
+  {
+   "path": "mods/spark-1.10.124-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef4772af7f963c4f4868e5e2d9aef6b99c1d51bab55bf45e0e6e6b5ed4",
+   "side": "both"
+  },
+  {
+   "path": "mods/supplementaries-1.21.1-4.1.8-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/MpRgZvM7/supplementaries-1.21.1-4.1.8-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "4b7b367d85bf0f60485b4743421c52bdc02982aa0de1b5ae66f815651e9f334507f810eb795766ca8f3ba2532209bc814d0aff1c87e76cf2dceef89132f98762",
+   "side": "both"
+  },
+  {
+   "path": "mods/tenshilib-1.21.1-2.4.0-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/P2rffivS/versions/64mi0wx6/tenshilib-1.21.1-2.4.0-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "ba66c947fd9fd66f1ddd3b4380cc486ebc13e4948815f864973373a0dda87a02cbf02d7edb518071fd426ae98f7ce579184f93a5e9d4427094ede4faa1a7e055",
+   "side": "both"
+  },
+  {
+   "path": "mods/The-Hordes-1.21.1-1.6.3g.jar",
+   "url": "https://cdn.modrinth.com/data/O3HDffUR/versions/9x0Ot3kV/The-Hordes-1.21.1-1.6.3g.jar",
+   "hashAlgo": "SHA512",
+   "hash": "8173e0130e9703997c0416354c586164822b00dbac714bd736bb424aa373fd6a7bdcec61343c5b6302d8147d7eab884462f0e9317bf24a302a4c2bcb326830dc",
+   "side": "both"
+  },
+  {
+   "path": "mods/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+   "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "d56b93ddb921285624b491d6a85aba23748bec9974867399c881c257eb25a746df92a735473adf3a6875e0928a56ff78245d5238eb9207b0e45c3fec20c896dc",
+   "side": "both"
+  },
+  {
+   "path": "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+   "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13",
+   "side": "both"
+  }
+ ]
+}

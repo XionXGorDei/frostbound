@@ -1,0 +1,13 @@
+name = "Mekanism Generators"
+filename = "MekanismGenerators-1.21.1-10.7.20.86.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/OFVYKsAk/versions/iOQs2QhH/MekanismGenerators-1.21.1-10.7.20.86.jar"
+hash-format = "sha512"
+hash = "884ca0754f680c665a1920860d47867df07724634a11fc96b79ac0344e1977a5e2b330821f9bacd3322006c588e27d3b73567d2121ce207425da000cff619d84"
+
+[update]
+[update.modrinth]
+mod-id = "OFVYKsAk"
+version = "iOQs2QhH"
