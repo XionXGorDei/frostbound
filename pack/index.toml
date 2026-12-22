@@ -1,6 +1,30 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/coldsweat/main.toml"
+hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
+
+[[files]]
+file = "config/coldsweat/world.toml"
+hash = "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8"
+
+[[files]]
+file = "config/hordes-common.toml"
+hash = "d67bbb5646d8f98d4e86e700ea3d21d5ffb0474db6c16831f5435bfb274d6152"
+
+[[files]]
+file = "config/improvedmobs/common.toml"
+hash = "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "af60db3e4734f073dea57495337142d3e14b828251fdab56f53d53db8d24734a"
+
+[[files]]
+file = "config/snowrealmagic-common.yaml"
+hash = "b14041e13b1a0716a7e18a673c4134616ae816ddb336d8c4364c94be38f1cfe0"
+
+[[files]]
 file = "mods/advancedae.pw.toml"
 hash = "44791600b6d51fed024525689166334f8e3bc97cce2acef9190f244319ea6cf8"
 metafile = true
