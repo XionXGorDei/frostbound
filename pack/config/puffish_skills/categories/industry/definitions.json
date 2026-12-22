@@ -1,10 +1,41 @@
 {
+  "i_axe": {
+    "title": {
+      "text": "Лесоруб"
+    },
+    "description": {
+      "text": "Скорость топора +8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_axe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
+  },
   "i_fortune": {
     "title": {
       "text": "Чутьё рудокопа"
     },
     "description": {
-      "text": "Удача добычи +0.1 (шанс доп. дропа с руд)."
+      "text": "Удача добычи +0.08."
     },
     "icon": {
       "type": "item",
@@ -23,23 +54,24 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:fortune",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
-  "i_key_engineer": {
+  "i_k_carpenter": {
     "title": {
-      "text": "Инженер"
+      "text": "Плотник"
     },
     "description": {
-      "text": "Дальность взаимодействия +1.5, починка −15%."
+      "text": "Скорость топора +40%, дальность +0.5."
     },
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:piston"
+        "item": "minecraft:diamond_axe"
       }
     },
     "frame": {
@@ -52,29 +84,69 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "player.block_interaction_range",
-          "value": 1.5,
-          "operation": "addition"
+          "attribute": "puffish_attributes:axe_speed",
+          "value": 0.4,
+          "operation": "multiply_total"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:repair_cost",
-          "value": -0.15,
-          "operation": "multiply_total"
+          "attribute": "player.block_interaction_range",
+          "value": 0.5,
+          "operation": "addition"
         }
       }
     ],
     "cost": 3,
     "required_spent_points": 8
   },
-  "i_key_miner": {
+  "i_k_deep": {
     "title": {
-      "text": "Горный король"
+      "text": "Глубинный"
     },
     "description": {
-      "text": "Скорость добычи +15%, удача добычи +0.3."
+      "text": "Удача добычи +0.4, но скорость добычи −5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:deepslate_diamond_ore"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": -0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_drill": {
+    "title": {
+      "text": "Буровик"
+    },
+    "description": {
+      "text": "Скорость добычи +20%, скорость кирки +10%."
     },
     "icon": {
       "type": "item",
@@ -93,16 +165,206 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.15,
+          "value": 0.2,
           "operation": "multiply_base"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:fortune",
-          "value": 0.3,
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_longarm": {
+    "title": {
+      "text": "Длинная рука"
+    },
+    "description": {
+      "text": "Дальность до блоков +2, до существ +1."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:piston"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_interaction_range",
+          "value": 2,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.entity_interaction_range",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_mechanic": {
+    "title": {
+      "text": "Механик"
+    },
+    "description": {
+      "text": "Починка −25%, опыт +10%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:smithing_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.25,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_sage": {
+    "title": {
+      "text": "Мудрец"
+    },
+    "description": {
+      "text": "Опыт +25%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:enchanting_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.25,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_scavenger": {
+    "title": {
+      "text": "Мародёр"
+    },
+    "description": {
+      "text": "Удача +0.5.\n★ Способность: элиты вдвое чаще роняют Ледяные осколки."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bundle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.luck",
+          "value": 0.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "fb.scavenger"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 8
+  },
+  "i_k_snowplow": {
+    "title": {
+      "text": "Снегоплуг"
+    },
+    "description": {
+      "text": "Скорость лопаты +40%, скорость бега +5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_shovel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.4,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_total"
         }
       }
     ],
@@ -114,7 +376,7 @@
       "text": "Везунчик"
     },
     "description": {
-      "text": "Удача +0.25 (лут в сундуках, рыбалка)."
+      "text": "Удача +0.2 (лут, рыбалка)."
     },
     "icon": {
       "type": "effect",
@@ -133,18 +395,19 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "generic.luck",
-          "value": 0.25,
+          "value": 0.2,
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "i_mine": {
     "title": {
       "text": "Твёрдая рука"
     },
     "description": {
-      "text": "Скорость добычи +5%."
+      "text": "Скорость добычи +4%."
     },
     "icon": {
       "type": "effect",
@@ -163,18 +426,214 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "i_n_builder": {
+    "title": {
+      "text": "Строитель"
+    },
+    "description": {
+      "text": "Скорость лопаты и топора +10%, дальность +0.4."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:scaffolding"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_speed",
+          "value": 0.1,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_interaction_range",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "i_n_lucky": {
+    "title": {
+      "text": "Счастливчик"
+    },
+    "description": {
+      "text": "Удача +0.4, опыт +5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.luck",
+          "value": 0.4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "i_n_vein": {
+    "title": {
+      "text": "Чутьё жилы"
+    },
+    "description": {
+      "text": "Удача добычи +0.15, скорость добычи +4%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:raw_gold"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "i_n_workshop": {
+    "title": {
+      "text": "Мастерская"
+    },
+    "description": {
+      "text": "Дальность +0.8, починка −8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crafting_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "player.block_interaction_range",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "i_pick": {
+    "title": {
+      "text": "Кирочник"
+    },
+    "description": {
+      "text": "Скорость кирки +6%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stone_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
   },
   "i_reach": {
     "title": {
       "text": "Длинные руки"
     },
     "description": {
-      "text": "Дальность взаимодействия с блоками +0.5."
+      "text": "Дальность взаимодействия с блоками +0.4."
     },
     "icon": {
       "type": "item",
@@ -193,18 +652,19 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "player.block_interaction_range",
-          "value": 0.5,
+          "value": 0.4,
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "i_repair": {
     "title": {
       "text": "Бережливость"
     },
     "description": {
-      "text": "Стоимость починки на наковальне −5%."
+      "text": "Починка на наковальне −5%."
     },
     "icon": {
       "type": "item",
@@ -227,14 +687,15 @@
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "i_root": {
     "title": {
       "text": "Работяга"
     },
     "description": {
-      "text": "Копаешь на 5% быстрее."
+      "text": "Копаешь на 4% быстрее."
     },
     "icon": {
       "type": "item",
@@ -253,18 +714,50 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "i_shovel": {
+    "title": {
+      "text": "Снегоуборщик"
+    },
+    "description": {
+      "text": "Скорость лопаты +8% (снег!)."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_shovel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
   },
   "i_xp": {
     "title": {
       "text": "Смекалка"
     },
     "description": {
-      "text": "Опыт +5%."
+      "text": "Опыт +4%."
     },
     "icon": {
       "type": "item",
@@ -283,10 +776,11 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   }
 }

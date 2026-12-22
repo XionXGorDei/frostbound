@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.6.0",
+ "version": "0.7.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -540,140 +540,140 @@
    "path": "config/puffish_skills/categories/combat/category.json",
    "url": "pack/config/puffish_skills/categories/combat/category.json",
    "hashAlgo": "SHA256",
-   "hash": "f0b8e8dbaba079dd31bb888d58685367c762c37a0e9c6ef4e035178e51be89b0",
+   "hash": "bb9d80666dea44cbd0342b362bbd1b82c0be544844308c2567fa8e02a3fae7d8",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/combat/connections.json",
    "url": "pack/config/puffish_skills/categories/combat/connections.json",
    "hashAlgo": "SHA256",
-   "hash": "6f28c96bba44cc533bf8b35370a12484fe488457d8ebe483d3797f86306e0a9a",
+   "hash": "b91be769753c3bc2b55062243e894268bad34313f98c5f30c2eb3f9f96d30ea0",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/combat/definitions.json",
    "url": "pack/config/puffish_skills/categories/combat/definitions.json",
    "hashAlgo": "SHA256",
-   "hash": "c8e308636e362fdf78c97353250cf4c6a0751863b3e579fd7784d331495808e8",
+   "hash": "8c91998040f0b0f10f2a734631aa48cca073fc75d3c78f5de581a13d4b32f19d",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/combat/experience.json",
    "url": "pack/config/puffish_skills/categories/combat/experience.json",
    "hashAlgo": "SHA256",
-   "hash": "477e266233f08ac49f66c52f4fa0886a951e977d595d79116377c94869ffa67e",
+   "hash": "a3d4b715496e2608b434650c837be987697827926590ae366d0c81b5bfd99983",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/combat/skills.json",
    "url": "pack/config/puffish_skills/categories/combat/skills.json",
    "hashAlgo": "SHA256",
-   "hash": "60dece0401b45a08e35a121633b17b9076b8b4d08c1c57808dc64518a806654d",
+   "hash": "c7d1880ce843170867068222f48943979e604d245845087f669de56743823a8a",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/frost/category.json",
    "url": "pack/config/puffish_skills/categories/frost/category.json",
    "hashAlgo": "SHA256",
-   "hash": "fc4ae86200c19cfd1d6f55b5f0de7fbda2bfeac56828fe973df1eeed4468d402",
+   "hash": "33d7a43cd66680baa2a6fa41a043c056df584e9178ba1ca9ca20a28045041771",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/frost/connections.json",
    "url": "pack/config/puffish_skills/categories/frost/connections.json",
    "hashAlgo": "SHA256",
-   "hash": "6ed3b9e030cc8532ed4d23b4fe05b945fbc7363841da8a28325c3db9d76791f7",
+   "hash": "5abe8585c4f7c10c8d54ec9a8485d4bd9c877ff03bcedd0c89b1ac95ec40de06",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/frost/definitions.json",
    "url": "pack/config/puffish_skills/categories/frost/definitions.json",
    "hashAlgo": "SHA256",
-   "hash": "7e8f715849742cc038753aea84f5f2601cb482b4230f1aa6474a7a1aa6b85b24",
+   "hash": "22052209eb8570e3a22221e2fafe78ec4d5957d1156f62dd99d7a2a8e0ece829",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/frost/experience.json",
    "url": "pack/config/puffish_skills/categories/frost/experience.json",
    "hashAlgo": "SHA256",
-   "hash": "5b47c22dce2d1ba5f285d03d01f9e8e545a3cefcb955b23da98ac223522cf1a4",
+   "hash": "58dae701511f3940770813eee63d130359ed0569ba3c748040736310bb8f9f22",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/frost/skills.json",
    "url": "pack/config/puffish_skills/categories/frost/skills.json",
    "hashAlgo": "SHA256",
-   "hash": "0a4c753a79a46375e58bdfb84248b7c5abfb4ae81944ce23b00e0805c21293fb",
+   "hash": "e84c2a5c34f457c4671024f2ad49bf6483b90df948df9122844860e663222118",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/industry/category.json",
    "url": "pack/config/puffish_skills/categories/industry/category.json",
    "hashAlgo": "SHA256",
-   "hash": "d8d75204a5b2d3f9c88e3ca495369252646ee0b496caed2bbf9549dfc0dd878c",
+   "hash": "0d2a11467190306eeff4af8594e00657c30abdeb4021ee262c2e8bc26f61f078",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/industry/connections.json",
    "url": "pack/config/puffish_skills/categories/industry/connections.json",
    "hashAlgo": "SHA256",
-   "hash": "a24172bd2c62615bc6d28dee489ba22a8590551c5a926918ae6b867127bbc4a8",
+   "hash": "1c4a88fbcd3fc9b571bad1d056a8c60c3da2d6008d668c6f7d510bb792cf5383",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/industry/definitions.json",
    "url": "pack/config/puffish_skills/categories/industry/definitions.json",
    "hashAlgo": "SHA256",
-   "hash": "8709e9abce423245ee0d185f7188eddba6aa7b2caadc5789696f0da739af1800",
+   "hash": "28e9cd1822bcc277dcd6906449047c749ac64dab91c79c9c0404418fac1bb308",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/industry/experience.json",
    "url": "pack/config/puffish_skills/categories/industry/experience.json",
    "hashAlgo": "SHA256",
-   "hash": "0edbe58cbebddf1cbfffe1d08aac7a7ac5c65e4cd153bece80d503db75250e2f",
+   "hash": "ff3f0aa7a58be09a4bc75788cc9b8bd32138bb0eea44194e1bd3553759d7eb09",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/industry/skills.json",
    "url": "pack/config/puffish_skills/categories/industry/skills.json",
    "hashAlgo": "SHA256",
-   "hash": "79c7c8a84172355b936c151b84534e9fd37a55bb75ad4b74eab7d4416f6434b5",
+   "hash": "96c6bc8cef0b3c205fe0b1aa1bfa3d81f5cffbae08c3d4cfe981459df1f16dc4",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/survival/category.json",
    "url": "pack/config/puffish_skills/categories/survival/category.json",
    "hashAlgo": "SHA256",
-   "hash": "e8e788c721636d25e32189e63d7dad0c2e0941737d1a142e6acd0e07ad3f06dc",
+   "hash": "bbe45ae629409af32a75ed8ea0c273baa6805ca39a6ac0eb7ee5fd40b0990065",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/survival/connections.json",
    "url": "pack/config/puffish_skills/categories/survival/connections.json",
    "hashAlgo": "SHA256",
-   "hash": "33191984fbf42ca6bb1797765da974edae27f33ae4720e01f5ac4afb1bf287b6",
+   "hash": "32de3dfcdae9d74ac57b0a1235efa88e0f22808444bd23e1493c0f89dccc4627",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/survival/definitions.json",
    "url": "pack/config/puffish_skills/categories/survival/definitions.json",
    "hashAlgo": "SHA256",
-   "hash": "2fec3f62ae5a0132daf128efba1b3079e952ba6a5cb8e3bc906945c0ba8ce225",
+   "hash": "2ce1de3f5f0af73f8981088abcb50c31bf9a7af9bdb8bea756be70e53e40a8a6",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/survival/experience.json",
    "url": "pack/config/puffish_skills/categories/survival/experience.json",
    "hashAlgo": "SHA256",
-   "hash": "34b4bda151b1eb29e2c841362caba8e556cada776abc7592ed56358299276555",
+   "hash": "465b5789dfba962de57ea11f9b35e2a99ea8f41230b93a7605d9e20288d5eb1f",
    "side": "both"
   },
   {
    "path": "config/puffish_skills/categories/survival/skills.json",
    "url": "pack/config/puffish_skills/categories/survival/skills.json",
    "hashAlgo": "SHA256",
-   "hash": "21f637f697176ac35e6ecbef832586e9021b7b0f3a0703e74ba719b43951616c",
+   "hash": "d81e1b3333d64781adb0405c57ec153cfa45b1b9a2d70f9651e04ccd62540ace",
    "side": "both"
   },
   {
@@ -747,10 +747,10 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.4.0.jar",
-   "url": "pack/mods/frostescalation-0.4.0.jar",
+   "path": "mods/frostescalation-0.5.0.jar",
+   "url": "pack/mods/frostescalation-0.5.0.jar",
    "hashAlgo": "SHA256",
-   "hash": "bff259767c6bf14abea85e994e2d1f0dc7eb105c095fe98753a045d4e7a2fe7a",
+   "hash": "084464d4a11e21b19cad678373e33db6fad1948bb381a4550ed1c3a2e2685559",
    "side": "both"
   }
  ]

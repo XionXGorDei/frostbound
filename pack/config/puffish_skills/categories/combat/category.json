@@ -3,7 +3,7 @@
     "text": "⚔ Бой"
   },
   "description": {
-    "text": "Опыт: убийства мобов (элиты дают втрое больше). Роль выбирается один раз."
+    "text": "Опыт: убийства мобов (элиты дают втрое больше). Роль выбирается один раз.\nМожно потратить 18 очков из 68 — выбирай путь."
   },
   "icon": {
     "type": "item",
@@ -13,5 +13,6 @@
   },
   "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
   "unlocked_by_default": true,
+  "spent_points_limit": 18,
   "exclusive_root": true
 }

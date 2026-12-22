@@ -5,59 +5,94 @@
     "definition": "f_root",
     "root": true
   },
-  "b0_1": {
-    "x": 25,
-    "y": -25,
+  "ice1": {
+    "x": 0,
+    "y": -34,
     "definition": "f_reflect"
   },
-  "b0_2": {
-    "x": 51,
-    "y": -51,
-    "definition": "f_steal"
+  "ice2": {
+    "x": 0,
+    "y": -68,
+    "definition": "f_coldres"
   },
-  "b0_3": {
-    "x": 76,
-    "y": -76,
-    "definition": "f_reflect"
-  },
-  "b0_4": {
-    "x": 102,
+  "ice3": {
+    "x": 0,
     "y": -102,
-    "definition": "f_key"
+    "definition": "f_n_shell"
   },
-  "b1_1": {
+  "ice4": {
     "x": 0,
-    "y": 36,
-    "definition": "f_stealth"
+    "y": -136,
+    "definition": "f_reflect"
   },
-  "b1_2": {
+  "ice5": {
     "x": 0,
-    "y": 72,
+    "y": -170,
+    "definition": "f_k_fortress"
+  },
+  "iceside": {
+    "x": 34,
+    "y": -102,
+    "definition": "f_coldres"
+  },
+  "cold1": {
+    "x": 34,
+    "y": 34,
     "definition": "f_shred"
   },
-  "b1_3": {
-    "x": 0,
-    "y": 108,
-    "definition": "f_damp"
-  },
-  "b1_4": {
-    "x": 0,
-    "y": 144,
-    "definition": "f_shred"
-  },
-  "b2_1": {
-    "x": -34,
-    "y": -12,
-    "definition": "f_damp"
-  },
-  "b2_2": {
-    "x": -68,
-    "y": -25,
+  "cold2": {
+    "x": 68,
+    "y": 68,
     "definition": "f_steal"
   },
-  "b2_3": {
-    "x": -101,
-    "y": -37,
+  "cold3": {
+    "x": 102,
+    "y": 102,
+    "definition": "f_n_froststrike"
+  },
+  "cold4": {
+    "x": 136,
+    "y": 136,
+    "definition": "f_shred"
+  },
+  "cold5": {
+    "x": 170,
+    "y": 170,
+    "definition": "f_k_eternal"
+  },
+  "coldside": {
+    "x": 68,
+    "y": 136,
+    "definition": "f_steal"
+  },
+  "storm1": {
+    "x": -34,
+    "y": 34,
     "definition": "f_stealth"
+  },
+  "storm2": {
+    "x": -68,
+    "y": 68,
+    "definition": "f_speed"
+  },
+  "storm3": {
+    "x": -102,
+    "y": 102,
+    "definition": "f_n_icewalker"
+  },
+  "storm4": {
+    "x": -136,
+    "y": 136,
+    "definition": "f_stealth"
+  },
+  "storm5": {
+    "x": -170,
+    "y": 170,
+    "definition": "f_k_spirit"
+  },
+  "stormside": {
+    "x": -136,
+    "y": 68,
+    "definition": "f_speed"
   }
 }

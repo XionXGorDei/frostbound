@@ -3,7 +3,7 @@
     "text": "❄ Выживание"
   },
   "description": {
-    "text": "Опыт: еда, полученный урон, пройденный путь."
+    "text": "Опыт: еда, полученный урон, пройденный путь.\nМожно потратить 30 очков из 57 — выбирай путь."
   },
   "icon": {
     "type": "item",
@@ -12,5 +12,6 @@
     }
   },
   "background": "minecraft:textures/block/snow.png",
-  "unlocked_by_default": true
+  "unlocked_by_default": true,
+  "spent_points_limit": 30
 }

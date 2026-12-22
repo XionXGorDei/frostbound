@@ -5,6 +5,7 @@ import java.util.EnumSet;
 import dev.frostbound.escalation.Config;
 import dev.frostbound.escalation.RewardCommands;
 import dev.frostbound.escalation.item.ModItems;
+import dev.frostbound.escalation.skill.SkillAbilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -93,7 +94,11 @@ public final class TraitEffects {
     public static void onDrops(LivingDropsEvent event) {
         LivingEntity entity = event.getEntity();
         if (!event.isRecentlyHit() || Trait.of(entity).isEmpty()) return;
-        if (entity.getRandom().nextDouble() < Config.ELITE_SHARD_CHANCE.get()) {
+        double chance = Config.ELITE_SHARD_CHANCE.get();
+        if (event.getSource().getEntity() instanceof ServerPlayer killer && SkillAbilities.has(killer, SkillAbilities.SCAVENGER)) {
+            chance = Math.min(1.0, chance * 2);
+        }
+        if (entity.getRandom().nextDouble() < chance) {
             event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(),
                     new ItemStack(ModItems.FROST_SHARD.get())));
         }

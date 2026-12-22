@@ -3,7 +3,7 @@
     "text": "⚙ Промышленник"
   },
   "description": {
-    "text": "Опыт: добыча камня и руд."
+    "text": "Опыт: добыча камня и руд.\nМожно потратить 22 очков из 49 — выбирай путь."
   },
   "icon": {
     "type": "item",
@@ -12,5 +12,6 @@
     }
   },
   "background": "minecraft:textures/block/stone.png",
-  "unlocked_by_default": true
+  "unlocked_by_default": true,
+  "spent_points_limit": 22
 }

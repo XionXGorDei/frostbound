@@ -5,94 +5,184 @@
     "definition": "s_root",
     "root": true
   },
-  "b0_1": {
+  "cold1": {
     "x": 0,
-    "y": -36,
+    "y": -34,
     "definition": "s_damp"
   },
-  "b0_2": {
+  "cold2": {
     "x": 0,
-    "y": -72,
+    "y": -68,
     "definition": "s_res"
   },
-  "b0_3": {
+  "cold3": {
     "x": 0,
-    "y": -108,
+    "y": -102,
+    "definition": "s_n_hide"
+  },
+  "colda1": {
+    "x": 34,
+    "y": -136,
     "definition": "s_damp"
   },
-  "b0_4": {
-    "x": 0,
-    "y": -144,
+  "colda2": {
+    "x": 68,
+    "y": -170,
+    "definition": "s_damp"
+  },
+  "colda3": {
+    "x": 102,
+    "y": -204,
+    "definition": "s_k_winterchild"
+  },
+  "coldb1": {
+    "x": -34,
+    "y": -136,
     "definition": "s_res"
   },
-  "b0_5": {
-    "x": 0,
-    "y": -180,
-    "definition": "s_damp"
-  },
-  "b0_6": {
-    "x": 0,
-    "y": -216,
-    "definition": "s_key_cold"
-  },
-  "b1_1": {
-    "x": 31,
-    "y": 18,
+  "coldb2": {
+    "x": -68,
+    "y": -170,
     "definition": "s_hp"
   },
-  "b1_2": {
-    "x": 62,
-    "y": 36,
+  "coldb3": {
+    "x": -102,
+    "y": -204,
+    "definition": "s_k_walrus"
+  },
+  "life1": {
+    "x": 34,
+    "y": 0,
+    "definition": "s_hp"
+  },
+  "life2": {
+    "x": 68,
+    "y": 0,
     "definition": "s_regen"
   },
-  "b1_3": {
-    "x": 94,
-    "y": 54,
-    "definition": "s_hp"
+  "life3": {
+    "x": 102,
+    "y": 0,
+    "definition": "s_n_heart"
   },
-  "b1_4": {
-    "x": 125,
-    "y": 72,
+  "lifea1": {
+    "x": 136,
+    "y": 34,
     "definition": "s_heal"
   },
-  "b1_5": {
-    "x": 156,
-    "y": 90,
-    "definition": "s_hp"
-  },
-  "b1_6": {
-    "x": 187,
-    "y": 108,
-    "definition": "s_key_life"
-  },
-  "b2_1": {
-    "x": -31,
-    "y": 18,
-    "definition": "s_eat"
-  },
-  "b2_2": {
-    "x": -62,
-    "y": 36,
-    "definition": "s_fall"
-  },
-  "b2_3": {
-    "x": -94,
-    "y": 54,
-    "definition": "s_eat"
-  },
-  "b2_4": {
-    "x": -125,
-    "y": 72,
-    "definition": "s_fall"
-  },
-  "b2_5": {
-    "x": -156,
-    "y": 90,
+  "lifea2": {
+    "x": 170,
+    "y": 68,
     "definition": "s_regen"
   },
-  "b2_6": {
-    "x": -187,
-    "y": 108,
-    "definition": "s_key_walk"
+  "lifea3": {
+    "x": 204,
+    "y": 102,
+    "definition": "s_k_secondwind"
+  },
+  "lifeb1": {
+    "x": 136,
+    "y": -34,
+    "definition": "s_hp"
+  },
+  "lifeb2": {
+    "x": 170,
+    "y": -68,
+    "definition": "s_hp"
+  },
+  "lifeb3": {
+    "x": 204,
+    "y": -102,
+    "definition": "s_k_bear"
+  },
+  "walk1": {
+    "x": 0,
+    "y": 34,
+    "definition": "s_speed"
+  },
+  "walk2": {
+    "x": 0,
+    "y": 68,
+    "definition": "s_fall"
+  },
+  "walk3": {
+    "x": 0,
+    "y": 102,
+    "definition": "s_n_light"
+  },
+  "walka1": {
+    "x": -34,
+    "y": 136,
+    "definition": "s_speed"
+  },
+  "walka2": {
+    "x": -68,
+    "y": 170,
+    "definition": "s_sprint"
+  },
+  "walka3": {
+    "x": -102,
+    "y": 204,
+    "definition": "s_k_tracker"
+  },
+  "walkb1": {
+    "x": 34,
+    "y": 136,
+    "definition": "s_jump"
+  },
+  "walkb2": {
+    "x": 68,
+    "y": 170,
+    "definition": "s_fall"
+  },
+  "walkb3": {
+    "x": 102,
+    "y": 204,
+    "definition": "s_k_leopard"
+  },
+  "food1": {
+    "x": -34,
+    "y": 0,
+    "definition": "s_eat"
+  },
+  "food2": {
+    "x": -68,
+    "y": 0,
+    "definition": "s_regen"
+  },
+  "food3": {
+    "x": -102,
+    "y": 0,
+    "definition": "s_n_cook"
+  },
+  "fooda1": {
+    "x": -136,
+    "y": -34,
+    "definition": "s_regen"
+  },
+  "fooda2": {
+    "x": -170,
+    "y": -68,
+    "definition": "s_damp"
+  },
+  "fooda3": {
+    "x": -204,
+    "y": -102,
+    "definition": "s_k_hearth"
+  },
+  "foodb1": {
+    "x": -136,
+    "y": 34,
+    "definition": "s_eat"
+  },
+  "foodb2": {
+    "x": -170,
+    "y": 68,
+    "definition": "s_heal"
+  },
+  "foodb3": {
+    "x": -204,
+    "y": 102,
+    "definition": "s_k_tireless"
   }
 }

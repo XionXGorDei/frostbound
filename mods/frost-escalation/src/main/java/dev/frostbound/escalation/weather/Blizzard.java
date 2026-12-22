@@ -3,6 +3,7 @@ package dev.frostbound.escalation.weather;
 import java.util.List;
 
 import dev.frostbound.escalation.Config;
+import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.world.DayTicker;
 import dev.frostbound.escalation.world.WorldDays;
 import net.minecraft.ChatFormatting;
@@ -54,7 +55,7 @@ public final class Blizzard {
         int interval = Config.BLIZZARD_SPAWN_INTERVAL.get();
         for (ServerPlayer player : overworld.players()) {
             if (player.isCreative() || player.isSpectator() || !isOutdoors(player)) continue;
-            frost(player);
+            if (!SkillAbilities.has(player, SkillAbilities.THICK_BLOOD)) frost(player);
             if ((server.getTickCount() + player.getId()) % interval == 0) spawnAround(overworld, player);
         }
     }

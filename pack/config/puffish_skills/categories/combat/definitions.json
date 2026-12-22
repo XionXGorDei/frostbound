@@ -27,14 +27,15 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "c_aspeed": {
     "title": {
-      "text": "Ярость"
+      "text": "Шквал ударов"
     },
     "description": {
-      "text": "Скорость атаки +5%."
+      "text": "Скорость атаки +4%."
     },
     "icon": {
       "type": "item",
@@ -53,23 +54,55 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "generic.attack_speed",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
-  "c_bowspeed": {
+  "c_axe": {
     "title": {
-      "text": "Тугая тетива"
+      "text": "Топорщик"
     },
     "description": {
-      "text": "Скорость стрел из лука и арбалета +8%."
+      "text": "Урон топором +6%."
     },
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:crossbow"
+        "item": "minecraft:stone_axe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_damage",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_bow": {
+    "title": {
+      "text": "Тугая тетива"
+    },
+    "description": {
+      "text": "Скорость стрел из лука +8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:string"
       }
     },
     "frame": {
@@ -86,18 +119,71 @@
           "value": 0.08,
           "operation": "multiply_total"
         }
-      },
+      }
+    ],
+    "cost": 1
+  },
+  "c_center": {
+    "title": {
+      "text": "Охотник на элит"
+    },
+    "description": {
+      "text": "★ Способность: +15% урона по элитным мобам и Вестнику мороза."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "frostescalation:frost_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:tag",
+        "data": {
+          "tag": "fb.elite_hunter"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "c_g_armor": {
+    "title": {
+      "text": "Наплечники"
+    },
+    "description": {
+      "text": "+1 броня."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:crossbow_projectile_speed",
-          "value": 0.08,
-          "operation": "multiply_total"
+          "attribute": "generic.armor",
+          "value": 1,
+          "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
-  "c_hp": {
+  "c_g_hp": {
     "title": {
       "text": "Широкие плечи"
     },
@@ -125,7 +211,311 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "c_g_speed": {
+    "title": {
+      "text": "Боевая стойка"
+    },
+    "description": {
+      "text": "Скорость +3%."
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "minecraft:speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.03,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_k_avenger": {
+    "title": {
+      "text": "Мститель"
+    },
+    "description": {
+      "text": "Отражаешь 12% урона, ближний урон +6%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:trident"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
+  },
+  "c_k_bastion": {
+    "title": {
+      "text": "Бастион"
+    },
+    "description": {
+      "text": "Урон по тебе −12%, +3 брони, но скорость −5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.12,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.armor",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": -0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
+  },
+  "c_k_bloodsucker": {
+    "title": {
+      "text": "Кровопийца"
+    },
+    "description": {
+      "text": "Вампиризм +5%, лечение +15%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ghast_tear"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:life_steal",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.15,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
+  },
+  "c_k_executioner": {
+    "title": {
+      "text": "Палач"
+    },
+    "description": {
+      "text": "Ближний урон +15%, пробивание брони +12%, но −1 сердце."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_axe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.15,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.max_health",
+          "value": -2,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
+  },
+  "c_k_hunter": {
+    "title": {
+      "text": "Охотник"
+    },
+    "description": {
+      "text": "Скорость +8%, мобы замечают тебя гораздо позже, дальний урон +5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:leather_helmet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
+  },
+  "c_k_sniper": {
+    "title": {
+      "text": "Снайпер"
+    },
+    "description": {
+      "text": "Дальний урон +15%, пробивание брони +10%, но скорость −4%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.15,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.movement_speed",
+          "value": -0.04,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 3,
+    "required_spent_points": 10
   },
   "c_kb": {
     "title": {
@@ -155,165 +545,8 @@
           "operation": "addition"
         }
       }
-    ]
-  },
-  "c_key_berserk": {
-    "title": {
-      "text": "Безумие битвы"
-    },
-    "description": {
-      "text": "Урон в ближнем бою +12%, вампиризм +4%."
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_axe"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:melee_damage",
-          "value": 0.12,
-          "operation": "multiply_total"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:life_steal",
-          "value": 0.04,
-          "operation": "addition"
-        }
-      }
     ],
-    "cost": 3,
-    "required_spent_points": 8
-  },
-  "c_key_guard": {
-    "title": {
-      "text": "Несокрушимый"
-    },
-    "description": {
-      "text": "Урон −10%, +2 сердца, отражение 10% урона."
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.1,
-          "operation": "multiply_total"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "generic.max_health",
-          "value": 4,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:damage_reflection",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 3,
-    "required_spent_points": 8
-  },
-  "c_key_ranger": {
-    "title": {
-      "text": "Снайпер"
-    },
-    "description": {
-      "text": "Урон в дальнем бою +12%, пробивание брони +10%."
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:spectral_arrow"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.12,
-          "operation": "multiply_total"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:armor_shred",
-          "value": 0.1,
-          "operation": "addition"
-        }
-      }
-    ],
-    "cost": 3,
-    "required_spent_points": 8
-  },
-  "c_lifesteal": {
-    "title": {
-      "text": "Кровь за кровь"
-    },
-    "description": {
-      "text": "Вампиризм +2% от нанесённого урона."
-    },
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:redstone"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:life_steal",
-          "value": 0.02,
-          "operation": "addition"
-        }
-      }
-    ]
+    "cost": 1
   },
   "c_melee": {
     "title": {
@@ -343,7 +576,133 @@
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "c_n_aim": {
+    "title": {
+      "text": "Твёрдая рука"
+    },
+    "description": {
+      "text": "Дальний урон +6%, скорость стрел и болтов +6%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:target"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:bow_projectile_speed",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:crossbow_projectile_speed",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "c_n_rage": {
+    "title": {
+      "text": "Ярость"
+    },
+    "description": {
+      "text": "Ближний урон +6%, скорость атаки +5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.attack_speed",
+          "value": 0.05,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 2
+  },
+  "c_n_wall": {
+    "title": {
+      "text": "Щит отряда"
+    },
+    "description": {
+      "text": "+2 брони, сопротивление отбрасыванию +15%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_door"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.knockback_resistance",
+          "value": 0.15,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 2
   },
   "c_ranged": {
     "title": {
@@ -373,14 +732,46 @@
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "c_reflect": {
+    "title": {
+      "text": "Шипы"
+    },
+    "description": {
+      "text": "Отражаешь 3% полученного урона."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cactus"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:damage_reflection",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
   },
   "c_resist": {
     "title": {
       "text": "Стойкость"
     },
     "description": {
-      "text": "Получаемый урон −3%."
+      "text": "Получаемый урон −2.5%."
     },
     "icon": {
       "type": "effect",
@@ -399,18 +790,19 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.03,
+          "value": 0.025,
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "c_root_berserk": {
     "title": {
       "text": "Берсерк"
     },
     "description": {
-      "text": "Путь ближнего боя. Выбор роли навсегда."
+      "text": "Роль ближнего боя: урон +5%. Роль выбирается один раз."
     },
     "icon": {
       "type": "item",
@@ -433,14 +825,15 @@
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "c_root_guard": {
     "title": {
       "text": "Страж"
     },
     "description": {
-      "text": "Путь защитника. Выбор роли навсегда."
+      "text": "Роль защитника: +2 брони. Роль выбирается один раз."
     },
     "icon": {
       "type": "item",
@@ -463,14 +856,15 @@
           "operation": "addition"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
   "c_root_ranger": {
     "title": {
       "text": "Стрелок"
     },
     "description": {
-      "text": "Путь дальнего боя. Выбор роли навсегда."
+      "text": "Роль дальнего боя: урон +5%. Роль выбирается один раз."
     },
     "icon": {
       "type": "item",
@@ -493,14 +887,15 @@
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
   },
-  "c_speed": {
+  "c_rspeed": {
     "title": {
       "text": "Лёгкий шаг"
     },
     "description": {
-      "text": "Скорость передвижения +4%."
+      "text": "Скорость передвижения +3%."
     },
     "icon": {
       "type": "effect",
@@ -519,10 +914,197 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "generic.movement_speed",
-          "value": 0.04,
+          "value": 0.03,
           "operation": "multiply_total"
         }
       }
-    ]
+    ],
+    "cost": 1
+  },
+  "c_shred": {
+    "title": {
+      "text": "Рассечение"
+    },
+    "description": {
+      "text": "Пробивание брони +4%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_steal": {
+    "title": {
+      "text": "Жажда крови"
+    },
+    "description": {
+      "text": "Вампиризм +1.5%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:life_steal",
+          "value": 0.015,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_stealth": {
+    "title": {
+      "text": "Маскировка"
+    },
+    "description": {
+      "text": "Мобы замечают тебя позже."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:white_carpet"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_sword": {
+    "title": {
+      "text": "Мечник"
+    },
+    "description": {
+      "text": "Урон мечом +6%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stone_sword"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.06,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_tough": {
+    "title": {
+      "text": "Прочные латы"
+    },
+    "description": {
+      "text": "Прочность брони +1."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:diamond_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "generic.armor_toughness",
+          "value": 1,
+          "operation": "addition"
+        }
+      }
+    ],
+    "cost": 1
+  },
+  "c_xbow": {
+    "title": {
+      "text": "Тяжёлый арбалет"
+    },
+    "description": {
+      "text": "Скорость болтов из арбалета +8%."
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:crossbow"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:crossbow_projectile_speed",
+          "value": 0.08,
+          "operation": "multiply_total"
+        }
+      }
+    ],
+    "cost": 1
   }
 }

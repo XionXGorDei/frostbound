@@ -3,63 +3,135 @@
     "bidirectional": [
       [
         "root",
-        "b0_1"
+        "mine1"
       ],
       [
-        "b0_1",
-        "b0_2"
+        "mine1",
+        "mine2"
       ],
       [
-        "b0_2",
-        "b0_3"
+        "mine2",
+        "mine3"
       ],
       [
-        "b0_3",
-        "b0_4"
+        "mine3",
+        "minea1"
       ],
       [
-        "b0_4",
-        "b0_5"
+        "minea1",
+        "minea2"
       ],
       [
-        "b0_5",
-        "b0_6"
+        "mine3",
+        "mineb1"
       ],
       [
-        "root",
-        "b1_1"
-      ],
-      [
-        "b1_1",
-        "b1_2"
-      ],
-      [
-        "b1_2",
-        "b1_3"
-      ],
-      [
-        "b1_3",
-        "b1_4"
-      ],
-      [
-        "b1_4",
-        "b1_5"
-      ],
-      [
-        "b1_5",
-        "b1_6"
+        "mineb1",
+        "mineb2"
       ],
       [
         "root",
-        "b2_1"
+        "eng1"
       ],
       [
-        "b2_1",
-        "b2_2"
+        "eng1",
+        "eng2"
       ],
       [
-        "b2_2",
-        "b2_3"
+        "eng2",
+        "eng3"
+      ],
+      [
+        "eng3",
+        "enga1"
+      ],
+      [
+        "enga1",
+        "enga2"
+      ],
+      [
+        "eng3",
+        "engb1"
+      ],
+      [
+        "engb1",
+        "engb2"
+      ],
+      [
+        "root",
+        "luck1"
+      ],
+      [
+        "luck1",
+        "luck2"
+      ],
+      [
+        "luck2",
+        "luck3"
+      ],
+      [
+        "luck3",
+        "lucka1"
+      ],
+      [
+        "lucka1",
+        "lucka2"
+      ],
+      [
+        "luck3",
+        "luckb1"
+      ],
+      [
+        "luckb1",
+        "luckb2"
+      ],
+      [
+        "root",
+        "build1"
+      ],
+      [
+        "build1",
+        "build2"
+      ],
+      [
+        "build2",
+        "build3"
+      ],
+      [
+        "build3",
+        "builda1"
+      ],
+      [
+        "builda1",
+        "builda2"
+      ],
+      [
+        "build3",
+        "buildb1"
+      ],
+      [
+        "buildb1",
+        "buildb2"
+      ]
+    ]
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "minea2",
+        "mineb2"
+      ],
+      [
+        "enga2",
+        "engb2"
+      ],
+      [
+        "lucka2",
+        "luckb2"
+      ],
+      [
+        "builda2",
+        "buildb2"
       ]
     ]
   }

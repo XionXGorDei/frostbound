@@ -10,6 +10,7 @@ import dev.frostbound.escalation.mob.MobScaling;
 import dev.frostbound.escalation.mob.TraitEffects;
 import dev.frostbound.escalation.net.SyncPayload;
 import dev.frostbound.escalation.siege.FrostNight;
+import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +39,7 @@ public final class FrostEscalation {
         NeoForge.EVENT_BUS.register(FrostCommand.class);
         NeoForge.EVENT_BUS.register(Blizzard.class);
         NeoForge.EVENT_BUS.register(FrostNight.class);
+        NeoForge.EVENT_BUS.register(SkillAbilities.class);
 
         if (FMLEnvironment.dist.isClient()) {
             dev.frostbound.escalation.client.ClientSetup.init(modBus, container);

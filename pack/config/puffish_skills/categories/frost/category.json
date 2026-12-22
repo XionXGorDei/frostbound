@@ -3,7 +3,7 @@
     "text": "✦ Ледяная душа"
   },
   "description": {
-    "text": "Опыт: убийство элит (25), Вестника мороза (150), пережитая Ледяная ночь (100)."
+    "text": "Опыт только за угрозы зимы: элита 25, Вестник мороза 150, пережитая Ледяная ночь 100. Финал — только один.\nМожно потратить 18 очков из 31 — выбирай путь."
   },
   "icon": {
     "type": "item",
@@ -12,5 +12,6 @@
     }
   },
   "background": "minecraft:textures/block/blue_ice.png",
-  "unlocked_by_default": true
+  "unlocked_by_default": true,
+  "spent_points_limit": 18
 }

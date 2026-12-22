@@ -42,5 +42,6 @@
   "hud.frostescalation.night_active": "ЛЕДЯНАЯ НОЧЬ",
   "hud.frostescalation.night_tonight": "Ледяная ночь сегодня",
   "hud.frostescalation.night_in": "Ледяная ночь через %s дн.",
-  "command.frostescalation.no_night": "Ледяных ночей пока нет"
+  "command.frostescalation.no_night": "Ледяных ночей пока нет",
+  "message.frostescalation.second_wind": "★ Второе дыхание!"
 }

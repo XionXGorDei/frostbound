@@ -5,79 +5,144 @@
     "definition": "i_root",
     "root": true
   },
-  "b0_1": {
-    "x": 18,
-    "y": -31,
+  "mine1": {
+    "x": 0,
+    "y": -34,
     "definition": "i_mine"
   },
-  "b0_2": {
-    "x": 36,
-    "y": -62,
+  "mine2": {
+    "x": 0,
+    "y": -68,
     "definition": "i_fortune"
   },
-  "b0_3": {
-    "x": 54,
-    "y": -94,
-    "definition": "i_mine"
+  "mine3": {
+    "x": 0,
+    "y": -102,
+    "definition": "i_n_vein"
   },
-  "b0_4": {
-    "x": 72,
-    "y": -125,
+  "minea1": {
+    "x": 34,
+    "y": -136,
     "definition": "i_fortune"
   },
-  "b0_5": {
-    "x": 90,
-    "y": -156,
-    "definition": "i_mine"
+  "minea2": {
+    "x": 68,
+    "y": -170,
+    "definition": "i_k_deep"
   },
-  "b0_6": {
-    "x": 108,
-    "y": -187,
-    "definition": "i_key_miner"
+  "mineb1": {
+    "x": -34,
+    "y": -136,
+    "definition": "i_pick"
   },
-  "b1_1": {
-    "x": 18,
-    "y": 31,
+  "mineb2": {
+    "x": -68,
+    "y": -170,
+    "definition": "i_k_drill"
+  },
+  "eng1": {
+    "x": 34,
+    "y": 0,
     "definition": "i_reach"
   },
-  "b1_2": {
-    "x": 36,
-    "y": 62,
+  "eng2": {
+    "x": 68,
+    "y": 0,
     "definition": "i_repair"
   },
-  "b1_3": {
-    "x": 54,
-    "y": 94,
-    "definition": "i_xp"
+  "eng3": {
+    "x": 102,
+    "y": 0,
+    "definition": "i_n_workshop"
   },
-  "b1_4": {
-    "x": 72,
-    "y": 125,
+  "enga1": {
+    "x": 136,
+    "y": 34,
+    "definition": "i_repair"
+  },
+  "enga2": {
+    "x": 170,
+    "y": 68,
+    "definition": "i_k_mechanic"
+  },
+  "engb1": {
+    "x": 136,
+    "y": -34,
     "definition": "i_reach"
   },
-  "b1_5": {
-    "x": 90,
-    "y": 156,
-    "definition": "i_repair"
+  "engb2": {
+    "x": 170,
+    "y": -68,
+    "definition": "i_k_longarm"
   },
-  "b1_6": {
-    "x": 108,
-    "y": 187,
-    "definition": "i_key_engineer"
-  },
-  "b2_1": {
-    "x": -36,
-    "y": 0,
+  "luck1": {
+    "x": 0,
+    "y": 34,
     "definition": "i_luck"
   },
-  "b2_2": {
-    "x": -72,
-    "y": 0,
+  "luck2": {
+    "x": 0,
+    "y": 68,
     "definition": "i_xp"
   },
-  "b2_3": {
-    "x": -108,
-    "y": 0,
+  "luck3": {
+    "x": 0,
+    "y": 102,
+    "definition": "i_n_lucky"
+  },
+  "lucka1": {
+    "x": -34,
+    "y": 136,
     "definition": "i_luck"
+  },
+  "lucka2": {
+    "x": -68,
+    "y": 170,
+    "definition": "i_k_scavenger"
+  },
+  "luckb1": {
+    "x": 34,
+    "y": 136,
+    "definition": "i_xp"
+  },
+  "luckb2": {
+    "x": 68,
+    "y": 170,
+    "definition": "i_k_sage"
+  },
+  "build1": {
+    "x": -34,
+    "y": 0,
+    "definition": "i_shovel"
+  },
+  "build2": {
+    "x": -68,
+    "y": 0,
+    "definition": "i_axe"
+  },
+  "build3": {
+    "x": -102,
+    "y": 0,
+    "definition": "i_n_builder"
+  },
+  "builda1": {
+    "x": -136,
+    "y": -34,
+    "definition": "i_shovel"
+  },
+  "builda2": {
+    "x": -170,
+    "y": -68,
+    "definition": "i_k_snowplow"
+  },
+  "buildb1": {
+    "x": -136,
+    "y": 34,
+    "definition": "i_axe"
+  },
+  "buildb2": {
+    "x": -170,
+    "y": 68,
+    "definition": "i_k_carpenter"
   }
 }

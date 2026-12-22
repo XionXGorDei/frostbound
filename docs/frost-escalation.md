@@ -113,6 +113,11 @@
 
 ---
 
+### 1.11. Способности навыков
+Мод реализует способности для деревьев Pufferfish's Skills: навык выдаёт игроку тег `fb.*`, мод его проверяет. Список: `fb.thick_blood`, `fb.second_wind`, `fb.elite_hunter`, `fb.scavenger`, `fb.ice_walker`, `fb.frost_strike` (класс `skill/SkillAbilities.java`). Подробности в [skills.md](skills.md).
+
+---
+
 ## 2. Как реализуем
 
 ### 2.1. Стек

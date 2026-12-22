@@ -42,5 +42,6 @@
   "hud.frostescalation.night_active": "FROST NIGHT",
   "hud.frostescalation.night_tonight": "Frost Night tonight",
   "hud.frostescalation.night_in": "Frost Night in %s d",
-  "command.frostescalation.no_night": "No Frost Nights yet"
+  "command.frostescalation.no_night": "No Frost Nights yet",
+  "message.frostescalation.second_wind": "★ Second wind!"
 }
