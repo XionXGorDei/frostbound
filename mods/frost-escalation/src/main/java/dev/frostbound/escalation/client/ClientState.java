@@ -11,6 +11,8 @@ public final class ClientState {
     public static boolean blizzard;
     public static int nightInDays = -1;
     public static boolean nightActive;
+    /** Inside the eye of the storm around a tier 3 ruin: blizzard for this player only. */
+    public static boolean localStorm;
 
     private ClientState() {}
 
@@ -20,6 +22,12 @@ public final class ClientState {
         blizzard = false;
         nightActive = false;
         nightInDays = -1;
+        localStorm = false;
+    }
+
+    /** A blizzard rages here, everywhere or just around this player. */
+    public static boolean stormy() {
+        return blizzard || localStorm;
     }
 
     public static void update(SyncPayload payload) {

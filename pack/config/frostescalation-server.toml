@@ -174,6 +174,52 @@
 	# Range: 0 ~ 64
 	coresPerPlayer = 1
 
+#Old-world ruins. Density, kinds and weights live in the datapack (worldgen/structure_set/ruins.json),
+#loot in loot_table/ruins. Ruins only appear in newly generated chunks.
+[ruins]
+	#World centre the distance tiers are measured from
+	# Default: 0
+	# Range: -30000000 ~ 30000000
+	centerX = 0
+	# Default: 0
+	# Range: -30000000 ~ 30000000
+	centerZ = 0
+	#No ruins closer than this to the centre; tier 1 (fresh ruins) starts here
+	# Default: 150
+	# Range: 0 ~ 100000
+	tier1Start = 150
+	#Tier 2 (abandoned) from this distance
+	# Default: 700
+	# Range: 0 ~ 100000
+	tier2Start = 700
+	#Tier 3 (permafrost) from this distance
+	# Default: 2200
+	# Range: 0 ~ 100000
+	tier3Start = 2200
+	#A ruin counts as found when a player comes this close
+	# Default: 24
+	# Range: 4 ~ 128
+	discoveryRadius = 24
+	#The first player this close wakes the ruin's guard, once per ruin (0 = no guards)
+	# Default: 24
+	# Range: 0 ~ 128
+	guardRadius = 24
+	#Eye of the storm: a blizzard that never ends this close to tier 3 ruins (0 = off)
+	# Default: 48
+	# Range: 0 ~ 256
+	stormRadius = 48
+	#Elite chance multiplier for mobs spawning inside ruins; in tier 3 elites also get one extra trait
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	eliteMultiplier = 2.0
+	#Guard mob pool
+	guardMobs = ["minecraft:stray", "minecraft:zombie", "minecraft:skeleton"]
+	#Ruin Guardian that leads the guard of tier 3 ruins: three traits, extra health, drops a thermal element
+	guardianMob = "minecraft:vindicator"
+	# Default: 2.0
+	# Range: 1.0 ~ 20.0
+	guardianHealthMultiplier = 2.0
+
 #Commands run as the server for rewards; {player} is replaced with the player name.
 #Used to feed the Pufferfish's Skills tree "Frost soul" (puffish_skills:frost). Failing commands are ignored.
 [rewardCommands]

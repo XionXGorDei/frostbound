@@ -65,6 +65,19 @@ public final class Config {
     public static final ModConfigSpec.IntValue HERALD_CORES;
     public static final ModConfigSpec.IntValue CORES_PER_PLAYER;
 
+    public static final ModConfigSpec.IntValue RUIN_CENTER_X;
+    public static final ModConfigSpec.IntValue RUIN_CENTER_Z;
+    public static final ModConfigSpec.IntValue RUIN_T1_START;
+    public static final ModConfigSpec.IntValue RUIN_T2_START;
+    public static final ModConfigSpec.IntValue RUIN_T3_START;
+    public static final ModConfigSpec.IntValue RUIN_DISCOVERY_RADIUS;
+    public static final ModConfigSpec.IntValue RUIN_GUARD_RADIUS;
+    public static final ModConfigSpec.IntValue RUIN_STORM_RADIUS;
+    public static final ModConfigSpec.DoubleValue RUIN_ELITE_MULTIPLIER;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RUIN_GUARD_MOBS;
+    public static final ModConfigSpec.ConfigValue<String> RUIN_GUARDIAN_MOB;
+    public static final ModConfigSpec.DoubleValue RUIN_GUARDIAN_HEALTH;
+
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ELITE_KILL_COMMANDS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> HERALD_KILL_COMMANDS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> NIGHT_SURVIVED_COMMANDS;
@@ -166,6 +179,31 @@ public final class Config {
                 .defineInRange("heraldCores", 2, 0, 64);
         CORES_PER_PLAYER = b.comment("Frost Cores given to every participant who survives the night")
                 .defineInRange("coresPerPlayer", 1, 0, 64);
+        b.pop();
+
+        b.comment("Old-world ruins. Density, kinds and weights live in the datapack (worldgen/structure_set/ruins.json),",
+                "loot in loot_table/ruins. Ruins only appear in newly generated chunks.").push("ruins");
+        RUIN_CENTER_X = b.comment("World centre the distance tiers are measured from")
+                .defineInRange("centerX", 0, -30000000, 30000000);
+        RUIN_CENTER_Z = b.defineInRange("centerZ", 0, -30000000, 30000000);
+        RUIN_T1_START = b.comment("No ruins closer than this to the centre; tier 1 (fresh ruins) starts here")
+                .defineInRange("tier1Start", 150, 0, 100000);
+        RUIN_T2_START = b.comment("Tier 2 (abandoned) from this distance").defineInRange("tier2Start", 700, 0, 100000);
+        RUIN_T3_START = b.comment("Tier 3 (permafrost) from this distance").defineInRange("tier3Start", 2200, 0, 100000);
+        RUIN_DISCOVERY_RADIUS = b.comment("A ruin counts as found when a player comes this close")
+                .defineInRange("discoveryRadius", 24, 4, 128);
+        RUIN_GUARD_RADIUS = b.comment("The first player this close wakes the ruin's guard, once per ruin (0 = no guards)")
+                .defineInRange("guardRadius", 24, 0, 128);
+        RUIN_STORM_RADIUS = b.comment("Eye of the storm: a blizzard that never ends this close to tier 3 ruins (0 = off)")
+                .defineInRange("stormRadius", 48, 0, 256);
+        RUIN_ELITE_MULTIPLIER = b.comment("Elite chance multiplier for mobs spawning inside ruins; in tier 3 elites also get one extra trait")
+                .defineInRange("eliteMultiplier", 2.0, 1, 10);
+        RUIN_GUARD_MOBS = b.comment("Guard mob pool")
+                .defineList("guardMobs", List.of("minecraft:stray", "minecraft:zombie", "minecraft:skeleton"),
+                        () -> "minecraft:stray", o -> o instanceof String);
+        RUIN_GUARDIAN_MOB = b.comment("Ruin Guardian that leads the guard of tier 3 ruins: three traits, extra health, drops a thermal element")
+                .define("guardianMob", "minecraft:vindicator");
+        RUIN_GUARDIAN_HEALTH = b.defineInRange("guardianHealthMultiplier", 2.0, 1, 20);
         b.pop();
 
         b.comment("Commands run as the server for rewards; {player} is replaced with the player name.",

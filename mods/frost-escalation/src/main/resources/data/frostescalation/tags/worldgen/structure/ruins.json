@@ -1,0 +1,20 @@
+{
+  "values": [
+    "frostescalation:ruin_wagons_t1",
+    "frostescalation:ruin_wagons_t2",
+    "frostescalation:ruin_greenhouse_t1",
+    "frostescalation:ruin_greenhouse_t2",
+    "frostescalation:ruin_camp_t1",
+    "frostescalation:ruin_pylon_t1",
+    "frostescalation:ruin_pylon_t2",
+    "frostescalation:ruin_pylon_t3",
+    "frostescalation:ruin_station_t2",
+    "frostescalation:ruin_boiler_t2",
+    "frostescalation:ruin_boiler_t3",
+    "frostescalation:ruin_warehouse_t2",
+    "frostescalation:ruin_warehouse_t3",
+    "frostescalation:ruin_derrick_t3",
+    "frostescalation:ruin_factory_t3",
+    "frostescalation:ruin_icebreaker_t3"
+  ]
+}

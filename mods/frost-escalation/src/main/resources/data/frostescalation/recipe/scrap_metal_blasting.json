@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "frostescalation:scrap_metal"
+  },
+  "cookingtime": 100,
+  "experience": 0.1,
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 2
+  }
+}

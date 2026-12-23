@@ -38,7 +38,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** /frost info | day [set n] | blizzard start [s]|stop | night start|stop | elite [entity] [traits] */
+/** /frost info | day [set n] | blizzard start [s]|stop | night start|stop | elite [entity] [traits] | ruins ... */
 public final class FrostCommand {
     private static final SimpleCommandExceptionType NOT_A_MOB =
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.not_a_mob"));
@@ -51,6 +51,7 @@ public final class FrostCommand {
         CommandBuildContext context = event.getBuildContext();
         d.register(Commands.literal("frost")
                 .then(Commands.literal("info").executes(FrostCommand::info))
+                .then(RuinCommands.build())
                 .then(Commands.literal("day").requires(s -> s.hasPermission(2))
                         .executes(FrostCommand::info)
                         .then(Commands.literal("set").then(Commands.argument("day", LongArgumentType.longArg(0))

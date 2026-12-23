@@ -82,7 +82,7 @@ final class BlizzardEmitter {
             if (living == mc.player && mc.options.getCameraType().isFirstPerson()) continue;
             if (living.isInvisible() || living.isUnderWater() || living.isDeadOrDying()) continue;
             BlockPos head = BlockPos.containing(living.getEyePosition());
-            if (!ClientState.blizzard && !level.getBiome(head).value().coldEnoughToSnow(head)) continue;
+            if (!ClientState.stormy() && !level.getBiome(head).value().coldEnoughToSnow(head)) continue;
             Vec3 look = living.getViewVector(1f);
             double reach = living.getBbWidth() * 0.5 + 0.1;
             Vec3 mouth = living.getEyePosition().add(look.x * reach, look.y * reach - 0.1 * living.getScale(), look.z * reach);

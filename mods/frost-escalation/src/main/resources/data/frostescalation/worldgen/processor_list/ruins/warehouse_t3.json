@@ -1,0 +1,9 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:ruin_decay",
+      "kind": "warehouse",
+      "tier": 3
+    }
+  ]
+}

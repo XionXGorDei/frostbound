@@ -47,7 +47,7 @@ public final class BlizzardFx {
         siegePrev = siege;
         ClientLevel level = mc.level;
         boolean overworld = level != null && mc.player != null && level.dimension() == Level.OVERWORLD;
-        intensity = approach(intensity, overworld && ClientState.blizzard ? 1f : 0f, 1f / 160f);
+        intensity = approach(intensity, overworld && ClientState.stormy() ? 1f : 0f, 1f / 160f);
         boolean frostNight = overworld && ClientState.nightActive && ClientConfig.FROST_NIGHT_ATMOSPHERE.get();
         siege = approach(siege, frostNight ? 1f : 0f, 1f / 200f);
         if (overworld) {

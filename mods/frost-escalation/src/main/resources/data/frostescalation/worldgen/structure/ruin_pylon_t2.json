@@ -1,0 +1,51 @@
+{
+  "type": "frostescalation:ruin",
+  "biomes": "#frostescalation:has_structure/ruin_pylon",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "minecraft:stray",
+          "weight": 40,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:zombie",
+          "weight": 30,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:skeleton",
+          "weight": 20,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:spider",
+          "weight": 10,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "minecraft:witch",
+          "weight": 5,
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    }
+  },
+  "start_pool": "frostescalation:ruins/pylon_t2",
+  "size": 1,
+  "kind": "pylon",
+  "tier": 2,
+  "footprint": 17,
+  "max_slope": 7,
+  "density": 0.27,
+  "chance": 0.4
+}

@@ -1,0 +1,9 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:ruin_decay",
+      "kind": "camp",
+      "tier": 1
+    }
+  ]
+}

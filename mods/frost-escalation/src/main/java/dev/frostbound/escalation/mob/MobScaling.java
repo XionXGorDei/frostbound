@@ -7,6 +7,8 @@ import java.util.List;
 
 import dev.frostbound.escalation.Config;
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.ruin.RuinStructure;
+import dev.frostbound.escalation.ruin.Ruins;
 import dev.frostbound.escalation.world.WorldDays;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -62,8 +64,15 @@ public final class MobScaling {
 
         if (!boss && !mob.getPersistentData().getBoolean(NO_ELITE_TAG)) {
             int maxTraits = maxTraits(data.epoch().ordinal());
-            if (maxTraits > 0 && mob.getRandom().nextDouble() < eliteChance(day)) {
-                makeElite(mob, rollTraits(mob.getRandom(), 1 + mob.getRandom().nextInt(maxTraits)));
+            double chance = eliteChance(day);
+            int bonusTraits = 0;
+            RuinStructure ruin = Ruins.ruinAt(level, mob.blockPosition());
+            if (ruin != null) {
+                chance *= Config.RUIN_ELITE_MULTIPLIER.get();
+                if (ruin.tier() >= 3) bonusTraits = 1;
+            }
+            if (maxTraits > 0 && mob.getRandom().nextDouble() < chance) {
+                makeElite(mob, rollTraits(mob.getRandom(), 1 + mob.getRandom().nextInt(maxTraits) + bonusTraits));
             }
         }
     }

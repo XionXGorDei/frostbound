@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.8.1",
+ "version": "0.9.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -533,7 +533,7 @@
    "path": "config/frostescalation-server.toml",
    "url": "pack/config/frostescalation-server.toml",
    "hashAlgo": "SHA256",
-   "hash": "5ff16520eb4bcdc80a748d061bbdd5b6503782e9b46b8cfc768457d00648ba0e",
+   "hash": "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c",
    "side": "both"
   },
   {
@@ -761,10 +761,10 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.6.0.jar",
-   "url": "pack/mods/frostescalation-0.6.0.jar",
+   "path": "mods/frostescalation-0.7.0.jar",
+   "url": "pack/mods/frostescalation-0.7.0.jar",
    "hashAlgo": "SHA256",
-   "hash": "a857dfedb2fc2ae25c1e8fd2b7c957ed1963b543428c1bc4c9c61b276e1c3bf3",
+   "hash": "00703a71ba94d538ebba63851b2bf292bce23fbc27311a86a16a59dbb55bf453",
    "side": "both"
   }
  ]

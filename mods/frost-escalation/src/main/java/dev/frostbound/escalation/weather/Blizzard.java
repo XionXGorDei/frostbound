@@ -3,6 +3,7 @@ package dev.frostbound.escalation.weather;
 import java.util.List;
 
 import dev.frostbound.escalation.Config;
+import dev.frostbound.escalation.ruin.Ruins;
 import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.world.DayTicker;
@@ -37,23 +38,26 @@ public final class Blizzard {
         WorldDays data = WorldDays.get(server);
         ServerLevel overworld = server.overworld();
 
-        if (!data.blizzardActive()) {
+        boolean global = data.blizzardActive();
+        if (!global) {
             if (data.epoch().ordinal() >= Config.BLIZZARD_MIN_EPOCH.get() && overworld.isDay()) {
                 double perTick = Config.BLIZZARD_CHANCE_PER_DAY.get() / Config.TICKS_PER_DAY.get();
                 if (overworld.random.nextDouble() < perTick) start(server, randomDuration(overworld.random));
             }
-            return;
+        } else {
+            int left = data.blizzardTicks() - 1;
+            data.setBlizzardTicks(left);
+            if (left == 0) {
+                end(server);
+                global = false;
+            }
         }
-
-        int left = data.blizzardTicks() - 1;
-        data.setBlizzardTicks(left);
-        if (left == 0) {
-            end(server);
-            return;
-        }
+        // Players in the eye of the storm around a tier 3 ruin get the blizzard even when the sky is clear elsewhere.
+        if (!global && !Ruins.anyInStorm()) return;
 
         int interval = Config.BLIZZARD_SPAWN_INTERVAL.get();
         for (ServerPlayer player : overworld.players()) {
+            if (!global && !Ruins.inStorm(player)) continue;
             if (player.isCreative() || player.isSpectator() || !isOutdoors(player)) continue;
             if (!SkillAbilities.has(player, SkillAbilities.THICK_BLOOD)) frost(player);
             if ((server.getTickCount() + player.getId()) % interval == 0) spawnAround(overworld, player);

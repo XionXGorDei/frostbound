@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/wagons/a",
+        "processors": "frostescalation:ruins/wagons_t1",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/wagons/b",
+        "processors": "frostescalation:ruins/wagons_t1",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

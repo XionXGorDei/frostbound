@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "frostescalation:block/ruin_safe_top",
+    "front": "frostescalation:block/ruin_safe_front",
+    "side": "frostescalation:block/ruin_safe_side"
+  }
+}

@@ -10,7 +10,7 @@ hash = "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8"
 
 [[files]]
 file = "config/frostescalation-server.toml"
-hash = "5ff16520eb4bcdc80a748d061bbdd5b6503782e9b46b8cfc768457d00648ba0e"
+hash = "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c"
 
 [[files]]
 file = "config/hordes-common.toml"
@@ -261,8 +261,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.6.0.jar"
-hash = "a857dfedb2fc2ae25c1e8fd2b7c957ed1963b543428c1bc4c9c61b276e1c3bf3"
+file = "mods/frostescalation-0.7.0.jar"
+hash = "00703a71ba94d538ebba63851b2bf292bce23fbc27311a86a16a59dbb55bf453"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"

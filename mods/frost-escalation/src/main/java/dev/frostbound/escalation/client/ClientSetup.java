@@ -83,9 +83,10 @@ public final class ClientSetup {
             line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
                     .append(Component.translatable("hud.frostescalation.night_in", ClientState.nightInDays).withStyle(ChatFormatting.GRAY));
         }
-        if (ClientState.blizzard) {
+        if (ClientState.stormy()) {
+            String key = ClientState.blizzard ? "hud.frostescalation.blizzard" : "hud.frostescalation.eye_of_storm";
             line = line.copy().append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
-                    .append(Component.translatable("hud.frostescalation.blizzard").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+                    .append(Component.translatable(key).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
         }
         graphics.drawString(mc.font, line, 4, 4, 0xFFFFFF, true);
         // Thin bar showing how much of the current day has passed.

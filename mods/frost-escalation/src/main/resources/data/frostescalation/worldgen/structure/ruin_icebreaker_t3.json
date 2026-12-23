@@ -1,0 +1,58 @@
+{
+  "type": "frostescalation:ruin",
+  "biomes": "#frostescalation:has_structure/ruin_icebreaker",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "minecraft:stray",
+          "weight": 40,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:zombie",
+          "weight": 30,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:skeleton",
+          "weight": 20,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "minecraft:spider",
+          "weight": 10,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "minecraft:witch",
+          "weight": 5,
+          "minCount": 1,
+          "maxCount": 1
+        },
+        {
+          "type": "minecraft:vindicator",
+          "weight": 8,
+          "minCount": 1,
+          "maxCount": 1
+        }
+      ]
+    }
+  },
+  "start_pool": "frostescalation:ruins/icebreaker_t3",
+  "size": 1,
+  "kind": "icebreaker",
+  "tier": 3,
+  "footprint": 13,
+  "max_slope": 0,
+  "density": 0.2,
+  "surface": "sea",
+  "start_offset": -4
+}

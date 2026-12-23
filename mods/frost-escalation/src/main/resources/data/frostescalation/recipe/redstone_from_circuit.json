@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "frostescalation:old_circuit"
+    }
+  ],
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 2
+  }
+}

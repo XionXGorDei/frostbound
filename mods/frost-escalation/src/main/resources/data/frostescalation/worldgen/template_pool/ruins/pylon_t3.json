@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/pylon/a",
+        "processors": "frostescalation:ruins/pylon_t3",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/pylon/b",
+        "processors": "frostescalation:ruins/pylon_t3",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

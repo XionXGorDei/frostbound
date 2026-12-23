@@ -1,0 +1,80 @@
+{
+  "structures": [
+    {
+      "structure": "frostescalation:ruin_wagons_t1",
+      "weight": 5
+    },
+    {
+      "structure": "frostescalation:ruin_wagons_t2",
+      "weight": 3
+    },
+    {
+      "structure": "frostescalation:ruin_greenhouse_t1",
+      "weight": 4
+    },
+    {
+      "structure": "frostescalation:ruin_greenhouse_t2",
+      "weight": 2
+    },
+    {
+      "structure": "frostescalation:ruin_camp_t1",
+      "weight": 4
+    },
+    {
+      "structure": "frostescalation:ruin_pylon_t1",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:ruin_pylon_t2",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:ruin_pylon_t3",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:ruin_station_t2",
+      "weight": 4
+    },
+    {
+      "structure": "frostescalation:ruin_boiler_t2",
+      "weight": 4
+    },
+    {
+      "structure": "frostescalation:ruin_boiler_t3",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:ruin_warehouse_t2",
+      "weight": 3
+    },
+    {
+      "structure": "frostescalation:ruin_warehouse_t3",
+      "weight": 2
+    },
+    {
+      "structure": "frostescalation:ruin_derrick_t3",
+      "weight": 4
+    },
+    {
+      "structure": "frostescalation:ruin_factory_t3",
+      "weight": 2
+    },
+    {
+      "structure": "frostescalation:ruin_icebreaker_t3",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 8,
+    "separation": 3,
+    "spread_type": "triangular",
+    "frequency": 0.75,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    },
+    "salt": 1987650431
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/station/a",
+        "processors": "frostescalation:ruins/station_t2",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:ruins/station/b",
+        "processors": "frostescalation:ruins/station_t2",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
