@@ -9,5 +9,6 @@ server/
 mods/*/build/
 mods/*/.gradle/
 mods/*/run/
+mods/*/run-server/
 mods/*/repo/
 server2/

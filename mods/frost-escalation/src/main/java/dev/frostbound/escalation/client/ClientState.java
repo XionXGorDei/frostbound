@@ -14,6 +14,14 @@ public final class ClientState {
 
     private ClientState() {}
 
+    /** Forget the last server's state when leaving it. */
+    public static void reset() {
+        received = false;
+        blizzard = false;
+        nightActive = false;
+        nightInDays = -1;
+    }
+
     public static void update(SyncPayload payload) {
         received = true;
         day = payload.day();

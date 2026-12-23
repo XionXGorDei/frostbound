@@ -9,8 +9,10 @@ import dev.frostbound.escalation.item.ModItems;
 import dev.frostbound.escalation.mob.MobScaling;
 import dev.frostbound.escalation.mob.TraitEffects;
 import dev.frostbound.escalation.net.SyncPayload;
+import dev.frostbound.escalation.particle.ModParticles;
 import dev.frostbound.escalation.siege.FrostNight;
 import dev.frostbound.escalation.skill.SkillAbilities;
+import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +32,8 @@ public final class FrostEscalation {
     public FrostEscalation(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         ModItems.ITEMS.register(modBus);
+        ModParticles.PARTICLES.register(modBus);
+        ModSounds.SOUNDS.register(modBus);
         modBus.addListener(ModItems::addToTabs);
         modBus.addListener(FrostEscalation::registerPayloads);
 

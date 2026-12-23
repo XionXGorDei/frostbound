@@ -1,0 +1,16 @@
+{
+  "blizzard_wind": {
+    "subtitle": "subtitles.frostescalation.blizzard_wind",
+    "sounds": [
+      {"name": "frostescalation:blizzard/wind_loop", "stream": true}
+    ]
+  },
+  "blizzard_gust": {
+    "subtitle": "subtitles.frostescalation.blizzard_gust",
+    "sounds": [
+      "frostescalation:blizzard/gust_1",
+      "frostescalation:blizzard/gust_2",
+      "frostescalation:blizzard/gust_3"
+    ]
+  }
+}

@@ -58,9 +58,17 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // Dev client that joins the dev server (run-server, port 25570) right away: used for scripted blizzard screenshots.
+        clientTest {
+            client()
+            programArguments.addAll '--quickPlayMultiplayer', 'localhost:25570', '--width', '1280', '--height', '720'
+        }
+
         server {
             server()
             programArgument '--nogui'
+            // Own folder, so a dev server and a dev client can run side by side.
+            gameDirectory = project.file('run-server')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 

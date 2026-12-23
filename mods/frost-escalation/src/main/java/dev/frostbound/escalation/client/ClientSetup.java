@@ -1,90 +1,73 @@
 package dev.frostbound.escalation.client;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.client.particle.BlizzardParticle;
+import dev.frostbound.escalation.client.particle.BlizzardParticle.Kind;
+import dev.frostbound.escalation.particle.ModParticles;
 import dev.frostbound.escalation.world.Epoch;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.common.NeoForge;
 
-/** Client-only wiring: HUD layer, blizzard fog and client config. Only loaded on the physical client. */
+/** Client-only wiring: HUD, blizzard visuals and sound, client config. Only loaded on the physical client. */
 public final class ClientSetup {
-    private static final ModConfigSpec CLIENT_SPEC;
-    private static final ModConfigSpec.BooleanValue HUD_ENABLED;
-
-    static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        HUD_ENABLED = b.comment("Show the day / epoch line in the top-left corner").define("hudEnabled", true);
-        CLIENT_SPEC = b.build();
-    }
-
     private ClientSetup() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, CLIENT_SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener(ClientSetup::registerLayers);
-        NeoForge.EVENT_BUS.addListener(ClientSetup::onClientTick);
-        NeoForge.EVENT_BUS.addListener(ClientSetup::onRenderFog);
-        NeoForge.EVENT_BUS.addListener(ClientSetup::onFogColor);
+        modBus.addListener(ClientSetup::registerParticles);
+        modBus.addListener(ClientSetup::registerEffects);
+        NeoForge.EVENT_BUS.addListener(BlizzardFx::onClientTick);
+        NeoForge.EVENT_BUS.addListener(BlizzardFx::onRenderFog);
+        NeoForge.EVENT_BUS.addListener(BlizzardFx::onFogColor);
+        NeoForge.EVENT_BUS.addListener(FrostOverlay::onLayerPre);
+        NeoForge.EVENT_BUS.addListener(FrostOverlay::onLayerPost);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::onLoggingOut);
     }
 
-    /** 0..1, eased towards 1 while a blizzard is active and the player is outdoors in the overworld. */
-    private static float blizzardFog;
-    private static float blizzardFogPrev;
-
-    private static void onClientTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        blizzardFogPrev = blizzardFog;
-        boolean exposed = ClientState.blizzard && mc.level != null && mc.player != null
-                && mc.level.dimension() == Level.OVERWORLD
-                && mc.level.canSeeSky(BlockPos.containing(mc.player.getEyePosition()));
-        float target = exposed ? 1f : 0f;
-        blizzardFog += Mth.clamp(target - blizzardFog, -0.02f, 0.02f);
-    }
-
-    private static float fog(double partialTick) {
-        return Mth.lerp((float) partialTick, blizzardFogPrev, blizzardFog);
-    }
-
-    private static void onRenderFog(ViewportEvent.RenderFog event) {
-        float f = fog(event.getPartialTick());
-        if (f <= 0 || event.getType() != FogType.NONE) return;
-        event.setNearPlaneDistance(Mth.lerp(f, event.getNearPlaneDistance(), 0f));
-        event.setFarPlaneDistance(Mth.lerp(f, event.getFarPlaneDistance(), 22f));
-        event.setCanceled(true);
-    }
-
-    private static void onFogColor(ViewportEvent.ComputeFogColor event) {
-        float f = fog(event.getPartialTick());
-        if (f <= 0) return;
-        event.setRed(Mth.lerp(f, event.getRed(), 0.82f));
-        event.setGreen(Mth.lerp(f, event.getGreen(), 0.87f));
-        event.setBlue(Mth.lerp(f, event.getBlue(), 0.93f));
+    private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        ClientState.reset();
+        BlizzardFx.reset();
     }
 
     private static void registerLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, FrostEscalation.id("frost"), FrostOverlay::render);
         event.registerAboveAll(FrostEscalation.id("hud"), ClientSetup::renderHud);
+    }
+
+    private static void registerParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.SNOW.get(), sprites -> new BlizzardParticle.Provider(Kind.SNOW, sprites));
+        event.registerSpriteSet(ModParticles.FLAKE.get(), sprites -> new BlizzardParticle.Provider(Kind.FLAKE, sprites));
+        event.registerSpriteSet(ModParticles.STREAK.get(), sprites -> new BlizzardParticle.Provider(Kind.STREAK, sprites));
+        event.registerSpriteSet(ModParticles.CRYSTAL.get(), sprites -> new BlizzardParticle.Provider(Kind.CRYSTAL, sprites));
+        event.registerSpriteSet(ModParticles.DRIFT.get(), sprites -> new BlizzardParticle.Provider(Kind.DRIFT, sprites));
+        event.registerSpriteSet(ModParticles.BREATH.get(), sprites -> new BlizzardParticle.Provider(Kind.BREATH, sprites));
+    }
+
+    private static void registerEffects(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(BuiltinDimensionTypes.OVERWORLD_EFFECTS, new BlizzardEffects());
     }
 
     private static void renderHud(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (!ClientState.received || !HUD_ENABLED.get() || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
+        if (!ClientState.received || !ClientConfig.HUD_ENABLED.get() || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
         Epoch epoch = Epoch.values()[Math.min(Math.max(ClientState.epoch, 0), Epoch.values().length - 1)];
         Component line = Component.literal("❄ ").withStyle(ChatFormatting.AQUA)
                 .append(Component.translatable("hud.frostescalation.day", ClientState.day).withStyle(ChatFormatting.WHITE))

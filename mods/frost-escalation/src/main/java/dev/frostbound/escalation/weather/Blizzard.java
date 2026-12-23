@@ -4,6 +4,7 @@ import java.util.List;
 
 import dev.frostbound.escalation.Config;
 import dev.frostbound.escalation.skill.SkillAbilities;
+import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.world.DayTicker;
 import dev.frostbound.escalation.world.WorldDays;
 import net.minecraft.ChatFormatting;
@@ -13,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -26,7 +26,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Daytime blizzards: heavy snow, frost on exposed players, extra mobs. Client fog lives in ClientSetup. */
+/** Daytime blizzards: heavy snow, frost on exposed players, extra mobs. Visuals and sound live in client.BlizzardFx. */
 public final class Blizzard {
     private Blizzard() {}
 
@@ -68,7 +68,7 @@ public final class Blizzard {
         if (!wasActive) {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 player.sendSystemMessage(Component.translatable("message.frostescalation.blizzard_start").withStyle(ChatFormatting.AQUA));
-                player.playNotifySound(SoundEvents.ELYTRA_FLYING, SoundSource.WEATHER, 0.8f, 0.5f);
+                player.playNotifySound(ModSounds.BLIZZARD_GUST.get(), SoundSource.WEATHER, 1f, 0.8f);
             }
         }
         DayTicker.sync(server);
