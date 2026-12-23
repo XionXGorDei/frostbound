@@ -1,6 +1,7 @@
 """Builds dist/manifest.json for the client updater (client/update.ps1).
 
-Mods come from packwiz metafiles in pack/mods. Any other file in pack/
+Mods and shader packs come from packwiz metafiles in pack/mods and pack/shaderpacks
+(downloaded from Modrinth/CurseForge, as their licenses require). Any other file in pack/
 (our own mod jars in mods/, config/, kubejs/, ...) is shipped as-is; its url is
 relative to the manifest, so the updater fetches it from the same repo.
 
@@ -34,7 +35,7 @@ def main() -> None:
     pack = tomllib.loads((PACK / "pack.toml").read_text(encoding="utf-8"))
     files = []
 
-    for meta in sorted((PACK / "mods").glob("*.pw.toml")):
+    for meta in sorted([*(PACK / "mods").glob("*.pw.toml"), *(PACK / "shaderpacks").glob("*.pw.toml")]):
         m = tomllib.loads(meta.read_text(encoding="utf-8"))
         dl = m["download"]
         if "url" in dl:
@@ -43,7 +44,7 @@ def main() -> None:
             cf = m["update"]["curseforge"]
             url = curseforge_url(cf["file-id"], m["filename"])
         files.append({
-            "path": f"mods/{m['filename']}",
+            "path": f"{meta.parent.name}/{m['filename']}",
             "url": url,
             "hashAlgo": dl["hash-format"].upper(),
             "hash": dl["hash"],

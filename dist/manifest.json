@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.8.0",
+ "version": "0.8.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -241,6 +241,13 @@
    "hashAlgo": "SHA512",
    "hash": "9291bedbde29de10582772921db10fb7125b86791a124c4a5ae928510ba0b3987610d472c2f6961e354d7a21e822a6eb112691fd9fa82ea2a78b44c7a548eabc",
    "side": "both"
+  },
+  {
+   "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2feb167923d6d14d1fc7e8ee1a977ec421b19d1951bdca74c4092b9c5",
+   "side": "client"
   },
   {
    "path": "mods/Jade-1.21.1-NeoForge-15.11.0.jar",
@@ -500,6 +507,13 @@
    "hashAlgo": "SHA512",
    "hash": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13",
    "side": "both"
+  },
+  {
+   "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+   "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+   "hashAlgo": "SHA512",
+   "hash": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
+   "side": "client"
   },
   {
    "path": "config/coldsweat/main.toml",
