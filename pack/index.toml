@@ -22,87 +22,87 @@ hash = "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"
-hash = "b53f6b50ab079bae0ed9f75f38bb6fb932ae48c334464ad160a16c3a21d0797e"
+hash = "bb9d80666dea44cbd0342b362bbd1b82c0be544844308c2567fa8e02a3fae7d8"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/connections.json"
-hash = "0693344b5ef53863df085ea416ec3e45b4ac68253d3db1621496e51868e88135"
+hash = "b91be769753c3bc2b55062243e894268bad34313f98c5f30c2eb3f9f96d30ea0"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/definitions.json"
-hash = "46c3ab87d329e86e00002aaeebee5ccad7adb60378bc4495f178194daef97d48"
+hash = "8c91998040f0b0f10f2a734631aa48cca073fc75d3c78f5de581a13d4b32f19d"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/experience.json"
-hash = "db65814e0dbc6c079e0a5cfb9af38dfb6d11e05f507c397f93886332a959a88d"
+hash = "a3d4b715496e2608b434650c837be987697827926590ae366d0c81b5bfd99983"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/skills.json"
-hash = "58f606052f52995628d281e670bfff19144ce44d559e4e6c1f22ea8836d52eb9"
+hash = "c7d1880ce843170867068222f48943979e604d245845087f669de56743823a8a"
 
 [[files]]
 file = "config/puffish_skills/categories/frost/category.json"
-hash = "7636d151fec6db858c65d983e10d5e6df2a30c6e990357d9abfcf64e6c92ee63"
+hash = "33d7a43cd66680baa2a6fa41a043c056df584e9178ba1ca9ca20a28045041771"
 
 [[files]]
 file = "config/puffish_skills/categories/frost/connections.json"
-hash = "e84b8fd9fe6f793b7b7f9240c210adcd01c54e2912bc968b9893610cb21fea8a"
+hash = "5abe8585c4f7c10c8d54ec9a8485d4bd9c877ff03bcedd0c89b1ac95ec40de06"
 
 [[files]]
 file = "config/puffish_skills/categories/frost/definitions.json"
-hash = "d686726fe71424d7e3ca2d5b6fcb53b0397b8cdf022fa82ade5702b1644ea36a"
+hash = "22052209eb8570e3a22221e2fafe78ec4d5957d1156f62dd99d7a2a8e0ece829"
 
 [[files]]
 file = "config/puffish_skills/categories/frost/experience.json"
-hash = "e8ee081d6ea9b7172c9846f85075c6278035abe95620434fb2e6236c4f713e08"
+hash = "58dae701511f3940770813eee63d130359ed0569ba3c748040736310bb8f9f22"
 
 [[files]]
 file = "config/puffish_skills/categories/frost/skills.json"
-hash = "cc15b501f3a228757acd1f35910cbdd324d33929aaa0bbb076cb57482818d690"
+hash = "e84c2a5c34f457c4671024f2ad49bf6483b90df948df9122844860e663222118"
 
 [[files]]
 file = "config/puffish_skills/categories/industry/category.json"
-hash = "1b548952d29e79a02d772df8b2f86c61328fc3662174a8f6fb7953eba76d75e3"
+hash = "0d2a11467190306eeff4af8594e00657c30abdeb4021ee262c2e8bc26f61f078"
 
 [[files]]
 file = "config/puffish_skills/categories/industry/connections.json"
-hash = "ef9560f86d7654740fb041349293e430a2aec4581640efed9be9692a35148193"
+hash = "1c4a88fbcd3fc9b571bad1d056a8c60c3da2d6008d668c6f7d510bb792cf5383"
 
 [[files]]
 file = "config/puffish_skills/categories/industry/definitions.json"
-hash = "04e4fd748dc51aeeb1d744d31778164f6868ac981e21cdc294b4f6067f76ce96"
+hash = "28e9cd1822bcc277dcd6906449047c749ac64dab91c79c9c0404418fac1bb308"
 
 [[files]]
 file = "config/puffish_skills/categories/industry/experience.json"
-hash = "0c111cead9ed7a8c7de4dfcec8e64ca9305bb6da6abf0f4ac67d5ff927237a56"
+hash = "ff3f0aa7a58be09a4bc75788cc9b8bd32138bb0eea44194e1bd3553759d7eb09"
 
 [[files]]
 file = "config/puffish_skills/categories/industry/skills.json"
-hash = "14ab7edd9058ca8fba2798b6f7aa87d9395d40b8dc952558831b623decb6634a"
+hash = "96c6bc8cef0b3c205fe0b1aa1bfa3d81f5cffbae08c3d4cfe981459df1f16dc4"
 
 [[files]]
 file = "config/puffish_skills/categories/survival/category.json"
-hash = "f564134d9ca6d0a72debb26b70f377e8d7a7d4c60e0c36d9e1749de8a19ec50f"
+hash = "bbe45ae629409af32a75ed8ea0c273baa6805ca39a6ac0eb7ee5fd40b0990065"
 
 [[files]]
 file = "config/puffish_skills/categories/survival/connections.json"
-hash = "8f129fb89c88ddfcf122427b9f124a8d80f5a4dc8b61a97e715a2f679f8804ba"
+hash = "32de3dfcdae9d74ac57b0a1235efa88e0f22808444bd23e1493c0f89dccc4627"
 
 [[files]]
 file = "config/puffish_skills/categories/survival/definitions.json"
-hash = "4316fe374e30d3da331be5bff8d401d19d59fbe0f877158ddb4ad183c940fae1"
+hash = "2ce1de3f5f0af73f8981088abcb50c31bf9a7af9bdb8bea756be70e53e40a8a6"
 
 [[files]]
 file = "config/puffish_skills/categories/survival/experience.json"
-hash = "efb5c676185216716af456264de6fe89b04eb0066c476e5cb0fbfb4a27e15c28"
+hash = "465b5789dfba962de57ea11f9b35e2a99ea8f41230b93a7605d9e20288d5eb1f"
 
 [[files]]
 file = "config/puffish_skills/categories/survival/skills.json"
-hash = "0c3c57315e3f99852a5d470f3b61194ec421af81c15dd7aead7b8a72237c284c"
+hash = "d81e1b3333d64781adb0405c57ec153cfa45b1b9a2d70f9651e04ccd62540ace"
 
 [[files]]
 file = "config/puffish_skills/config.json"
-hash = "4904a28811fc89c0a097b8f702626ddfe5349923e23948829615f0d6094b86cf"
+hash = "34f6ab6beb3854a67194358201e0de136a96dbf7c8772df29e67a1410af0badd"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"

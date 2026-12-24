@@ -269,7 +269,8 @@ class Tree:
             "experience.json": experience,
         }
         for fname, data in files.items():
-            (folder / fname).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            # LF on every OS: packwiz hashes the file as it is on disk, GitHub serves it with LF.
+            (folder / fname).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"{self.name}: {len(self.skills)} skills, total cost {total}, limit {self.limit}")
 
 
@@ -455,7 +456,7 @@ def main():
         shutil.rmtree(OUT / "categories")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "config.json").write_text(json.dumps(
-        {"version": 3, "show_warnings": True, "categories": [t.name for t in trees]}, indent=2) + "\n", encoding="utf-8")
+        {"version": 3, "show_warnings": True, "categories": [t.name for t in trees]}, indent=2) + "\n", encoding="utf-8", newline="\n")
     for t in trees:
         t.write()
 
