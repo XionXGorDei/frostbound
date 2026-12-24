@@ -124,5 +124,10 @@
   "frostescalation.configuration.eliteMultiplier": "Шанс элиты в руинах",
   "frostescalation.configuration.guardMobs": "Мобы охраны",
   "frostescalation.configuration.guardianMob": "Моб — страж руины",
-  "frostescalation.configuration.guardianHealthMultiplier": "Здоровье стража"
+  "frostescalation.configuration.guardianHealthMultiplier": "Здоровье стража",
+  "biome.frostescalation.tundra": "Тундра",
+  "biome.frostescalation.frozen_wastes": "Ледяная пустошь",
+  "biome.frostescalation.frozen_mesa": "Мёрзлые столовые горы",
+  "biome.frostescalation.siberian_taiga": "Сибирская тайга",
+  "biome.frostescalation.frozen_marsh": "Мёрзлое болото"
 }

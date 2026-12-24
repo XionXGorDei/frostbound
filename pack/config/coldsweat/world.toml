@@ -67,6 +67,11 @@
 	# • *waterTemp: The temperature of water in the biome
 	# • *freezingPoint: The temperature at which water freezes in the biome
 	"Biome Temperatures" = [
+	    ["frostescalation:frozen_marsh", 12, 31, "F"],
+	    ["frostescalation:frozen_mesa", 4, 28, "F"],
+	    ["frostescalation:frozen_wastes", 0, 24, "F"],
+	    ["frostescalation:siberian_taiga", 8, 30, "F"],
+	    ["frostescalation:tundra", 6, 30, "F"],
 	    ["minecraft:badlands", 84, 120, "F", 90],
 	    ["minecraft:bamboo_jungle", 76, 87, "F"],
 	    ["minecraft:beach", 52, 84, "F"],

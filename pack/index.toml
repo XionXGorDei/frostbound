@@ -1,12 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/biome_replacer.properties"
+hash = "ec04ce7804a71ff9763774957e8f83ec152b2cd1bf0fd177a2004f7166aa5458"
+
+[[files]]
 file = "config/coldsweat/main.toml"
 hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8"
+hash = "0b506abefcb7f4a5fecfb3d5cc156bcbe6a93b6b3a07a8b28a76d404d4af03e0"
 
 [[files]]
 file = "config/frostescalation-server.toml"
@@ -181,6 +185,11 @@ hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
 metafile = true
 
 [[files]]
+file = "mods/biome-replacer.pw.toml"
+hash = "e625e28ab69ac6c281861b3020f44a31ba3ec16f66916f9911989c929420bc1a"
+metafile = true
+
+[[files]]
 file = "mods/borninchaos.pw.toml"
 hash = "a2c8cf1a4fc5faed55ca1f8d04f7abaa1c8282b9bcd70e1b3e607181923f48d9"
 metafile = true
@@ -261,8 +270,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.7.0.jar"
-hash = "00703a71ba94d538ebba63851b2bf292bce23fbc27311a86a16a59dbb55bf453"
+file = "mods/frostescalation-0.8.0.jar"
+hash = "2792b3a8edd85b9f9d45f1882d79d82db091a0b03fbd3236b760550ab6e4614a"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"

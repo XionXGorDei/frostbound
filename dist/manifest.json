@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.9.0",
+ "version": "0.10.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -58,6 +58,13 @@
    "url": "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar",
    "hashAlgo": "SHA512",
    "hash": "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab1de9da3f2c4632592f4a1a5db254bd0543e6778897c8ccd260894142",
+   "side": "both"
+  },
+  {
+   "path": "mods/biomereplacer-3.1-hippo-neo.jar",
+   "url": "https://cdn.modrinth.com/data/DAXbR0Wj/versions/JPQjsOqi/biomereplacer-3.1-hippo-neo.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5c5ac806de91f708f15166ef2be636925fb3d91c6be9774411532585994eb876c905da346bee1447d41e0690567736be553f192267672627513bcce5acec2d78",
    "side": "both"
   },
   {
@@ -516,6 +523,13 @@
    "side": "client"
   },
   {
+   "path": "config/biome_replacer.properties",
+   "url": "pack/config/biome_replacer.properties",
+   "hashAlgo": "SHA256",
+   "hash": "ec04ce7804a71ff9763774957e8f83ec152b2cd1bf0fd177a2004f7166aa5458",
+   "side": "both"
+  },
+  {
    "path": "config/coldsweat/main.toml",
    "url": "pack/config/coldsweat/main.toml",
    "hashAlgo": "SHA256",
@@ -526,7 +540,7 @@
    "path": "config/coldsweat/world.toml",
    "url": "pack/config/coldsweat/world.toml",
    "hashAlgo": "SHA256",
-   "hash": "d249b04963d41edc5ce141440b9f017121aa1b361c68f9fb76ed40efc703bce8",
+   "hash": "0b506abefcb7f4a5fecfb3d5cc156bcbe6a93b6b3a07a8b28a76d404d4af03e0",
    "side": "both"
   },
   {
@@ -761,10 +775,10 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.7.0.jar",
-   "url": "pack/mods/frostescalation-0.7.0.jar",
+   "path": "mods/frostescalation-0.8.0.jar",
+   "url": "pack/mods/frostescalation-0.8.0.jar",
    "hashAlgo": "SHA256",
-   "hash": "00703a71ba94d538ebba63851b2bf292bce23fbc27311a86a16a59dbb55bf453",
+   "hash": "2792b3a8edd85b9f9d45f1882d79d82db091a0b03fbd3236b760550ab6e4614a",
    "side": "both"
   }
  ]

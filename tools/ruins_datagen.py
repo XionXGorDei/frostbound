@@ -1128,15 +1128,16 @@ FOREST = ["minecraft:forest", "minecraft:birch_forest", "minecraft:old_growth_bi
           "minecraft:dark_forest"]
 HILLS = ["minecraft:windswept_hills", "minecraft:windswept_forest", "minecraft:windswept_gravelly_hills",
          "minecraft:grove", "minecraft:snowy_slopes", "minecraft:meadow", "minecraft:cherry_grove"]
-WARM = ["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna", "minecraft:desert",
-        "minecraft:badlands", "minecraft:wooded_badlands", "minecraft:eroded_badlands", "minecraft:jungle",
-        "minecraft:sparse_jungle", "minecraft:bamboo_jungle", "minecraft:swamp"]
+# Frostbound has no warm biomes: Biome Replacer turns them into Frost Escalation's winter biomes
+# (tools/biomes_datagen.py), so the ruins use those instead.
+WINTER = ["frostescalation:tundra", "frostescalation:frozen_wastes", "frostescalation:siberian_taiga",
+          "frostescalation:frozen_marsh"]
 # Land kinds take any dry biome; the slope, water and altitude checks decide where they actually fit.
-LOWLAND = PLAINS + TAIGA + FOREST + WARM + ["minecraft:ice_spikes", "minecraft:meadow", "minecraft:cherry_grove",
-                                            "minecraft:mangrove_swamp"]
+LOWLAND = PLAINS + TAIGA + FOREST + WINTER + ["minecraft:ice_spikes", "minecraft:meadow"]
 BIOMES = {
     "lowland": LOWLAND,
-    "land": LOWLAND + [b for b in HILLS if b not in LOWLAND] + ["minecraft:beach", "minecraft:snowy_beach", "minecraft:stony_shore"],
+    "land": LOWLAND + [b for b in HILLS if b not in LOWLAND] + ["frostescalation:frozen_mesa", "minecraft:snowy_beach",
+                                                                "minecraft:stony_shore"],
     "frozen_ocean": ["minecraft:frozen_ocean", "minecraft:deep_frozen_ocean"],
 }
 

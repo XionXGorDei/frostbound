@@ -124,5 +124,10 @@
   "frostescalation.configuration.eliteMultiplier": "Elite chance in ruins",
   "frostescalation.configuration.guardMobs": "Guard mobs",
   "frostescalation.configuration.guardianMob": "Ruin Guardian mob",
-  "frostescalation.configuration.guardianHealthMultiplier": "Ruin Guardian health"
+  "frostescalation.configuration.guardianHealthMultiplier": "Ruin Guardian health",
+  "biome.frostescalation.tundra": "Tundra",
+  "biome.frostescalation.frozen_wastes": "Frozen Wastes",
+  "biome.frostescalation.frozen_mesa": "Frozen Mesa",
+  "biome.frostescalation.siberian_taiga": "Siberian Taiga",
+  "biome.frostescalation.frozen_marsh": "Frozen Marsh"
 }
