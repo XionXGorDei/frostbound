@@ -2,13 +2,16 @@
 """Pixel art of the winter villagers: the three villager types, the profession overlays, zombie villagers and the
 wandering trader. 64x64 skins on the vanilla villager model.
 
-Usage: python tools/villager_art.py [repo_dir] [--preview dir] [--only name,name]
+Usage: python tools/villager_art.py [repo_dir] [--preview dir] [--hordes file.png]
 Deterministic (fixed seeds). Writes into mods/frost-escalation/src/main/resources/assets:
   frostescalation/textures/entity/villager/type/<taiga|tundra|settler>.png (+ zombie_villager/type)
   minecraft/textures/entity/villager/profession/<profession>.png            (+ zombie_villager/profession)
   immersiveengineering|ae2|iceandfire/textures/entity/villager/profession/... (+ zombie_villager)
   minecraft/textures/entity/wandering_trader.png
 Every texture gets a .png.mcmeta with its villager.hat (none / partial / full).
+--hordes writes the zombie wandering trader of The Hordes (zombie villager layout, a whole skin). It is not in the mod:
+The Hordes reads hordes:textures/entity/zombie_wandering_trader.png from the pack it keeps in config/hordes, which sits
+above the mods' resources; the file has to go there (config/hordes/assets/hordes/textures/entity/).
 --preview renders every look on the model (front, three quarters, back, child, zombie) over the vanilla base skin read
 from the Minecraft resources jar in mods/frost-escalation/build/moddev/artifacts (preview only, nothing of it is written
 into the mod).
@@ -543,8 +546,8 @@ def taiga(skin, rng, zombie=False):
     if zombie:
         cuff_rows(skin, arm, 9, "fleece", fleece)
     else:
-        mittens(skin, BAR, "suede", mat_leather(8, 4, rng, 4.0), lambda x, y: ("fleece", 6 - (y == 3)),
-                lambda x, y: ("sash", (4 if (x + y) % 2 else 3) + (1 if y == 0 else 0)))
+        mittens(skin, BAR, "suede", mat_leather(8, 4, rng, 4.0), lambda x, y: ("fleece", 4 + (y == 0)),
+                lambda x, y: ("sash", (3 if (x + y) % 2 else 2) + (1 if y == 0 else 0)))
     ushanka(skin, rng)
     trousers(skin, LEG, 5, "felt_dark", rng)
     boots(skin, LEG, 5, mat_felt(16, 12, rng, 4.4), "felt", "felt_dark", 2, cuff_t=6)
@@ -1679,7 +1682,7 @@ def build_professions(names=None):
 
 
 # ---------------------------------------------------------------------------------------------------------- zombies
-def zombify(img, rng, frost=True, holes=True):
+def zombify(img, rng, frost=True, holes=True, hands=None):
     """The same clothes on a zombie villager: arms of 4x12x4 held forward (no crossed forearms), the cloth greyed and
     darkened, a ragged hem, a few holes, rime on the shoulders and the hat. Bare green hands show through."""
     a = np.array(img).astype(np.float32)
@@ -1692,6 +1695,13 @@ def zombify(img, rng, frost=True, holes=True):
     out[y + 8:y + 10, x:x + w] = old[6:8]  # the sleeve goes on to the wrist; the hands stay bare
     bx, by, bw, bh = ZARM.face("bottom")
     out[by:by + bh, bx:bx + bw] = 0
+    if hands:  # a full texture (no base skin under it) paints the bare hands itself
+        for yy in range(y + 10, y + 12):
+            for xx in range(x, x + w):
+                out[yy, xx, :3] = col(hands, 3 + (xx + yy) % 2)
+                out[yy, xx, 3] = 255
+        out[by:by + bh, bx:bx + bw, :3] = col(hands, 2)
+        out[by:by + bh, bx:bx + bw, 3] = 255
     # grey, darker, colder
     rgb = out[..., :3]
     grey = rgb.mean(axis=2, keepdims=True)
@@ -1733,24 +1743,25 @@ TRADER_RAMPS = {
     "trader_blue": "0d1630 15224a 1f3266 2b4485 3a58a3 4f70bd 6e8dd2 97b0e3",
     "beard": "4c4b4f 69686d 87868b a3a2a6 bdbcbf d2d1d3 e4e3e5 f3f3f4",
     "pack": "241509 3a230f 523316 6b4520 85592c 9f6f3b b8874f d0a167",
+    "zombie_skin": "18291a 233b25 2f4f30 3c633c 4c784a 5e8d59 73a36c 8cb985",
 }
 for _k, _v in TRADER_RAMPS.items():
     RAMPS[_k] = _v
     TONES[_k] = tones(_k)
 
 
-def face(skin, rng):
+def face(skin, rng, ramp="skin", eye=("leaf", 5)):
     """A villager head of our own: warm skin, the brow ridge, white and green eyes, the big nose, a frosted grey beard."""
     t = mat_felt(32, 18, rng, 4.6)
     hx, hy, hw, hh = HEAD.band
     for yy in range(hh):
         for xx in range(hw):
-            skin.px(hx + xx, hy + yy, col("skin", t[yy, xx] - (1 if yy >= 7 else 0)))
+            skin.px(hx + xx, hy + yy, col(ramp, t[yy, xx] - (1 if yy >= 7 else 0)))
     for face_name in ("top", "bottom"):
         fx, fy, fw, fh = HEAD.face(face_name)
         for yy in range(fh):
             for xx in range(fw):
-                skin.px(fx + xx, fy + yy, col("skin", 4 if face_name == "top" else 3))
+                skin.px(fx + xx, fy + yy, col(ramp, 4 if face_name == "top" else 3))
     fx, fy, fw, fh = HEAD.face("front")
     skin.stamp(fx, fy + 4, [
         "abbbbbba",
@@ -1759,20 +1770,20 @@ def face(skin, rng):
         "chhhhhhc",
         "ciijjiic",
         "ciiiiiic",
-    ], {"a": ("skin", 3), "b": ("skin", 4), "c": ("skin", 3), "d": ("cap", 1), "e": ("beard", 7), "f": ("leaf", 5),
-        "g": ("skin", 4), "h": ("beard", 5), "i": ("beard", 6), "j": ("beard", 4)})
-    nx, ny = 24, 0  # the nose box 2x4x2
+    ], {"a": (ramp, 3), "b": (ramp, 4), "c": (ramp, 3), "d": ("cap", 1), "e": ("beard", 7), "f": eye,
+        "g": (ramp, 4), "h": ("beard", 5), "i": ("beard", 6), "j": ("beard", 4)})
+    nx, ny = 24, 0  # the nose box 2x4x2: lit on top, a step darker on the sides and underneath
     for yy in range(6):
         for xx in range(8):
-            skin.px(nx + xx, ny + yy, col("skin", 4 if yy < 2 else 3))
-    for xx in range(2, 4):
-        skin.px(nx + xx, ny + 5, col("beard", 6))  # moustache under the nose
+            skin.px(nx + xx, ny + yy, col(ramp, 4 if yy < 2 else (3 if xx in (2, 3) else 2)))
+    for xx in (4, 5):
+        skin.px(nx + xx, ny, col(ramp, 2))
 
 
-def wandering_trader(skin, rng):
+def wandering_trader(skin, rng, zombie=False):
     """The wandering trader of the winter: a blue hood with a white fur edge, a frosted beard, a long blue coat with a
     red sash and patches of fur, a heavy pack on the back with a rolled blanket and a lantern, felt boots."""
-    face(skin, rng)
+    face(skin, rng, "zombie_skin" if zombie else "skin", ("sash", 2) if zombie else ("leaf", 5))
     H = HAT
     hw = H.band[2]
     hood = gradient(mat_leather(hw, 10, rng, 4.2).astype(float), 0.5, -0.3)
@@ -2099,12 +2110,25 @@ def build_trader():
     return skin.image()
 
 
+def build_zombie_trader():
+    """The wandering trader that The Hordes infects into a zombie villager with a texture of its own (the layers of type
+    and profession are skipped for it, so this one is the whole skin)."""
+    skin = Skin()
+    wandering_trader(skin, np.random.default_rng(77), zombie=True)
+    return zombify(skin.image(), np.random.default_rng(78), holes=False, hands="zombie_skin")
+
+
 def main():
     args = sys.argv[1:]
     preview = None
     if "--preview" in args:
         i = args.index("--preview")
         preview = args[i + 1]
+        del args[i:i + 2]
+    hordes = None
+    if "--hordes" in args:
+        i = args.index("--hordes")
+        hordes = args[i + 1]
         del args[i:i + 2]
     root = args[0] if args else "."
     types = build_types()
@@ -2125,6 +2149,10 @@ def main():
     path = os.path.join(root, RES, "minecraft", "textures", "entity", "wandering_trader.png")
     trader.save(path)
     print("wrote the wandering trader")
+    if hordes:
+        os.makedirs(os.path.dirname(os.path.abspath(hordes)), exist_ok=True)
+        build_zombie_trader().save(hordes)
+        print("wrote the zombie wandering trader of The Hordes to", hordes)
     if preview:
         os.makedirs(preview, exist_ok=True)
         preview_types(types, os.path.join(preview, "types.png"))
