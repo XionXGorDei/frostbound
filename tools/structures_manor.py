@@ -55,17 +55,17 @@ def pilaster(b, x, z, side):
 
 
 def fireplace(b, x, z, top):
-    """Three wide in the north wall at `z`, with the flue rising outside it."""
-    for dx in (-1, 0, 1):
-        b.fill(x + dx, 0, z - 1, x + dx, 4, z - 1, mc("deepslate_bricks"))
-        b.fill(x + dx, 1, z, x + dx, 4, z, mc("deepslate_bricks"))
-        b.set(x + dx, 3, z + 1, mc("dark_oak_slab", type="top"))
+    """Three wide in the north wall at `z`, with a stack as wide outside it that stands on the eaves from there up."""
+    mix_walls(b, x - 1, z - 1, x + 1, z - 1, 0, 11, DARK)
+    mix_walls(b, x - 1, z - 1, x + 1, z, 12, top - 1, DARK)
+    b.fill(x - 1, top, z - 1, x + 1, top, z, mc("polished_deepslate"))
+    b.fill(x - 1, 1, z, x + 1, 4, z, mc("deepslate_bricks"))
+    b.fill(x - 1, 7, z, x + 1, 10, z, mc("spruce_planks"))
+    b.fill(x - 1, 3, z + 1, x + 1, 3, z + 1, mc("dark_oak_slab", type="top"))
     b.set(x, 1, z, mc("campfire", facing="south", lit="true", signal_fire="false"))
     b.set(x, 2, z, AIR)
     for dx in (-1, 1):
-        b.set(x + dx, 5, z - 1, mc("deepslate_brick_stairs", facing="east" if dx < 0 else "west"))
-    b.fill(x, 4, z - 1, x, top, z - 1, mc("bricks"))
-    b.set(x, top + 1, z - 1, mc("brick_wall"))
+        b.set(x + dx, top + 1, z - 1, mc("deepslate_brick_wall"))
 
 
 def chandelier(b, x, z, y, ceiling):
@@ -198,7 +198,7 @@ def manor_centre():
     for z in range(12, 17):
         for x, c in ((9, "gray"), (10, "light_blue"), (11, "gray")):
             b.put(x, 1, z, mc(c + "_carpet"))
-    fireplace(b, 10, 1, 27)
+    fireplace(b, 10, 1, 21)
     front_tower(b)
     for x in (3, 17):
         chimney(b, x, 9, 12, 3, "deepslate_bricks", "deepslate_brick_wall")
@@ -283,7 +283,7 @@ def wing_shell(seed):
     for z in (4, 7, 10):
         b.fill(14, 2, z, 14, 4, z, mc(PANE))
         b.fill(14, 8, z, 14, 9, z, mc(PANE))
-    fireplace(b, 7, 1, 23)
+    fireplace(b, 7, 1, 18)
     for i in range(6):  # stairs up along the south wall
         b.fill(3 + i, 1, 12, 3 + i, max(1, i), 12, mc("dark_oak_planks"))
         b.fill(3 + i, 2 + i, 12, 3 + i, 10, 12, AIR)
