@@ -886,11 +886,8 @@ def main():
         write(data("iceandfire", "tags", "worldgen", "biome", tag + ".json"), {"replace": True, "values": []})
     for name, a in advancements().items():
         write(data(NS, "advancement", "underfrost", name + ".json"), a)
-    # Sapphire ore of Ice and Fire on the dragon peaks: its feature, added only when the mod is there.
-    write(data(NS, "neoforge", "biome_modifier", "underfrost_iaf_sapphire.json"), {
-        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "iceandfire"}],
-        "type": "neoforge:add_features", "biomes": F("dragon_peaks"), "features": "iceandfire:sapphire_ore",
-        "step": "underground_ores"})
+    # Ice and Fire adds its own sapphire ore wherever #iceandfire:ore_gen/sapphire points (the dragon peaks, above);
+    # adding it here as well would list the feature twice and the feature sorter would refuse the biome.
     merge_lang()
     cold_sweat()
     iaf_loot(iaf)

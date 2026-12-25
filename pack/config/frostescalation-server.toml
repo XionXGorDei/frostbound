@@ -54,7 +54,7 @@
 	# Range: 0.0 ~ 1.0
 	bossFactor = 0.3
 	#Extra entity ids treated as bosses
-	extraBosses = []
+	extraBosses = ["iceandfire:ice_dragon", "iceandfire:fire_dragon", "iceandfire:lightning_dragon", "iceandfire:black_frost_dragon", "iceandfire:dread_lich", "iceandfire:dread_queen", "iceandfire:troll", "iceandfire:cyclops", "iceandfire:hydra", "iceandfire:gorgon", "iceandfire:sea_serpent"]
 	#Entity ids that are never scaled or made elite
 	blacklist = []
 

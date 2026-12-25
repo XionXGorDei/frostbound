@@ -1,0 +1,28 @@
+#Underfrost (Нижняя Стужа) dimension
+[underfrost]
+	#Obsidian portals no longer light and nobody travels to the Nether (operators in creative still can).
+	#Its resources come from the Underfrost instead: cryo quartz, frostlight, frozen blazes, relic ice.
+	closeNetherPortal = true
+	#Damage per second while inside liquid nitrogen (2.0 = one heart); it also freezes fully
+	# Default: 3.0
+	# Range: 0.0 ~ 100.0
+	nitrogenDamagePerSecond = 3.0
+	#Water placed in the Underfrost (buckets, melting ice, pumps) turns to ice at once
+	waterFreezes = true
+
+[geysers]
+	#Quiet time between eruptions, in seconds
+	# Default: 6
+	# Range: 1 ~ 600
+	minIdleSeconds = 6
+	# Default: 14
+	# Range: 1 ~ 600
+	maxIdleSeconds = 14
+	#Upward speed given to anything in an erupting column (0.75 = thrown about 13 blocks up)
+	# Default: 0.75
+	# Range: 0.0 ~ 5.0
+	launchSpeed = 0.75
+	#Height of the eruption column in blocks
+	# Default: 10
+	# Range: 2 ~ 48
+	columnHeight = 10
