@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "frostescalation:block/pipe_debris"
-    }
+    "": [
+      {
+        "model": "frostescalation:block/pipe_debris",
+        "weight": 5
+      },
+      {
+        "model": "frostescalation:block/pipe_debris_2"
+      },
+      {
+        "model": "frostescalation:block/pipe_debris_3",
+        "weight": 3
+      },
+      {
+        "model": "frostescalation:block/pipe_debris_4"
+      }
+    ]
   }
 }

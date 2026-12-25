@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pixel art for the settlement furnace and the old-world ruins: block textures, loot items and the furnace GUI.
+"""Pixel art for the settlement furnace and the old-world ruins: block textures, the old map and the furnace GUI.
 
 Usage: python tools/settlement_art.py [resources_dir] [--furnace]
-Default resources_dir: mods/frost-escalation/src/main/resources. Without --furnace only the ruin textures the mod
-uses today are written.
+Default resources_dir: mods/frost-escalation/src/main/resources. Without --furnace only the ruin blocks the mod
+uses today are written. The loot items are drawn by item_art.py.
 Deterministic (fixed seeds). 16x16 textures in a modern-vanilla style; the GUI is a 256x256 container sheet.
 """
 import math
@@ -12,6 +12,8 @@ import sys
 
 import numpy as np
 from PIL import Image
+
+from item_art import draw
 
 T = 16
 
@@ -194,165 +196,273 @@ def chimney_top():
 
 
 # ------------------------------------------------------------------ ruin blocks
-RUST = [rgb(186, 104, 52), rgb(160, 84, 42), rgb(128, 64, 34), rgb(92, 46, 26)]
-PAINT = [rgb(92, 112, 116), rgb(76, 94, 98)]
+# Drawn by hand and painted like the items, see item_art.py for the way a sprite is written. These blocks come as walls
+# and rows, so that is how to judge them, in the game:
+# - the middle of a plate is calm bare steel with a soft sheen; the rust comes out of the seams and from under the
+#   rivets and runs down. Rust all over turns a wall into camouflage;
+# - a pipe is bare steel or enamel with patches of rust. Brown bands from edge to edge read as planks;
+# - a name with a number is one more look of the same block. The game picks one for every place, how often is up to
+#   LOOKS in ruins_datagen.py, so the outer columns of the pipes have to fit each other.
+RUIN_RAMPS = {
+    "rust": "231314 3a201b 543024 693d2b 7b4a33 8d593c a4704c cf9f72",
+    "fresh_rust": "271413 42231a 5f331f 754023 8a4e2b 9f6036 bb7b48 e2b07c",
+    "sheet": "1f1d20 312e31 474143 5a5251 696160 766d6a 8b827c c9c0b5",
+    "bare": "1d1b1e 2d2a2d 403b3c 544d4c 675f5c 7a716c 958b85 c9bfb4",
+    "steel": "211f22 343033 4a4445 5f5756 716865 837a75 a09790 cfc6ba",
+    "dark": "0d0a0c 151113 1e191b 2a2426 3a3333 4d4443 645957 85776f",
+    "enamel": "141b1b 212d2d 30413f 415853 547067 698679 88a396 becfc2",
+    "glass": "0b1211 101c19 172822 1f362d 2c4b3e 456b5a 7fa391 d5e8dc",
+    "safe_paint": "0e1513 18231f 24332d 324840 435c51 567265 7b9786 b4c8ba",
+    "red": "2b0a10 4f0f17 7f1a20 a82a28 c94236 e4664c ffad93 ffe2d3",
+    "valve": "2b0a10 4a1118 74201f 98302a b8473a d2684f ee9c84 ffdccb",
+    "frost": "26364a 3d5672 5c7c98 7fa3ba a3c5d4 c4dfe7 e0f1f4 f7fdfd",
+    "bronze": "2b1a12 48301c 6b4a27 8f6a35 b08a49 cda968 e6cb91 f7e8c0",
+}
+
+RUINS = {
+    "rusty_casing": ("sheet rust fresh_rust", """
+666yfggggf666662
+65ewxxwedxe55442
+yw7e4w5x5555x7e2
+f4cc4555f5555cc2
+f5w555555555x552
+65x5555555666552
+6555555556665552
+6555555566655562
+6455555666555662
+6455556665556652
+g4555566655566x2
+gx555666555665xd
+gxw5666555565xxd
+gw7e665555555x7d
+gxccwx5555555ccd
+ddddvvvddd222221
+"""),
+    "rusty_casing_2": ("sheet rust fresh_rust", """
+66gfgggggf666662
+6e5exxdxewx55442
+657e55wxd5xx57e2
+65ccx5wxe5w45cc2
+65f5x5wxe5445552
+65x554ww54455552
+65x5545w44555662
+f5w5544455566662
+f5w5544455666552
+f5x5555566665552
+gx55555666655552
+gx55556666555552
+gx55556665555552
+fw7e6655555557e2
+g5cc65555555wcc2
+dddvvd2222222221
+"""),
+    "rusty_casing_3": ("sheet rust fresh_rust", """
+6666fgggggf66662
+6544xeffexw55442
+657e5wxx55x557e2
+65cc5x5x55555cc2
+6555555w55555552
+65555555555666x2
+65555555556665xd
+6555555566665xed
+645555566665xxed
+645555666655wfed
+6455566655xxffev
+6555666555xwefev
+6555665555wxfdev
+6x7e55555xxef7ed
+6xcc555xwxffdccc
+22222dvvdddddddb
+"""),
+    "broken_plating": ("sheet rust fresh_rust dark", """
+66ggfgggfggf6662
+6xewxxeeffxw5442
+6e7exx5xccw5x7e2
+6xccw55dABB6xcc2
+65wx555dABC65wx2
+655w55dABCC655x2
+65555dABCCC6w552
+6555xdABgfff6552
+f55xdABedddd7552
+fx5xdABbbbbb6552
+6xwdABCCCCC7655d
+gfxdABCCC67x56xd
+gw7dABC667x5x7ed
+fxcc7667xxw5fccd
+64xwxxwxx5x5wxxd
+222ddvvddvvv2221
+"""),
+    "pipe_debris": ("enamel sheet fresh_rust steel rust valve frost", """
+4444444vDEBDE244
+66767666FHCFGu66
+56666565FGCFFv56
+55555554EFBEEx45
+4454444xEEBEDw44
+33333w3vDDADCv33
+222222vuCCACBt22
+1111111tBBABA111
+eeeeeeeeexyeeeee
+ggfgggggfxyxgggg
+gfggggfgggyxgfgg
+fffffffffffxffff
+eeexeeeexeewxeee
+ddwwxddwwxdwvddd
+ccvvwvvvuvvcvvcc
+bbbtuuututubbtbb
+"""),
+    "pipe_debris_2": ("enamel sheet fresh_rust steel rust valve frost", """
+44444nnm44444444
+677nm2m2ml666666
+56n323m233l56566
+55m322l223l55555
+4nmmllpllkkj4444
+33m211l112k13333
+22l101k001k02222
+111lk0k0kj011111
+eeeeekjjeeDEBDEe
+ggggfcccgfFHCFGw
+gfggggggfgFGCFFx
+fffxyffffxEFBEEw
+eexyxweeexEEBEDv
+ddwxwvdddwDDADCd
+ccvwvccccvCCACBc
+bbbuubbbbtBBABAb
+"""),
+    "pipe_debris_3": ("enamel sheet fresh_rust steel rust valve frost", """
+4NNM4444MNNNM444
+6ONNM66MNOON6666
+56M6656M6MM66566
+5555555555555555
+444yx44444444444
+33yxxw33w333yx33
+222wv22xwv222wv2
+11111L1vv1111L11
+eeeeeMeeexxMeLee
+ggfggNggyyxMgggg
+gfgggLgfgyyLyggg
+fffffKfffxwxffff
+exweefeeeewweeee
+dwxwddddcddvdddd
+ccvvcccccccvcccc
+bbbubbbbbbbbbbbb
+"""),
+    "pipe_debris_4": ("enamel sheet fresh_rust steel rust valve frost", """
+4444444444yx4444
+6776666666yx6766
+5666656666x65666
+5555555555555555
+44yx444444444x44
+3yxxw3333w33xw33
+2wwv22222v2wwv22
+11v1111111111v11
+eeeeexwSaaabyeee
+ggfggyxwSaaSzygg
+gfggggywSaaaSzgg
+ffffxyxSaaabSzxf
+eeeexwSaaaMLxyee
+dddddvSaLaNMSwdd
+ccccvuSLMKMNLTcc
+bbbbbtKLLKLMLKbb
+"""),
+    "dead_machine": ("enamel bare glass rust dark red bronze", """
+................
+.E6666666666DEF.
+.6ccccccccccccD.
+.6cxwwvvSvvvuf3.
+.6cwwvvSSvSyvf3.
+.6cwvvSSSSSyvf3.
+.6cvSSSSSSyvvf3.
+.6cvyySSSSyvuf3.
+.6cvvvySyyvuuf3.
+.6dfffffffffffC.
+.65555555555553.
+.65mk55NL55gd5D.
+.D5kj55LK55db5E.
+.FE555554555DEE.
+.DED3C33333DCCB.
+................
+"""),
+    "ruin_safe_front": ("safe_paint steel rust bronze dark red", """
+f666666666666664
+6555555555555552
+6511111111111152
+6516666666665152
+6g1655nl55554152
+6d165hgfe5hg4152
+6516gbaabe5e4152
+6516gaHFad5e4152
+6516faFDad4d4152
+6516ebaabc4c4152
+6g165eddc4434152
+6d16554445534152
+65165EFED5554152
+6w15444444443152
+6vx6666666666u52
+4uv222222222vu21
+"""),
+    "ruin_safe_front_open": ("safe_paint steel rust bronze dark", """
+f666666666666664
+6555555555555552
+6511111111111152
+65SSSSSSSSSSSS52
+6gSTTTTTTTTTT152
+6dSTTUUUUUUUU152
+65STTUUUUUUUU252
+6516666666666352
+6512222222222252
+65SSSSSSSSSSS152
+6gSTTTTTTTTTT152
+6dSTTUUUUUUUU252
+65STTUUUUUUUU252
+6w13333333333352
+6vx6666666666u52
+4uv222222222vu21
+"""),
+    "ruin_safe_side": ("safe_paint steel rust", """
+6666666gf6666664
+6555555555555552
+65g5555555555g52
+g5c3333333333c52
+f553444554444652
+6553444444444652
+6553544444334652
+6553444334445652
+6553444445544652
+6553455444444652
+6553444443444652
+6553334444455652
+65g6666666666g52
+6wc5555555555cv2
+6vx4444444444wu2
+4uv222222222vu21
+"""),
+    "ruin_safe_top": ("safe_paint steel", """
+6666666gf6666664
+6555555555555552
+65g5555555555g52
+g5c3333333333c52
+f553444445544652
+6553433444444652
+6553444444444652
+6553554443344652
+6553444444445652
+6553444554444652
+6553444444433652
+6553433444444652
+65g6666666666g52
+65c5555555555c52
+6444444444444442
+4222222222222221
+"""),
+}
 
 
-def rusty_casing(rng_seed=21):
-    """Riveted steel sheets gone to rust: two plates with a seam, rivet rows, rust running down from the rivets,
-    a few scraps of old teal paint. Calm enough to tile across a wall."""
-    rng = np.random.default_rng(rng_seed)
-    a = solid(RUST[1])
-    for y in range(T):
-        for x in range(T):
-            n = rng.random()
-            c = RUST[0] if n > 0.86 else RUST[2] if n < 0.16 else RUST[1]
-            put(a, x, y, c)
-    for (x0, y0, w, h) in ((1, 2, 4, 3), (10, 9, 4, 4), (6, 12, 3, 2)):  # old paint left in patches
-        for y in range(y0, y0 + h):
-            for x in range(x0, x0 + w):
-                if rng.random() < 0.7:
-                    put(a, x, y, PAINT[(x + y) % 2])
-    rect(a, 0, 7, 15, 7, rgb(84, 42, 26))  # plate seam
-    rect(a, 0, 8, 15, 8, rgb(170, 100, 58))
-    rect(a, 0, 0, 15, 0, rgb(172, 102, 60))
-    rect(a, 0, 15, 15, 15, rgb(80, 40, 24))
-    for y0 in (2, 10):  # rivet rows with rust running down from them
-        for x in (2, 6, 10, 14):
-            put(a, x, y0, rgb(66, 36, 24))
-            put(a, x - 1, y0 - 1, rgb(214, 140, 84))
-            for dy in range(1, int(rng.integers(2, 5))):
-                if y0 + dy < 15 and y0 + dy != 7:
-                    put(a, x, y0 + dy, RUST[3] if dy == 1 else RUST[2])
-    return a
-
-
-def broken_plating(rng_seed=23):
-    """Torn sheet metal with dark holes punched through."""
-    rng = np.random.default_rng(rng_seed)
-    a = rusty_casing(rng_seed + 1)
-    for (cx, cy, r) in ((5, 6, 2.6), (11, 11, 2.1), (11, 3, 1.3)):
-        for y in range(T):
-            for x in range(T):
-                d = math.hypot(x - cx, y - cy) + (rng.random() - 0.5) * 0.9
-                if d < r:
-                    put(a, x, y, rgb(20, 14, 12))
-                elif d < r + 1:
-                    put(a, x, y, rgb(214, 140, 78))
-    return a
-
-
-def pipe_debris(rng_seed=25):
-    """Two corroded pipes with a flange, packed in ice."""
-    rng = np.random.default_rng(rng_seed)
-    a = solid(rgb(176, 206, 232))
-    jitter(a, rng, 0.05)
-    for (y0, h) in ((1, 6), (9, 6)):
-        for y in range(y0, y0 + h):
-            shade = 0.65 + 0.55 * math.sin((y - y0) / (h - 1) * math.pi)
-            for x in range(T):
-                put(a, x, y, RUST[1] * shade if (x + y) % 5 else RUST[2] * shade)
-        fx = int(rng.integers(5, 11))
-        rect(a, fx, y0 - 1, fx + 1, y0 + h, rgb(110, 116, 122))
-        rect(a, fx, y0 - 1, fx, y0 + h, rgb(150, 156, 164))
-    return a
-
-
-def dead_machine(rng_seed=27):
-    """A machine face: cracked dial, dead lamp, stuck switches."""
-    a = rusty_casing(rng_seed)
-    rect(a, 2, 2, 13, 13, rgb(70, 76, 80))
-    rect(a, 2, 2, 13, 2, rgb(96, 104, 108))
-    rect(a, 2, 13, 13, 13, rgb(48, 52, 56))
-    for y in range(3, 9):
-        for x in range(3, 9):
-            if math.hypot(x - 5.5, y - 5.5) < 2.9:
-                put(a, x, y, rgb(222, 214, 190))
-    for (x, y) in ((5, 5), (6, 4), (7, 3)):
-        put(a, x, y, rgb(40, 30, 26))
-    put(a, 4, 7, rgb(120, 116, 104))
-    put(a, 3, 6, rgb(120, 116, 104))  # crack
-    rect(a, 10, 4, 11, 5, rgb(96, 30, 26))  # dead lamp
-    for i, x in enumerate((3, 6, 9)):
-        rect(a, x, 10, x + 1, 11, rgb(40, 42, 46))
-        put(a, x, 10 if i % 2 else 11, rgb(170, 170, 176))
-    return a
-
-
-SAFE = [rgb(78, 92, 84), rgb(64, 76, 70), rgb(50, 60, 56), rgb(36, 44, 42)]  # old army-green paint
-
-
-def safe_body(rng_seed=31):
-    """Worn green paint over steel: scuffed edges show bare metal, rust creeps from the bottom."""
-    rng = np.random.default_rng(rng_seed)
-    a = solid(SAFE[1])
-    noise = rng.random((T, T))
-    for y in range(T):
-        for x in range(T):
-            n = noise[y, x]
-            put(a, x, y, SAFE[0] if n > 0.82 else SAFE[2] if n < 0.12 else SAFE[1])
-    for y in range(11, 16):  # rust from the floor up
-        for x in range(T):
-            if rng.random() < (y - 10) / 7:
-                put(a, x, y, RUST[1] if rng.random() < 0.6 else RUST[2])
-    for x in range(T):  # bevelled edges, paint worn through to steel
-        put(a, x, 0, rgb(138, 146, 150) if rng.random() < 0.5 else SAFE[0])
-        put(a, x, 15, SAFE[3])
-    for y in range(T):
-        put(a, 0, y, rgb(120, 128, 132) if rng.random() < 0.35 else SAFE[0])
-        put(a, 15, y, SAFE[3])
-    return a
-
-
-def safe_side(rng_seed=33):
-    a = safe_body(rng_seed)
-    for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13), (7, 2), (7, 13)):
-        put(a, x, y, rgb(36, 40, 40))
-        put(a, x, y - 1, rgb(150, 158, 160))
-    return a
-
-
-def safe_top(rng_seed=35):
-    a = safe_body(rng_seed)
-    rect(a, 3, 3, 12, 12, SAFE[2])
-    rect(a, 4, 4, 11, 11, SAFE[1])
-    return a
-
-
-def safe_front(rng_seed=37):
-    """Door with a combination dial, a lever handle and a brass maker's plate."""
-    a = safe_body(rng_seed)
-    rect(a, 2, 2, 13, 13, SAFE[3])  # door seam
-    rect(a, 3, 3, 12, 12, SAFE[1])
-    for y in range(3, 13):
-        put(a, 3, y, SAFE[0])
-    for y in range(4, 11):  # dial
-        for x in range(4, 11):
-            d = math.hypot(x - 7, y - 7)
-            if d < 3.2:
-                put(a, x, y, rgb(196, 200, 204) if d < 2.2 else rgb(110, 116, 120))
-    for (x, y) in ((7, 4), (10, 7), (7, 10), (4, 7)):
-        put(a, x, y, rgb(40, 42, 44))
-    put(a, 7, 7, rgb(60, 62, 64))
-    put(a, 7, 6, rgb(200, 40, 30))
-    rect(a, 10, 9, 11, 12, rgb(150, 156, 160))  # handle
-    rect(a, 11, 9, 11, 12, rgb(96, 102, 106))
-    rect(a, 5, 12, 9, 12, rgb(196, 160, 80))  # brass plate
-    put(a, 6, 12, rgb(150, 116, 52))
-    put(a, 8, 12, rgb(150, 116, 52))
-    return a
-
-
-def safe_front_open(rng_seed=39):
-    """Door gone: a dark box with an empty shelf."""
-    a = safe_body(rng_seed)
-    rect(a, 2, 2, 13, 13, rgb(22, 24, 24))
-    rect(a, 3, 3, 12, 12, rgb(30, 33, 33))
-    rect(a, 3, 8, 12, 8, rgb(70, 76, 74))
-    rect(a, 3, 9, 12, 9, rgb(16, 18, 18))
-    for y in range(2, 14):
-        put(a, 2, y, rgb(92, 98, 100))
-    return a
+def ruin_blocks():
+    pics = {name: draw(name, ramps, rows, RUIN_RAMPS) for name, (ramps, rows) in RUINS.items()}
+    machine = pics["rusty_casing"].copy()  # the machine is a panel set into the casing
+    machine.alpha_composite(pics["dead_machine"])
+    pics["dead_machine"] = machine
+    return pics
 
 
 # ------------------------------------------------------------------ items
@@ -366,127 +476,11 @@ def sprite(rows, palette):
 
 
 ITEM_PAL = {
-    "k": rgb(36, 28, 24), "K": rgb(58, 46, 40),
-    "r": RUST[0], "R": RUST[1], "d": RUST[2], "D": RUST[3],
-    "s": rgb(150, 154, 160), "S": rgb(196, 200, 206), "t": rgb(104, 108, 116), "T": rgb(70, 74, 82),
-    "c": rgb(226, 132, 72), "C": rgb(250, 176, 112), "e": rgb(170, 88, 48), "E": rgb(120, 58, 32),
-    "g": rgb(56, 128, 76), "G": rgb(80, 164, 98), "h": rgb(36, 90, 54), "y": rgb(232, 196, 96), "Y": rgb(250, 230, 150),
-    "b": rgb(196, 146, 70), "B": rgb(236, 196, 116), "n": rgb(122, 82, 36),
-    "w": rgb(236, 244, 252), "W": rgb(255, 255, 255), "q": rgb(170, 214, 240), "Q": rgb(120, 176, 220),
-    "f": rgb(255, 184, 72), "F": rgb(255, 236, 150), "o": rgb(236, 112, 36),
     "p": rgb(222, 200, 150), "P": rgb(240, 224, 184), "m": rgb(176, 150, 104), "M": rgb(140, 112, 72),
     "x": rgb(200, 40, 30), "X": rgb(150, 24, 20),
 }
 
 ITEMS = {
-    "scrap_metal": [
-        "................",
-        "................",
-        "......SS........",
-        ".....SsstR......",
-        "....Sstr.Rd.....",
-        "...SsRrd..d.SS..",
-        "..Ssrd.....SsstR",
-        ".SsRdd....SsRrdD",
-        ".StRrd...SstRd..",
-        "..TtdD..StrRdD..",
-        "...TT..Ttrd.D...",
-        "..SSs.TtdD......",
-        ".SsstTtdD.......",
-        ".TttdddD........",
-        "..TDDD..........",
-        "................",
-    ],
-    "rusty_gear": [
-        "................",
-        "......rr........",
-        "...rr.rR..rr....",
-        "...rRrRRrrRd....",
-        "....RRddRRd.....",
-        "..rrRd..dRRrr...",
-        "..rRRd...dRRd...",
-        "...RR.....RR....",
-        "...RR.....Rd....",
-        "..rRRd...dRdD...",
-        "..rRRdd.ddRdD...",
-        "....RRddddD.....",
-        "...rRdRddRdD....",
-        "...rd.dD..dD....",
-        "......dD........",
-        "................",
-    ],
-    "copper_wire": [
-        "................",
-        "................",
-        "....CCCCCC......",
-        "...CceeeecC.....",
-        "..Cce....ecC....",
-        "..ce.CCCC.ec....",
-        ".Cc.Cce.cC.cE...",
-        ".ce.ce..ec.eE...",
-        ".ce.ce..ec.eE...",
-        ".Ce.CcEEcE.eE...",
-        "..ce.EEEE.eE..C.",
-        "..Ece....eE..Cc.",
-        "...EeeeeeeE.Cc..",
-        "....EEEEEE.CcE..",
-        "..........cE....",
-        "................",
-    ],
-    "old_circuit": [
-        "................",
-        "................",
-        ".hhhhhhhhhhhhhh.",
-        ".hGGGgggGGGgggh.",
-        ".hGkkkGyyyGKKgh.",
-        ".hGkKkGgggGkkgh.",
-        ".hgyyyyyGgyyygh.",
-        ".hgggGgyGgggGgh.",
-        ".hGkkGgyGkkkGkh.",
-        ".hGkKGgyykKkg.h.",
-        ".hgggyyGgggg.hh.",
-        ".hGGgyGGGgg.h...",
-        ".hhhhhhhhh.h....",
-        "................",
-        "................",
-        "................",
-    ],
-    "thermal_element": [
-        "................",
-        "......BBBB......",
-        ".....BbnnbB.....",
-        "......qqqq......",
-        ".....qwofowq....",
-        ".....qfoFofq....",
-        ".....qwofowq....",
-        ".....qfoFofq....",
-        ".....qwofowq....",
-        ".....qfoFofq....",
-        ".....qwofowq....",
-        ".....QqqqqqQ....",
-        "......BbbbB.....",
-        ".....BbnnnbB....",
-        "......nnnnn.....",
-        "................",
-    ],
-    "crowbar": [
-        "................",
-        "..........TTSS..",
-        ".........TSSTTS.",
-        ".........T...TS.",
-        ".............TS.",
-        "............TSS.",
-        "...........TSS..",
-        "..........TSS...",
-        ".........TSS....",
-        "........TSS.....",
-        ".......XXS......",
-        "......XxX.......",
-        ".....XxX........",
-        "....XxX.........",
-        "...XxX..........",
-        "...TT...........",
-    ],
     "old_map": [
         "................",
         "..PPPPPPPPPPPP..",
@@ -501,24 +495,6 @@ ITEMS = {
         "..PpppmMMpppMP..",
         "..PmpppppmpppP..",
         "..PPPPPPPPPPPP..",
-        "................",
-        "................",
-        "................",
-    ],
-    "firebrick_item": [
-        "................",
-        "................",
-        "................",
-        "................",
-        "....kkkkkkkkkk..",
-        "...kCCCCCCCCCck.",
-        "..kCCCCCCCCCcek.",
-        ".kkkkkkkkkkkkEk.",
-        ".kccccccccccbEk.",
-        ".kccecccccccbEk.",
-        ".kcccccccceccEk.",
-        ".keeeeeeeeeeeE..",
-        ".kkkkkkkkkkkkk..",
         "................",
         "................",
         "................",
@@ -677,7 +653,7 @@ def furnace_gui():
 
 
 # ------------------------------------------------------------------ output
-def blocks():
+def furnace_blocks():
     return {
         "firebrick": firebrick(),
         "firebrick_sooty": firebrick(4, soot=0.6),
@@ -688,23 +664,7 @@ def blocks():
         "hearth_core_front_cold": core_front(False),
         "hearth_chimney_side": chimney_side(),
         "hearth_chimney_top": chimney_top(),
-        "rusty_casing": rusty_casing(),
-        "broken_plating": broken_plating(),
-        "pipe_debris": pipe_debris(),
-        "dead_machine": dead_machine(),
-        "ruin_safe_front": safe_front(),
-        "ruin_safe_front_open": safe_front_open(),
-        "ruin_safe_side": safe_side(),
-        "ruin_safe_top": safe_top(),
     }
-
-
-# What the mod uses today; the furnace textures wait for the settlement furnace (--furnace writes them too).
-RUIN_BLOCKS = {"rusty_casing", "broken_plating", "pipe_debris", "dead_machine",
-               "ruin_safe_front", "ruin_safe_front_open", "ruin_safe_side", "ruin_safe_top"}
-RUIN_ITEMS = {"scrap_metal": "scrap_metal", "rusty_gear": "rusty_gear", "copper_wire": "copper_wire",
-              "old_circuit": "old_circuit", "thermal_element": "thermal_element", "crowbar": "crowbar",
-              "firebrick_item": "firebrick"}
 
 
 def main():
@@ -713,14 +673,14 @@ def main():
     root = args[0] if args else os.path.join("mods", "frost-escalation", "src", "main", "resources")
     tex = os.path.join(root, "assets", "frostescalation", "textures")
     os.makedirs(os.path.join(tex, "block"), exist_ok=True)
-    os.makedirs(os.path.join(tex, "item"), exist_ok=True)
-    for name, a in blocks().items():
-        if furnace or name in RUIN_BLOCKS:
+    for name, im in ruin_blocks().items():
+        im.save(os.path.join(tex, "block", name + ".png"))
+    if furnace:  # these wait for the settlement furnace, the mod does not use them yet
+        for name, a in furnace_blocks().items():
             img(a).save(os.path.join(tex, "block", name + ".png"))
-    for name, a in items().items():
-        if furnace or name in RUIN_ITEMS:
-            img(a).save(os.path.join(tex, "item", RUIN_ITEMS.get(name, name) + ".png"))
-    if furnace:
+        os.makedirs(os.path.join(tex, "item"), exist_ok=True)
+        for name, a in items().items():
+            img(a).save(os.path.join(tex, "item", name + ".png"))
         os.makedirs(os.path.join(tex, "gui"), exist_ok=True)
         img(furnace_gui()).save(os.path.join(tex, "gui", "settlement_furnace.png"))
     print("wrote settlement textures under", tex)

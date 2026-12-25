@@ -1,7 +1,17 @@
 {
   "variants": {
-    "": {
-      "model": "frostescalation:block/rusty_casing"
-    }
+    "": [
+      {
+        "model": "frostescalation:block/rusty_casing",
+        "weight": 2
+      },
+      {
+        "model": "frostescalation:block/rusty_casing_2",
+        "weight": 2
+      },
+      {
+        "model": "frostescalation:block/rusty_casing_3"
+      }
+    ]
   }
 }

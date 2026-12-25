@@ -141,7 +141,7 @@ pack/kubejs/server_scripts/
   chain_*.js        связанные цепочки: warmth, heat, mechanics, electric, frost
 pack/kubejs/startup_scripts/
   parts.js          13 своих деталей: id, название, еда
-pack/kubejs/assets/frostbound/   текстуры и модели деталей, рисует tools/parts_art.py
+pack/kubejs/assets/frostbound/   текстуры и модели деталей, рисует tools/item_art.py
 pack/kubejs/data/frostbound/     тег #frostbound:copper_wires, утепление от подкладки (Cold Sweat)
 pack/kubejs/client_scripts/
   tooltips.js       подсказки к осколку, ядру, находкам и деталям
@@ -173,7 +173,7 @@ ServerEvents.recipes(event => {
 - Убрать рецепт совсем: `event.remove({ id: '...' })`, или все рецепты предмета: `event.remove({ output: 'мод:предмет' })`.
 - Рецепты машин (Create, IE, Mekanism) — через `event.custom({ type: '...', ... })` с JSON, как в jar мода (см. `t1_create.js`, чертежи IE в `t2_immersive.js`, `mek_data` в `t4_mekanism.js`).
 - Не ломайте базовые рецепты, без которых нельзя пройти ступень (например, сталь IE или точный механизм Create).
-- Новая деталь: строка в `parts.js`, текстура в `tools/parts_art.py`, рецепт в файле цепочки, подсказка в `tooltips.js`. Она появится только после перезапуска игры и сервера, `reload` не хватит.
+- Новая деталь: строка в `parts.js`, текстура в `tools/item_art.py`, рецепт в файле цепочки, подсказка в `tooltips.js`. Она появится только после перезапуска игры и сервера, `reload` не хватит.
 - Медный провод указывайте тегом `#frostbound:copper_wires`: в `#c:wires/copper` Almost Unified оставляет один провод, и провод из руин там не сработает.
 
 ### 3.3. Проверка на тестовом сервере

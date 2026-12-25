@@ -1419,11 +1419,19 @@ def misc_data(data, resources):
                                              "result": {"id": "minecraft:bricks", "count": 1}})
 
 
+# the looks of a block and how often each one comes up: name, name_2, name_3... drawn by settlement_art.py
+LOOKS = {"rusty_casing": (2, 2, 1), "broken_plating": (1,), "pipe_debris": (5, 1, 3, 1)}
+
+
 def assets(resources):
     A = f"{resources}/assets/{NS}"
-    for name in ("rusty_casing", "broken_plating", "pipe_debris"):
-        dump(f"{A}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
-        dump(f"{A}/models/block/{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{name}"}})
+    for name, weights in LOOKS.items():
+        looks = []
+        for i, weight in enumerate(weights, 1):
+            look = name if i == 1 else f"{name}_{i}"
+            looks.append({"model": f"{NS}:block/{look}", "weight": weight} if weight > 1 else {"model": f"{NS}:block/{look}"})
+            dump(f"{A}/models/block/{look}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{look}"}})
+        dump(f"{A}/blockstates/{name}.json", {"variants": {"": looks if len(looks) > 1 else looks[0]}})
     rot = {"north": 0, "east": 90, "south": 180, "west": 270}
     dump(f"{A}/blockstates/dead_machine.json", {"variants": {
         f"facing={f}": ({"model": f"{NS}:block/dead_machine", "y": r} if r else {"model": f"{NS}:block/dead_machine"})

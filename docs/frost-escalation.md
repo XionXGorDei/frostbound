@@ -278,7 +278,8 @@ mods/frost-escalation/src/main/java/dev/frostbound/escalation/
   ruin/RuinPlacer.java        /frost ruins place: подгонка земли и регистрация
 src/main/resources/assets/frostescalation/lang/ru_ru.json, en_us.json, textures
 ```
-Шаблоны руин (.nbt) и весь их датапак генерирует `tools/ruins_datagen.py`, текстуры руин — `tools/settlement_art.py`.
+Шаблоны руин (.nbt) и весь их датапак генерирует `tools/ruins_datagen.py`, текстуры блоков руин — `tools/settlement_art.py`,
+текстуры предметов мода (находки, осколок, ядро) — `tools/item_art.py`: он же рисует детали KubeJS.
 Зимние биомы (сами биомы, их украшения, теги, названия, правила Biome Replacer и строки Cold Sweat) генерирует
 `tools/biomes_datagen.py`: правим скрипт, запускаем, пересобираем мод.
 Пиксель-арт метели (спрайты частиц, иней, стена снега) рисует `tools/blizzard_art.py`, звуки синтезирует `tools/blizzard_sound.py` (нужен ffmpeg); оба пишут прямо в `src/main/resources`.
