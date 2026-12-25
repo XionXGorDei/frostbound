@@ -1,7 +1,6 @@
 package dev.frostbound.escalation.villager;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,31 +39,39 @@ public final class WinterTrades {
     static final float LOW = 0.05F;
     static final float HIGH = 0.2F;
 
-    /** Rewrites VillagerTrades.TRADES and WANDERING_TRADER_TRADES. Called after every server data load. */
+    /**
+     * Rewrites VillagerTrades.TRADES and WANDERING_TRADER_TRADES. Called after every server data load. Trades of other
+     * mods that stay are wrapped in Listings.Guarded, so none of them sells a good of the neverSell list.
+     */
     static void apply(RegistryAccess access) {
         if (!VillagersConfig.winterTrades()) return;
-        int replaced = 0, added = 0;
-        for (Map.Entry<ResourceLocation, Table> e : tables(access).entrySet()) {
-            VillagerProfession profession = BuiltInRegistries.VILLAGER_PROFESSION.getOptional(e.getKey()).orElse(null);
-            if (profession == null) continue;
-            Table table = e.getValue();
+        int replaced = 0, added = 0, guarded = 0;
+        Map<ResourceLocation, Table> tables = tables(access);
+        for (VillagerProfession profession : BuiltInRegistries.VILLAGER_PROFESSION) {
+            Table table = tables.get(BuiltInRegistries.VILLAGER_PROFESSION.getKey(profession));
+            Int2ObjectMap<ItemListing[]> old = VillagerTrades.TRADES.get(profession);
+            if (table == null && old == null) continue;
             Int2ObjectMap<ItemListing[]> result = new Int2ObjectOpenHashMap<>();
-            Int2ObjectMap<ItemListing[]> old = VillagerTrades.TRADES.getOrDefault(profession, new Int2ObjectOpenHashMap<>());
             for (int level = 1; level <= 5; level++) {
                 List<ItemListing> list = new ArrayList<>();
-                if (!table.replace && old.get(level) != null) list.addAll(Arrays.asList(old.get(level)));
-                list.addAll(table.level(level));
+                if ((table == null || !table.replace) && old != null && old.get(level) != null) {
+                    for (ItemListing listing : old.get(level)) {
+                        list.add(listing instanceof Listings.Guarded ? listing : new Listings.Guarded(listing));
+                        guarded++;
+                    }
+                }
+                if (table != null) list.addAll(table.level(level));
                 result.put(level, list.toArray(new ItemListing[0]));
             }
             VillagerTrades.TRADES.put(profession, result);
-            if (table.replace) replaced++;
-            else added++;
+            if (table != null && table.replace) replaced++;
+            else if (table != null) added++;
         }
         Table wanderer = wanderer(access);
         VillagerTrades.WANDERING_TRADER_TRADES.put(1, wanderer.level(1).toArray(new ItemListing[0]));
         VillagerTrades.WANDERING_TRADER_TRADES.put(2, wanderer.level(2).toArray(new ItemListing[0]));
-        FrostEscalation.LOGGER.info("winter trades: {} professions with winter tables, {} with winter trades added, wandering trader {}+{}",
-                replaced, added, wanderer.level(1).size(), wanderer.level(2).size());
+        FrostEscalation.LOGGER.info("winter trades: {} professions with winter tables, {} with winter trades added, {} trades of other mods "
+                + "guarded, wandering trader {}+{}", replaced, added, guarded, wanderer.level(1).size(), wanderer.level(2).size());
     }
 
     /** Trade table of one profession, level by level. */
@@ -127,15 +134,12 @@ public final class WinterTrades {
             return item == null ? this : add(new Listings.Buy(item, count, emeralds, maxUses, xp, LOW));
         }
 
+        /**
+         * A map to a structure of the kind for emeralds and a compass. Without one in reach it becomes a map to the nearest
+         * old ruin, and without a ruin a map of the surroundings (PendingMaps).
+         */
         Table map(StructureMaps.Kind kind, int emeralds, int maxUses, int xp) {
             return add(new StructureMaps.MapListing(kind, emeralds, true, maxUses, xp));
-        }
-
-        /** A map, or the nearest old ruin when its target is out of range, or an empty map as the last resort. */
-        Table mapOrRuins(StructureMaps.Kind kind, int emeralds, int maxUses, int xp) {
-            return add(new Listings.FirstOf(new StructureMaps.MapListing(kind, emeralds, true, maxUses, xp),
-                    new StructureMaps.MapListing(StructureMaps.Kind.RUINS, Math.max(5, emeralds - 4), true, maxUses, xp),
-                    new Listings.Sell(new ItemStack(Items.MAP), 3, null, 12, xp, LOW)));
         }
 
         Table enchanted(Item item, int baseCost, int maxUses, int xp) {
@@ -192,11 +196,11 @@ public final class WinterTrades {
         // The maps of levels 2 and 3 have two listings each, so both always show up.
         t.put(mc("cartographer"), new Table(access, true)
                 .at(1).buy("minecraft:paper", 24, 16, 2).sell("minecraft:map", 1, 4, 12, 1).buy("minecraft:glass_pane", 11, 16, 2)
-                .at(2).mapOrRuins(StructureMaps.Kind.RUINS, 7, 3, 5).mapOrRuins(StructureMaps.Kind.DEAD_VILLAGE, 9, 3, 5)
-                .at(3).mapOrRuins(StructureMaps.Kind.BOILER_HOUSE, 12, 2, 10).mapOrRuins(StructureMaps.Kind.FORT, 12, 2, 10)
-                .at(4).mapOrRuins(StructureMaps.Kind.DEEP_RUINS, 18, 2, 15).sell("cold_sweat:thermometer", 1, 4, 6, 15)
+                .at(2).map(StructureMaps.Kind.RUINS, 7, 3, 5).map(StructureMaps.Kind.DEAD_VILLAGE, 9, 3, 5)
+                .at(3).map(StructureMaps.Kind.BOILER_HOUSE, 12, 2, 10).map(StructureMaps.Kind.FORT, 12, 2, 10)
+                .at(4).map(StructureMaps.Kind.DEEP_RUINS, 18, 2, 15).sell("cold_sweat:thermometer", 1, 4, 6, 15)
                 .sell("minecraft:spyglass", 1, 5, 6, 15).buy("minecraft:compass", 1, 12, 15)
-                .at(5).mapOrRuins(StructureMaps.Kind.MANOR, 20, 1, 30).sell("supplementaries:globe", 1, 8, 4, 30)
+                .at(5).map(StructureMaps.Kind.MANOR, 20, 1, 30).sell("supplementaries:globe", 1, 8, 4, 30)
                 .sell("minecraft:globe_banner_pattern", 1, 8, 12, 30));
 
         // Cleric and healer: buys what the dead and the escalating mobs leave behind, sells warmth and the vanilla goods
@@ -331,7 +335,8 @@ public final class WinterTrades {
                 .at(1).buy("frostescalation:copper_wire", 8, 16, 2)
                 .at(2).buyFor("frostescalation:old_circuit", 1, 2, 6, 10)
                 .at(3).sell("frostbound:heating_coil", 1, 7, 4, 10)
-                .at(4).buy("frostescalation:copper_wire", 6, 16, 30));
+                .at(4).buy("frostescalation:copper_wire", 6, 16, 30)
+                .at(5).buyFor("frostescalation:old_circuit", 2, 5, 6, 30));
         t.put(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "outfitter"), new Table(access, false)
                 .at(1).sell("frostbound:felt", 3, 1, 16, 1)
                 .at(2).sell("frostbound:lining", 1, 2, 12, 5)
@@ -347,8 +352,10 @@ public final class WinterTrades {
                 .at(3).buyFor("frostescalation:frost_shard", 1, 3, 8, 20));
         t.put(ResourceLocation.fromNamespaceAndPath("iceandfire", "scribe"), new Table(access, false)
                 .at(1).buy("minecraft:paper", 24, 16, 2)
-                .at(2).mapOrRuins(StructureMaps.Kind.RUINS, 8, 2, 10)
-                .at(3).mapOrRuins(StructureMaps.Kind.DEAD_VILLAGE, 10, 2, 20));
+                .at(2).map(StructureMaps.Kind.RUINS, 8, 2, 10)
+                .at(3).map(StructureMaps.Kind.DEAD_VILLAGE, 10, 2, 20)
+                .at(4).map(StructureMaps.Kind.BOILER_HOUSE, 13, 2, 15)
+                .at(5).map(StructureMaps.Kind.DEEP_RUINS, 18, 1, 30));
     }
 
     @Nullable
@@ -367,8 +374,7 @@ public final class WinterTrades {
                 .sell("minecraft:birch_sapling", 1, 5, 8, 1).sell("minecraft:sweet_berries", 8, 1, 8, 1).sell("minecraft:glow_berries", 4, 2, 6, 1)
                 .sell("farmersdelight:cabbage_seeds", 4, 1, 6, 1).sell("farmersdelight:hot_cocoa", 1, 1, 6, 1)
                 .sell("cold_sweat:waterskin", 1, 2, 4, 1).sell("minecraft:lantern", 1, 1, 6, 1)
-                .at(2).add(new Listings.FirstOf(new StructureMaps.MapListing(StructureMaps.Kind.RUINS, 10, false, 1, 1),
-                        new Listings.Sell(new ItemStack(Items.SPYGLASS), 5, null, 1, 1, LOW)))
+                .at(2).add(new StructureMaps.MapListing(StructureMaps.Kind.RUINS, 10, false, 1, 1))
                 .sell("frostbound:heating_coil", 1, 8, 2, 1).sell("frostescalation:old_circuit", 2, 6, 2, 1)
                 .sell("cold_sweat:goat_fur_chestplate", 1, 12, 1, 1).sell("cold_sweat:thermometer", 1, 4, 2, 1)
                 .sell("frostescalation:crowbar", 1, 5, 1, 1).sell("frostescalation:firebrick", 8, 4, 2, 1);

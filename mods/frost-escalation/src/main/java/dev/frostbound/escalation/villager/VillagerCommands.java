@@ -37,7 +37,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 /**
  * /frost villagers trades: writes the final trade lists of every profession and the wandering trader to
  * logs/frostescalation-trades.txt (map trades are described, not searched).
- * /frost villagers mapbench &lt;kind&gt; [rings]: times a map search from where the command runs, without taking the target.
+ * /frost villagers mapbench &lt;kind&gt; [rings]: times a map search (prediction and confirmation) from where the command runs,
+ * on the server thread and without taking the target.
  */
 final class VillagerCommands {
     private VillagerCommands() {}
@@ -104,10 +105,14 @@ final class VillagerCommands {
             return "map " + map.kind().name().toLowerCase(Locale.ROOT) + " for " + map.emeralds() + " emeralds" + (map.compass() ? " + compass" : "")
                     + " (uses " + map.maxUses() + ", xp " + map.xp() + ")";
         }
-        if (listing instanceof Listings.FirstOf first) {
-            List<String> parts = new ArrayList<>();
-            for (ItemListing l : first.listings()) parts.add(describe(l, dummy, random));
-            return String.join("  OR ELSE  ", parts);
+        if (listing instanceof Listings.Guarded guarded) {
+            MerchantOffer offer = null;
+            try {
+                offer = guarded.inner().getOffer(dummy, random);
+            } catch (Exception ignored) {
+            }
+            String inner = describe(guarded.inner(), dummy, random);
+            return offer != null && Listings.banned(offer.getResult()) ? "NEVER SOLD (neverSell): " + inner : inner;
         }
         if (listing.getClass().getSimpleName().contains("Map")) return "(not searched) " + source;
         try {
@@ -143,19 +148,19 @@ final class VillagerCommands {
         }
         ServerLevel level = ctx.getSource().getLevel();
         BlockPos from = BlockPos.containing(ctx.getSource().getPosition());
-        long t0 = System.nanoTime();
-        BlockPos found = rings > 0 ? StructureMaps.locate(level, kind, from, false, rings) : StructureMaps.locate(level, kind, from, false);
-        long t1 = System.nanoTime();
+        int r = rings > 0 ? rings : StructureMaps.ruinKind(kind) ? VillagersConfig.ruinRings() : VillagersConfig.settlementRings();
+        StructureMaps.Bench bench = StructureMaps.bench(level, kind, from, r);
         long preview = 0;
-        if (found != null) {
-            ItemStack map = MapItem.create(level, found.getX(), found.getZ(), (byte) 2, true, true);
-            MapItem.renderBiomePreviewMap(level, map);
-            preview = (System.nanoTime() - t1) / 1_000_000;
+        if (bench.found() != null) {
+            long t = System.nanoTime();
+            ItemStack map = MapItem.create(level, bench.found().getX(), bench.found().getZ(), (byte) 2, true, true);
+            StructureMaps.preview(level, map, 4);
+            preview = (System.nanoTime() - t) / 1_000_000;
         }
-        long search = (t1 - t0) / 1_000_000;
-        String result = String.format(Locale.ROOT, "MAPBENCH %s rings=%d from=%s search=%dms preview=%dms found=%s dist=%d",
-                kind, rings, from.toShortString(), search, preview, found == null ? "none" : found.toShortString(),
-                found == null ? -1 : (int) Math.sqrt(found.distSqr(from)));
+        BlockPos found = bench.found();
+        String result = String.format(Locale.ROOT, "MAPBENCH %s rings=%d from=%s search=%dms candidates=%d confirm=%dms preview=%dms found=%s dist=%d",
+                kind, r, from.toShortString(), bench.searchMs(), bench.candidates(), bench.confirmMs(), preview,
+                found == null ? "none" : found.toShortString(), found == null ? -1 : (int) Math.sqrt(found.distSqr(from)));
         FrostEscalation.LOGGER.info(result);
         ctx.getSource().sendSuccess(() -> Component.literal(result), false);
         return found == null ? 0 : 1;

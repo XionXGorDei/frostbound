@@ -7,6 +7,8 @@ import org.jetbrains.annotations.Nullable;
 import dev.frostbound.escalation.FrostEscalation;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.TagParser;
@@ -67,16 +69,29 @@ final class Listings {
         }
     }
 
-    /** The first listing of a chain that gives an offer: a map trade falls back to another map or to a plain trade. */
-    record FirstOf(ItemListing... listings) implements ItemListing {
+    /**
+     * Another mod's trade that may not sell what the pack keeps behind a tier (VillagersConfig neverSell). A villager
+     * whose pick gives no offer simply picks another listing of the same level.
+     */
+    record Guarded(ItemListing inner) implements ItemListing {
         @Nullable
         @Override
         public MerchantOffer getOffer(Entity trader, RandomSource random) {
-            for (ItemListing listing : listings) {
-                MerchantOffer offer = listing.getOffer(trader, random);
-                if (offer != null) return offer;
-            }
-            return null;
+            MerchantOffer offer = inner.getOffer(trader, random);
+            return offer == null || banned(offer.getResult()) ? null : offer;
         }
+    }
+
+    static boolean banned(ItemStack stack) {
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        for (String entry : VillagersConfig.neverSell()) {
+            if (entry.startsWith("#")) {
+                ResourceLocation tag = ResourceLocation.tryParse(entry.substring(1));
+                if (tag != null && stack.is(TagKey.create(Registries.ITEM, tag))) return true;
+            } else if (entry.equals(id)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

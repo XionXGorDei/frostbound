@@ -29,6 +29,10 @@ public final class WinterVillagers {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, WinterVillagers::onDataLoaded);
         NeoForge.EVENT_BUS.addListener(WinterVillagers::onJoin);
         NeoForge.EVENT_BUS.addListener(VillagerCommands::register);
+        NeoForge.EVENT_BUS.addListener(PendingMaps::tick);
+        NeoForge.EVENT_BUS.addListener(PendingMaps::onInteract);
+        NeoForge.EVENT_BUS.addListener(PendingMaps::onServerStarting);
+        NeoForge.EVENT_BUS.addListener(PendingMaps::onServerStopping);
     }
 
     /** After NeoForge and every mod have built the trade lists of this data load, ours replace or extend them. */

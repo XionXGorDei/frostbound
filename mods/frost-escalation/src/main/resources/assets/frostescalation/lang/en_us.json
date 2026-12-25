@@ -79,6 +79,8 @@
   "item.frostescalation.dead_village_map": "Map to a Dead Village",
   "item.frostescalation.fort_map": "Map to a Raider Fort",
   "item.frostescalation.manor_map": "Map to a Manor",
+  "item.frostescalation.map_drawing": "Map Still Being Drawn…",
+  "item.frostescalation.local_map": "Map of the Surroundings",
   "block.frostescalation.rusty_casing": "Rusty Casing",
   "block.frostescalation.broken_plating": "Torn Plating",
   "block.frostescalation.pipe_debris": "Frozen Pipes",

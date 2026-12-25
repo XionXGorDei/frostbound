@@ -79,6 +79,8 @@
   "item.frostescalation.dead_village_map": "Карта к вымершей деревне",
   "item.frostescalation.fort_map": "Карта к форту налётчиков",
   "item.frostescalation.manor_map": "Карта к усадьбе",
+  "item.frostescalation.map_drawing": "Карта ещё чертится…",
+  "item.frostescalation.local_map": "Карта окрестностей",
   "block.frostescalation.rusty_casing": "Ржавая обшивка",
   "block.frostescalation.broken_plating": "Рваная обшивка",
   "block.frostescalation.pipe_debris": "Вмёрзшие трубы",
