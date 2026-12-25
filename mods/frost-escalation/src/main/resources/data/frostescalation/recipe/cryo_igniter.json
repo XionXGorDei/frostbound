@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "frostescalation:frost_shard"
+    }
+  ],
+  "result": {
+    "id": "frostescalation:cryo_igniter",
+    "count": 1
+  }
+}

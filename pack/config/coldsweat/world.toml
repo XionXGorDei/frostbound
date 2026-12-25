@@ -42,7 +42,7 @@
 	# • dimension_id: The ID of the dimension (e.g. "minecraft:the_nether")
 	# • temperature: The temperature of the dimension
 	# • *units: The units of the temperature ("f", "c", or "mc"). Defaults to Minecraft units (mc))
-	"Dimension Temperatures" = []
+	"Dimension Temperatures" = [["frostescalation:underfrost", -40, "f"]]
 
 [Biomes]
 	#─────────────────────────────────────────────────────────────────────────//v

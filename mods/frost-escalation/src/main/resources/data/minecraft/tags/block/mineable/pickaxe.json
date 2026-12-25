@@ -1,6 +1,15 @@
 {
   "values": [
     "frostescalation:rusty_casing",
-    "frostescalation:ruin_safe"
+    "frostescalation:ruin_safe",
+    "frostescalation:permafrost",
+    "frostescalation:frost_slate",
+    "frostescalation:cryo_quartz_ore",
+    "frostescalation:relic_ice",
+    "frostescalation:frost_crystal",
+    "frostescalation:frost_crystal_cluster",
+    "frostescalation:frozen_blaze",
+    "frostescalation:cryo_frame",
+    "frostescalation:cryo_geyser"
   ]
 }

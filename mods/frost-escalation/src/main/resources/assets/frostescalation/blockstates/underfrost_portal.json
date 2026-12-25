@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "frostescalation:block/underfrost_portal_ns"
+    },
+    "axis=z": {
+      "model": "frostescalation:block/underfrost_portal_ew"
+    }
+  }
+}

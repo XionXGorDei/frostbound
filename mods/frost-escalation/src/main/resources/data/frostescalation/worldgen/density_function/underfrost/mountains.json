@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:mul",
+  "argument1": "frostescalation:underfrost/inland",
+  "argument2": "frostescalation:underfrost/ridge"
+}

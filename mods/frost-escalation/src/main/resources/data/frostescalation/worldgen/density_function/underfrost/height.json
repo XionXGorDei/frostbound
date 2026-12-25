@@ -1,0 +1,81 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": 14.0,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:noise",
+        "noise": "frostescalation:underfrost/abyss",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "argument2": 8.0
+    }
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": "frostescalation:underfrost/land",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": 60.0,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "frostescalation:underfrost/lowland",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 8.0
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "frostescalation:underfrost/inland",
+          "argument2": 8.0
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": "frostescalation:underfrost/mountains",
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 130.0,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:noise",
+                "noise": "frostescalation:underfrost/jagged",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              },
+              "argument2": 35.0
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": -14.0,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "frostescalation:underfrost/abyss",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": -8.0
+          }
+        }
+      }
+    }
+  }
+}

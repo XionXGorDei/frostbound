@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=idle": {
+      "model": "frostescalation:block/cryo_geyser"
+    },
+    "phase=rumbling": {
+      "model": "frostescalation:block/cryo_geyser"
+    },
+    "phase=erupting": {
+      "model": "frostescalation:block/cryo_geyser_active"
+    }
+  }
+}

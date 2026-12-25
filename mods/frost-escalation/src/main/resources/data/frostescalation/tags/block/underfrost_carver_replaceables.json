@@ -1,0 +1,16 @@
+{
+  "values": [
+    "frostescalation:permafrost",
+    "frostescalation:frost_slate",
+    "minecraft:snow_block",
+    "minecraft:packed_ice",
+    "minecraft:ice",
+    "minecraft:gravel",
+    "minecraft:soul_soil",
+    "minecraft:soul_sand",
+    "minecraft:powder_snow",
+    "frostescalation:cryo_quartz_ore",
+    "frostescalation:frostlight",
+    "frostescalation:frozen_blaze"
+  ]
+}
