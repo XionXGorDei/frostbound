@@ -1,12 +1,12 @@
 name = "Frostbound"
 author = "winter"
-version = "0.11.0"
+version = "0.11.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "d52b663bbfd46d87c0af536d93deca3fd21e037ce6524e37fea474b120682c78"
+hash = "c20f63f71632d91252225962eb09d157567f142498570d615fdbdd767d94d545"
 
 [versions]
 minecraft = "1.21.1"

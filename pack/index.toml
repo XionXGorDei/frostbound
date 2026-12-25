@@ -146,55 +146,55 @@ hash = "b14041e13b1a0716a7e18a673c4134616ae816ddb336d8c4364c94be38f1cfe0"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/cleaned_gear.png"
-hash = "e97335144dd71c1764fd56a0079c23e294870fcca7a37400a8dad704426a7010"
+hash = "e85cb29d60422feb814e7eb7292a83f68e0138e09ffb819aedc8175d5d7f919b"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/control_unit.png"
-hash = "3ed2074573330e592b4121427b4824e7ea8cb8b78b98a492b310bcaf1249c541"
+hash = "420159afc8dddeb0b5c15725229754a4bc2a9c7be9747b0d9efc6fb643cca7ec"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/felt.png"
-hash = "99289bd1e3f45debbaf040a5dd4392b000c8e7adbf7c41cbef6d4ca4a82df434"
+hash = "9d17cf8000ed547b5fa24eb7b71e7715618068a6f0517393b00529f83172051c"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/fireclay.png"
-hash = "3f426f9171099893239f26f663be6ea0769267640a7a84486c7d02566995f40f"
+hash = "5022635daa5972b4a4505737e495a485175194d520b77a5ffeec39d33219c272"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/frost_dust.png"
-hash = "5c9ff06d0264582df8627bbab20fcc648fa1622eb96a729b24652e13913b8c7f"
+hash = "11f2fb28cd79c618b4ca810d7bc26f51a4deef7df39cb7df9fd7923a833074d8"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/frost_steel.png"
-hash = "d1cd800110de0caddd604c6729f5a08f3ec7653b8f95e2f3eeb63972d83bb288"
+hash = "7a8d545f2fc9ed9abb428a83687adcbc2dac88404d3ba9faea34aacd4115c99e"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/heating_coil.png"
-hash = "32c9fd752588dbdda1d3a68c4ed58363a125a06797968809f8d3c07a29360e99"
+hash = "84bda4a7e96f298642c887857a1e5e3967bc8dc6b81023c1510a5fbf00e0f0e7"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/ice_lens.png"
-hash = "3a339e91fe67e167fbd75300f945066d79dbedd33dad3171ed8268f227c08d79"
+hash = "9c89ff7e98ffda658047b51f1978ef183c0aa8709bddf0d5e590b9be8ee96a12"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/lining.png"
-hash = "b1becab89e36023750baf8b02c18160919d7b822fc9c262924e2d1361c398f99"
+hash = "6327396aac0e9194e554f85449255b617d67366fec564783a4b801a3918ceebb"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/patched_plate.png"
-hash = "4550e428cb47508780940cc83be4d0f01755b463608c3a980eddacd822c80b5e"
+hash = "b8821a1a935728aba058db9ff49dc071a244679990f538c59b6c8e4205ebbbec"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/pemmican.png"
-hash = "1da094a0929e331047536ae571fa7e2f5d01a80679dbbbf81c0165966e76b0ec"
+hash = "5de28e9df18234da1cd76c19fcc736ca7712ee4da7202b6ec5e046e6faf2ae3d"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/restored_board.png"
-hash = "2ea3cfab2d4cd0e31346a5d24f2337c76b34cbedb62ea1ba34785eedbc677007"
+hash = "c283496eda64dc8a4ae04fcac6e53582a7bda9a8277fc79c3ed35c65b4ddcad5"
 
 [[files]]
 file = "kubejs/assets/frostbound/textures/item/restored_mechanism.png"
-hash = "52edc1682f78d44a229fa4c3d99832731516dee1b8dba5a122b01bc60bbd2625"
+hash = "5460fa6dfe4fa3a4768a0ef2cdafa3ba46f21b00e38f5037e98fa1d4bd00d184"
 
 [[files]]
 file = "kubejs/client_scripts/tooltips.js"
@@ -358,7 +358,7 @@ hash = "197f0449bbbfb7befb52ed1360801de6543e16671353b708cd0875da97dc85fa"
 
 [[files]]
 file = "kubejs/startup_scripts/parts.js"
-hash = "1530ee7e2db91abce1f6349e17a1edb88671990dd9f70d696de82279b7117e51"
+hash = "651da481eebf2911b9af6687b0e80fd89208ca2262a8fdb1b3542515a20a902a"
 
 [[files]]
 file = "mods/advancedae.pw.toml"
@@ -486,8 +486,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.9.0.jar"
-hash = "af0076736ad39411e88d7c73a91455fddf936566408846077441f5438f7c7e2f"
+file = "mods/frostescalation-0.9.1.jar"
+hash = "99e0d3396b40e03f0e400510d06cf9baf1174b30278ff5ada3ea2e5a0cebc4c5"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
