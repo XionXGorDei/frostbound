@@ -266,12 +266,8 @@
 				}
 				{
 					id: "31B96D8561185D03"
-					type: "item"
-					item: {
-						id: "minecraft:lever"
-						count: 1
-					}
-					count: 1
+					type: "xp"
+					xp: 30
 				}
 			]
 		}
