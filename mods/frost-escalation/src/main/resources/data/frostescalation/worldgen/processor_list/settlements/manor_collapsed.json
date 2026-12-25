@@ -1,0 +1,17 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "manor",
+      "roof": 0.7,
+      "holes": 4.0,
+      "erosion": 6,
+      "rot": 0.05,
+      "glass": 0.7,
+      "snow": 5,
+      "roof_snow": 0.3,
+      "indoor_snow": 0.6,
+      "cobwebs": 0.1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "values": [
+    "frostescalation:copper_wire",
+    "immersiveengineering:wire_copper",
+    { "id": "createaddition:copper_wire", "required": false }
+  ]
+}

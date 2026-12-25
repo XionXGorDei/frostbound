@@ -1,0 +1,77 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/dining_west",
+        "processors": "frostescalation:settlements/manor",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/dining_west",
+        "processors": "frostescalation:settlements/manor_collapsed",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/dining_west",
+        "processors": "frostescalation:settlements/manor_burnt",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/dining_west",
+        "processors": "frostescalation:settlements/manor_iced",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/library_west",
+        "processors": "frostescalation:settlements/manor",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/library_west",
+        "processors": "frostescalation:settlements/manor_collapsed",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/library_west",
+        "processors": "frostescalation:settlements/manor_burnt",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:raiders/manor/library_west",
+        "processors": "frostescalation:settlements/manor_iced",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

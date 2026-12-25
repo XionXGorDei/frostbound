@@ -1,0 +1,10 @@
+{
+  "type": "item",
+  "item": {
+    "items": ["frostbound:lining"]
+  },
+  "insulation": {
+    "cold": 2,
+    "heat": 0
+  }
+}

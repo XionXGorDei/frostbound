@@ -1,0 +1,11 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "fort",
+      "ice": 0.06,
+      "snow": 3,
+      "roof_snow": 0.45
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "values": [
+    "minecraft:tree",
+    "minecraft:huge_brown_mushroom",
+    "minecraft:huge_red_mushroom",
+    "minecraft:forest_rock",
+    "minecraft:ice_spike",
+    {
+      "id": "regions_unexplored:aspen_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:blackwood_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:dead_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:fallen_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:larch_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:lush_pine_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:rock",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sakura_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:small_oak_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:spire",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:stripped_pine_tree",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:tree_shrub",
+      "required": false
+    }
+  ]
+}

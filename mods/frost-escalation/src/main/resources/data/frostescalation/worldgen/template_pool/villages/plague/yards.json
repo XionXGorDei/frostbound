@@ -1,0 +1,50 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/graves",
+        "processors": "frostescalation:settlements/plague",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/pyre",
+        "processors": "frostescalation:settlements/plague",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/well",
+        "processors": "frostescalation:settlements/plague",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/tree",
+        "processors": "frostescalation:settlements/plague",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/garden",
+        "processors": "frostescalation:settlements/plague",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

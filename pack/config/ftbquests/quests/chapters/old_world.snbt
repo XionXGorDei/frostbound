@@ -1,0 +1,591 @@
+{
+	id: "0A9E1B86361C7272"
+	group: "7D1C18F16D233CEA"
+	order_index: 1
+	filename: "old_world"
+	icon: {
+		id: "frostescalation:rusty_gear"
+		count: 1
+	}
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "3DFDD22E2D149297"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "frostescalation:crowbar"
+				count: 1
+			}
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "508DB9836D80FE67"
+					type: "item"
+					item: {
+						id: "frostescalation:crowbar"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "3A177185F56BBDBC"
+					type: "item"
+					item: {
+						id: "frostbound:pemmican"
+						count: 1
+					}
+					count: 3
+				}
+			]
+		}
+		{
+			id: "7A17A4A4BE1CCBF3"
+			x: 2.5d
+			y: 0.0d
+			dependencies: [
+				"3DFDD22E2D149297"
+			]
+			icon: {
+				id: "frostescalation:old_circuit"
+				count: 1
+			}
+			tasks: [
+				{
+					id: "16847E9061516193"
+					type: "stat"
+					stat: "frostescalation:ruins_found"
+					value: 1
+				}
+			]
+			rewards: [
+				{
+					id: "70ACDB173ABC2BEF"
+					type: "item"
+					item: {
+						id: "frostescalation:scrap_metal"
+						count: 1
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "6E54119D0EF4623B"
+			x: 5.0d
+			y: -2.0d
+			dependencies: [
+				"7A17A4A4BE1CCBF3"
+			]
+			tasks: [
+				{
+					id: "16D0232CD0129614"
+					type: "item"
+					item: {
+						id: "frostbound:patched_plate"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "33F70387610D5238"
+					type: "item"
+					item: {
+						id: "frostescalation:rusty_gear"
+						count: 1
+					}
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3A3A038E5B285404"
+			x: 7.5d
+			y: -2.0d
+			dependencies: [
+				"6E54119D0EF4623B"
+			]
+			tasks: [
+				{
+					id: "1BC6A5AC6107766A"
+					type: "item"
+					item: {
+						id: "frostbound:cleaned_gear"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "251FF480F0ECEBDB"
+					type: "item"
+					item: {
+						id: "create:shaft"
+						count: 1
+					}
+					count: 4
+				}
+			]
+		}
+		{
+			id: "5CCF2EC09876F916"
+			x: 10.0d
+			y: -2.0d
+			dependencies: [
+				"3A3A038E5B285404"
+			]
+			shape: "gear"
+			size: 1.4d
+			tasks: [
+				{
+					id: "0F28B37705554DA1"
+					type: "item"
+					item: {
+						id: "frostbound:restored_mechanism"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "50D6FED21506A341"
+					type: "item"
+					item: {
+						id: "minecraft:gold_ingot"
+						count: 1
+					}
+					count: 4
+				}
+				{
+					id: "1718DECFFEE6EF81"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "259BA6167F5208FC"
+			x: 7.5d
+			y: -3.5d
+			dependencies: [
+				"6E54119D0EF4623B"
+				"5FB53981D8B086AE"
+			]
+			shape: "diamond"
+			optional: true
+			tasks: [
+				{
+					id: "6DBE10520463EBEC"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:iron_backpack"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "7C8C4398B75FEB8C"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "002D8F08B2DA3FF8"
+			x: 5.0d
+			y: 2.0d
+			dependencies: [
+				"7A17A4A4BE1CCBF3"
+			]
+			tasks: [
+				{
+					id: "33FBF23ADC2A2694"
+					type: "item"
+					item: {
+						id: "frostescalation:firebrick"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "49C64FEB8AB8005F"
+					type: "item"
+					item: {
+						id: "frostescalation:copper_wire"
+						count: 1
+					}
+					count: 6
+				}
+			]
+		}
+		{
+			id: "5331B5F4D3B2A8D5"
+			x: 7.5d
+			y: 2.0d
+			dependencies: [
+				"002D8F08B2DA3FF8"
+			]
+			tasks: [
+				{
+					id: "3EC0205663E95F0C"
+					type: "item"
+					item: {
+						id: "frostbound:heating_coil"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "015063A981098ADD"
+					type: "item"
+					item: {
+						id: "minecraft:copper_ingot"
+						count: 1
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "00F11783D856C218"
+			x: 10.0d
+			y: 2.0d
+			dependencies: [
+				"002D8F08B2DA3FF8"
+			]
+			shape: "diamond"
+			optional: true
+			tasks: [
+				{
+					id: "6790372997255D68"
+					type: "item"
+					item: {
+						id: "farmersdelight:stove"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "0DDFB9E0DF5E95D1"
+					type: "item"
+					item: {
+						id: "minecraft:beef"
+						count: 1
+					}
+					count: 6
+				}
+				{
+					id: "36EFF4A9529435DD"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "6359DA9228D0FE8D"
+			x: 5.0d
+			y: 0.0d
+			dependencies: [
+				"7A17A4A4BE1CCBF3"
+			]
+			tasks: [
+				{
+					id: "6BC6EF50E2383105"
+					type: "item"
+					item: {
+						id: "frostbound:restored_board"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "4071422C7E48AED4"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 12
+				}
+			]
+		}
+		{
+			id: "4E6A6E6AF779D10C"
+			x: 10.0d
+			y: 0.0d
+			dependencies: [
+				"6359DA9228D0FE8D"
+				"3A3A038E5B285404"
+			]
+			shape: "gear"
+			size: 1.4d
+			tasks: [
+				{
+					id: "3BF59BFB0569833E"
+					type: "item"
+					item: {
+						id: "frostbound:control_unit"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "388DBB6D35A9CC3D"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "7E01810F385D4719"
+			x: 0.0d
+			y: 2.5d
+			dependencies: [
+				"598FCC7D7E65BE07"
+				"3DFDD22E2D149297"
+			]
+			tasks: [
+				{
+					id: "79B0A55F6C3CEDF0"
+					type: "item"
+					item: {
+						id: "frostbound:frost_dust"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "2EFC089EDE73BEB8"
+					type: "item"
+					item: {
+						id: "minecraft:amethyst_shard"
+						count: 1
+					}
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3A2F559553CDD65D"
+			x: -2.5d
+			y: 1.8d
+			dependencies: [
+				"7E01810F385D4719"
+			]
+			tasks: [
+				{
+					id: "6113A1BF5F0482C5"
+					type: "item"
+					item: {
+						id: "frostbound:ice_lens"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "6577117604912C17"
+					type: "item"
+					item: {
+						id: "minecraft:copper_ingot"
+						count: 1
+					}
+					count: 6
+				}
+			]
+		}
+		{
+			id: "6CC8C54B7BC2BB88"
+			x: -2.5d
+			y: 3.2d
+			dependencies: [
+				"7E01810F385D4719"
+			]
+			tasks: [
+				{
+					id: "67BCDBA6655B2962"
+					type: "item"
+					item: {
+						id: "frostbound:frost_steel"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "365FBAD622D5A2D1"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "3E9F38F046BCFAFD"
+			x: 2.5d
+			y: 3.0d
+			dependencies: [
+				"7A17A4A4BE1CCBF3"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+				count: 1
+			}
+			tasks: [
+				{
+					id: "6E4C3BD50060E23A"
+					type: "stat"
+					stat: "frostescalation:ruins_found"
+					value: 3
+				}
+			]
+			rewards: [
+				{
+					id: "7CFF8E83E1B5C4FE"
+					type: "item"
+					item: {
+						id: "frostescalation:scrap_metal"
+						count: 1
+					}
+					count: 12
+				}
+				{
+					id: "265728271E02A5FD"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 32
+				}
+			]
+		}
+		{
+			id: "703D4F5AFCA303DE"
+			x: 2.5d
+			y: 5.0d
+			dependencies: [
+				"3E9F38F046BCFAFD"
+			]
+			icon: {
+				id: "minecraft:blast_furnace"
+				count: 1
+			}
+			size: 1.3d
+			tasks: [
+				{
+					id: "698B3BB2916E51AB"
+					type: "advancement"
+					advancement: "frostescalation:ruins/boiler_house"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4482B316DAA12031"
+					type: "item"
+					item: {
+						id: "frostescalation:firebrick"
+						count: 1
+					}
+					count: 6
+				}
+				{
+					id: "4481EA92141197BC"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "3194AE9E67761147"
+			x: 0.0d
+			y: 5.0d
+			dependencies: [
+				"703D4F5AFCA303DE"
+			]
+			shape: "octagon"
+			size: 1.4d
+			tasks: [
+				{
+					id: "597AF2AC2253FB66"
+					type: "item"
+					item: {
+						id: "frostescalation:thermal_element"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "0E4D71401902E26C"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "1FACBDEE6830C13A"
+			x: 2.5d
+			y: 7.0d
+			dependencies: [
+				"703D4F5AFCA303DE"
+			]
+			icon: {
+				id: "minecraft:blue_ice"
+				count: 1
+			}
+			shape: "octagon"
+			size: 1.6d
+			tasks: [
+				{
+					id: "33A43A398CD9824C"
+					type: "advancement"
+					advancement: "frostescalation:ruins/deep_frost"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0BC02DAFCA27FFE1"
+					type: "item"
+					item: {
+						id: "frostescalation:frost_shard"
+						count: 1
+					}
+					count: 4
+				}
+				{
+					id: "02D86832D078FA9F"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

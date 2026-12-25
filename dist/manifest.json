@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.10.0",
+ "version": "0.11.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -299,6 +299,13 @@
    "side": "both"
   },
   {
+   "path": "mods/lithostitched-1.8.1-neoforge-21.1.jar",
+   "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57",
+   "side": "both"
+  },
+  {
    "path": "mods/lootjs-neoforge-1.21.1-3.7.0.jar",
    "url": "https://cdn.modrinth.com/data/fJFETWDN/versions/5AZDyUSn/lootjs-neoforge-1.21.1-3.7.0.jar",
    "hashAlgo": "SHA512",
@@ -401,6 +408,13 @@
    "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/ZekDWLzZ/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
    "hashAlgo": "SHA512",
    "hash": "cb43838600b6dd2532ae6ca989aa78e698ba838103e39f38dd9a26b805b52a30c15b13c60206861c3b335bdc35edd37ea7d2d7fe98dc829e277534883abe126f",
+   "side": "both"
+  },
+  {
+   "path": "mods/regions-unexplored-0.6.3-neoforge-21.1.jar",
+   "url": "https://cdn.modrinth.com/data/Tkikq67H/versions/M9SMxdTX/regions-unexplored-0.6.3-neoforge-21.1.jar",
+   "hashAlgo": "SHA512",
+   "hash": "744b7c37cfc7613c0c5f8507a309f61adcb117ab4ac1c572ea7b167fa7bc64d6ab0096ef7a1f0be7d33c0614cf01f76b88f25cf35936040938930c82c8f42501",
    "side": "both"
   },
   {
@@ -526,7 +540,7 @@
    "path": "config/biome_replacer.properties",
    "url": "pack/config/biome_replacer.properties",
    "hashAlgo": "SHA256",
-   "hash": "ec04ce7804a71ff9763774957e8f83ec152b2cd1bf0fd177a2004f7166aa5458",
+   "hash": "4730fc4659d6e40886aaeb386b528f74f13dd75291e6c5d47f09a4aeba9db1f0",
    "side": "both"
   },
   {
@@ -540,7 +554,7 @@
    "path": "config/coldsweat/world.toml",
    "url": "pack/config/coldsweat/world.toml",
    "hashAlgo": "SHA256",
-   "hash": "0b506abefcb7f4a5fecfb3d5cc156bcbe6a93b6b3a07a8b28a76d404d4af03e0",
+   "hash": "54259894dcb2a339ad3a8a02dad71bce340ce5bcdf9714c89eccd46b844de2a6",
    "side": "both"
   },
   {
@@ -548,6 +562,41 @@
    "url": "pack/config/frostescalation-server.toml",
    "hashAlgo": "SHA256",
    "hash": "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c",
+   "side": "both"
+  },
+  {
+   "path": "config/ftbquests/quests/chapter_groups.snbt",
+   "url": "pack/config/ftbquests/quests/chapter_groups.snbt",
+   "hashAlgo": "SHA256",
+   "hash": "848a617f72a4440970df272c10ccd1f02d2a4881dcbe2587de7dabcb0eef6ccd",
+   "side": "both"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/first_days.snbt",
+   "url": "pack/config/ftbquests/quests/chapters/first_days.snbt",
+   "hashAlgo": "SHA256",
+   "hash": "8023c84c7160c98db1f34a3e833bdf52d20d48605fadcc86aa217f315587542f",
+   "side": "both"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/old_world.snbt",
+   "url": "pack/config/ftbquests/quests/chapters/old_world.snbt",
+   "hashAlgo": "SHA256",
+   "hash": "554ddcbd5e3d8afb1d157b4bc8a4d9e2dadb18313527cdcc055451172dfc8675",
+   "side": "both"
+  },
+  {
+   "path": "config/ftbquests/quests/data.snbt",
+   "url": "pack/config/ftbquests/quests/data.snbt",
+   "hashAlgo": "SHA256",
+   "hash": "4c22dc52966f7d0505e94dd83c6a4d9b739f0eebb9eb5b0540f5728432969fb1",
+   "side": "both"
+  },
+  {
+   "path": "config/ftbquests/quests/lang/ru_ru.snbt",
+   "url": "pack/config/ftbquests/quests/lang/ru_ru.snbt",
+   "hashAlgo": "SHA256",
+   "hash": "363ca8cafb15fd126854ab9e961bb95bf3bfc2efc1be72dff26a180a53bbc75b",
    "side": "both"
   },
   {
@@ -562,6 +611,13 @@
    "url": "pack/config/improvedmobs/common.toml",
    "hashAlgo": "SHA256",
    "hash": "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd",
+   "side": "both"
+  },
+  {
+   "path": "config/mowziesmobs-common.toml",
+   "url": "pack/config/mowziesmobs-common.toml",
+   "hashAlgo": "SHA256",
+   "hash": "b7ec75dbe96d3f5d3306a295f0ae78e37416bc2673ca95cc1c0fe401a6ddaf4f",
    "side": "both"
   },
   {
@@ -712,10 +768,17 @@
    "side": "both"
   },
   {
+   "path": "config/regions_unexplored/common.json",
+   "url": "pack/config/regions_unexplored/common.json",
+   "hashAlgo": "SHA256",
+   "hash": "07342540f1534508d58a0703b4660346c318f48472700b7163aeee0d95b3aabf",
+   "side": "both"
+  },
+  {
    "path": "config/sereneseasons/seasons.toml",
    "url": "pack/config/sereneseasons/seasons.toml",
    "hashAlgo": "SHA256",
-   "hash": "af60db3e4734f073dea57495337142d3e14b828251fdab56f53d53db8d24734a",
+   "hash": "0394214c8088e3852a41456dd0855cccdd6a404f9186efec600b054bad67b567",
    "side": "both"
   },
   {
@@ -726,10 +789,332 @@
    "side": "both"
   },
   {
+   "path": "kubejs/assets/frostbound/textures/item/cleaned_gear.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/cleaned_gear.png",
+   "hashAlgo": "SHA256",
+   "hash": "e97335144dd71c1764fd56a0079c23e294870fcca7a37400a8dad704426a7010",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/control_unit.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/control_unit.png",
+   "hashAlgo": "SHA256",
+   "hash": "3ed2074573330e592b4121427b4824e7ea8cb8b78b98a492b310bcaf1249c541",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/felt.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/felt.png",
+   "hashAlgo": "SHA256",
+   "hash": "99289bd1e3f45debbaf040a5dd4392b000c8e7adbf7c41cbef6d4ca4a82df434",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/fireclay.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/fireclay.png",
+   "hashAlgo": "SHA256",
+   "hash": "3f426f9171099893239f26f663be6ea0769267640a7a84486c7d02566995f40f",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/frost_dust.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/frost_dust.png",
+   "hashAlgo": "SHA256",
+   "hash": "5c9ff06d0264582df8627bbab20fcc648fa1622eb96a729b24652e13913b8c7f",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/frost_steel.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/frost_steel.png",
+   "hashAlgo": "SHA256",
+   "hash": "d1cd800110de0caddd604c6729f5a08f3ec7653b8f95e2f3eeb63972d83bb288",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/heating_coil.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/heating_coil.png",
+   "hashAlgo": "SHA256",
+   "hash": "32c9fd752588dbdda1d3a68c4ed58363a125a06797968809f8d3c07a29360e99",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/ice_lens.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/ice_lens.png",
+   "hashAlgo": "SHA256",
+   "hash": "3a339e91fe67e167fbd75300f945066d79dbedd33dad3171ed8268f227c08d79",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/lining.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/lining.png",
+   "hashAlgo": "SHA256",
+   "hash": "b1becab89e36023750baf8b02c18160919d7b822fc9c262924e2d1361c398f99",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/patched_plate.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/patched_plate.png",
+   "hashAlgo": "SHA256",
+   "hash": "4550e428cb47508780940cc83be4d0f01755b463608c3a980eddacd822c80b5e",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/pemmican.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/pemmican.png",
+   "hashAlgo": "SHA256",
+   "hash": "1da094a0929e331047536ae571fa7e2f5d01a80679dbbbf81c0165966e76b0ec",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/restored_board.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/restored_board.png",
+   "hashAlgo": "SHA256",
+   "hash": "2ea3cfab2d4cd0e31346a5d24f2337c76b34cbedb62ea1ba34785eedbc677007",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/assets/frostbound/textures/item/restored_mechanism.png",
+   "url": "pack/kubejs/assets/frostbound/textures/item/restored_mechanism.png",
+   "hashAlgo": "SHA256",
+   "hash": "52edc1682f78d44a229fa4c3d99832731516dee1b8dba5a122b01bc60bbd2625",
+   "side": "both"
+  },
+  {
    "path": "kubejs/client_scripts/tooltips.js",
    "url": "pack/kubejs/client_scripts/tooltips.js",
    "hashAlgo": "SHA256",
-   "hash": "a697dc1530f4b46ae19aab126375e7da7a1ecb268f8a2c9e87f37d4a39dc3d6b",
+   "hash": "9bd875cf93f7edc21bbb6349117d06dbbb23b9a24543116617c75fcf8a8333c0",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_savanna.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_savanna.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_taiga.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_taiga.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/farm.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/farm.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2003wise.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2003wise.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2_dling.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2_dling.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_d_4rk_devil_x.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_d_4rk_devil_x.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_darktitan.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_darktitan.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_derivas.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_derivas.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_euthymia.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_euthymia.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_feral.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_feral.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_fubuki_banzai.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_fubuki_banzai.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_memesus.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_memesus.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_mike_and_rory.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_mike_and_rory.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_nino_4416.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_nino_4416.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_orion.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_orion.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_petasi.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_petasi.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_plug.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_plug.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_rotborne.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_rotborne.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_somfunambulist.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_somfunambulist.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_tem_187.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_tem_187.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_the_gentleman_frog.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_the_gentleman_frog.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/gravecarrionexe.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/gravecarrionexe.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/infernal_pumpkin.json",
+   "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/infernal_pumpkin.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json",
+   "url": "pack/kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json",
+   "url": "pack/kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json",
+   "hashAlgo": "SHA256",
+   "hash": "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/frostbound/cold_sweat/item/insulator/lining.json",
+   "url": "pack/kubejs/data/frostbound/cold_sweat/item/insulator/lining.json",
+   "hashAlgo": "SHA256",
+   "hash": "b147ac44be38df08048bd23ba6910300891507dccb2cf4aff93715cdcd7afd3c",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/data/frostbound/tags/item/copper_wires.json",
+   "url": "pack/kubejs/data/frostbound/tags/item/copper_wires.json",
+   "hashAlgo": "SHA256",
+   "hash": "83c1f8a2a10e47b7db273b7ec458082f4d0d5a2009bce97a593b40159cdd5ae5",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/server_scripts/chain_electric.js",
+   "url": "pack/kubejs/server_scripts/chain_electric.js",
+   "hashAlgo": "SHA256",
+   "hash": "0d30ca7118863de5d2f13a62e0773686a111253271d53d6fb8d293c870eb7e14",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/server_scripts/chain_frost.js",
+   "url": "pack/kubejs/server_scripts/chain_frost.js",
+   "hashAlgo": "SHA256",
+   "hash": "2ea01bf5067571b6479a48231002e3fb950b674470d68767ed7769c0d3bef579",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/server_scripts/chain_heat.js",
+   "url": "pack/kubejs/server_scripts/chain_heat.js",
+   "hashAlgo": "SHA256",
+   "hash": "a16d74d9fd9f623152461e83d8e6915440e9deb0892d62b76f9bb92098590963",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/server_scripts/chain_mechanics.js",
+   "url": "pack/kubejs/server_scripts/chain_mechanics.js",
+   "hashAlgo": "SHA256",
+   "hash": "e58b000810a0aef96372e0610dec3505f7de8c938bd2031c5998fb300e4242d7",
+   "side": "both"
+  },
+  {
+   "path": "kubejs/server_scripts/chain_warmth.js",
+   "url": "pack/kubejs/server_scripts/chain_warmth.js",
+   "hashAlgo": "SHA256",
+   "hash": "9020c5e6c18a31a841d23ba8b5552d48ccb43c55ad89f8b4dd73f617a034afe2",
    "side": "both"
   },
   {
@@ -775,10 +1160,17 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.8.0.jar",
-   "url": "pack/mods/frostescalation-0.8.0.jar",
+   "path": "kubejs/startup_scripts/parts.js",
+   "url": "pack/kubejs/startup_scripts/parts.js",
    "hashAlgo": "SHA256",
-   "hash": "2792b3a8edd85b9f9d45f1882d79d82db091a0b03fbd3236b760550ab6e4614a",
+   "hash": "1530ee7e2db91abce1f6349e17a1edb88671990dd9f70d696de82279b7117e51",
+   "side": "both"
+  },
+  {
+   "path": "mods/frostescalation-0.9.0.jar",
+   "url": "pack/mods/frostescalation-0.9.0.jar",
+   "hashAlgo": "SHA256",
+   "hash": "af0076736ad39411e88d7c73a91455fddf936566408846077441f5438f7c7e2f",
    "side": "both"
   }
  ]

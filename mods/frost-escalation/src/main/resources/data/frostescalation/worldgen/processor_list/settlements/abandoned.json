@@ -1,0 +1,18 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "abandoned",
+      "roof": 0.3,
+      "holes": 2.4,
+      "erosion": 2,
+      "rot": 0.06,
+      "glass": 0.5,
+      "cobwebs": 0.15,
+      "snow": 5,
+      "roof_snow": 0.35,
+      "indoor_snow": 0.3,
+      "loot": 0.6
+    }
+  ]
+}

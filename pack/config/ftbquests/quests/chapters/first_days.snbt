@@ -1,0 +1,527 @@
+{
+	id: "3CAA0B7D0A5CA081"
+	group: "7D1C18F16D233CEA"
+	order_index: 0
+	filename: "first_days"
+	icon: {
+		id: "minecraft:campfire"
+		count: 1
+	}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "59B0B2B422B9E92E"
+			x: 0.0d
+			y: 0.0d
+			icon: {
+				id: "minecraft:white_banner"
+				count: 1
+			}
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1F88A5F75F681736"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "653CC49C2E5CA837"
+					type: "item"
+					item: {
+						id: "frostbound:pemmican"
+						count: 1
+					}
+					count: 3
+				}
+			]
+		}
+		{
+			id: "6612E0C3C948D4C3"
+			x: 2.5d
+			y: 0.0d
+			dependencies: [
+				"59B0B2B422B9E92E"
+			]
+			tasks: [
+				{
+					id: "008012D99AD31A7E"
+					type: "item"
+					item: {
+						id: "minecraft:campfire"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "1153BD952F185C07"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 8
+				}
+				{
+					id: "0056975F9F3DB78E"
+					type: "item"
+					item: {
+						id: "minecraft:white_wool"
+						count: 1
+					}
+					count: 4
+				}
+			]
+		}
+		{
+			id: "463FF17AE0DC463F"
+			x: 5.0d
+			y: -2.0d
+			dependencies: [
+				"6612E0C3C948D4C3"
+			]
+			tasks: [
+				{
+					id: "32BBF1D3F44F1613"
+					type: "item"
+					item: {
+						id: "frostbound:felt"
+						count: 1
+					}
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "1D5124E3D6F24FA3"
+					type: "item"
+					item: {
+						id: "minecraft:string"
+						count: 1
+					}
+					count: 4
+				}
+			]
+		}
+		{
+			id: "4ECC0F29D09BEC8E"
+			x: 7.5d
+			y: -2.0d
+			dependencies: [
+				"463FF17AE0DC463F"
+			]
+			tasks: [
+				{
+					id: "60C14617B9C5778D"
+					type: "item"
+					item: {
+						id: "frostbound:lining"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "0C5B6AC54B7DCFC9"
+					type: "item"
+					item: {
+						id: "minecraft:leather"
+						count: 1
+					}
+					count: 4
+				}
+			]
+		}
+		{
+			id: "6E03D4EEB801126B"
+			x: 10.0d
+			y: -3.0d
+			dependencies: [
+				"4ECC0F29D09BEC8E"
+			]
+			icon: {
+				id: "minecraft:leather_chestplate"
+				count: 1
+			}
+			tasks: [
+				{
+					id: "65D637757FAA91B3"
+					type: "item"
+					item: {
+						id: "cold_sweat:sewing_table"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "5B1E1B2230B9449C"
+					type: "advancement"
+					advancement: "cold_sweat:insulate_armor"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "523123AEFF523C81"
+					type: "item"
+					item: {
+						id: "frostbound:felt"
+						count: 1
+					}
+					count: 4
+				}
+				{
+					id: "55202CBAFED023A5"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "5FB53981D8B086AE"
+			x: 10.0d
+			y: -1.0d
+			dependencies: [
+				"4ECC0F29D09BEC8E"
+			]
+			tasks: [
+				{
+					id: "2F3A8301CA4D0C4B"
+					type: "item"
+					item: {
+						id: "sophisticatedbackpacks:backpack"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "6F9DF7A63D53E3F5"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 6
+				}
+				{
+					id: "1E3BB311B5D954F3"
+					type: "xp"
+					xp: 30
+				}
+			]
+		}
+		{
+			id: "70123AE86F1AF304"
+			x: 5.0d
+			y: 0.5d
+			dependencies: [
+				"6612E0C3C948D4C3"
+			]
+			icon: {
+				id: "cold_sweat:boiler"
+				count: 1
+			}
+			tasks: [
+				{
+					id: "7890941E169D85D4"
+					type: "item"
+					item: {
+						id: "cold_sweat:boiler"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "0252204DDF45070F"
+					type: "item"
+					item: {
+						id: "cold_sweat:smokestack"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4AE0C4475E90CC77"
+					type: "advancement"
+					advancement: "cold_sweat:use_smokestack"
+					criterion: "has_warmth"
+				}
+			]
+			rewards: [
+				{
+					id: "40745D3AD9CB6ABD"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "31B96D8561185D03"
+					type: "item"
+					item: {
+						id: "minecraft:lever"
+						count: 1
+					}
+					count: 1
+				}
+			]
+		}
+		{
+			id: "1AAA9B56E71369D0"
+			x: 7.5d
+			y: 0.5d
+			dependencies: [
+				"70123AE86F1AF304"
+			]
+			icon: {
+				id: "cold_sweat:hearth"
+				count: 1
+			}
+			shape: "gear"
+			size: 1.4d
+			tasks: [
+				{
+					id: "66DEFABDB79E012F"
+					type: "item"
+					item: {
+						id: "cold_sweat:hearth"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6C1D3A3CE7B1A71C"
+					type: "advancement"
+					advancement: "cold_sweat:use_hearth"
+					criterion: "placed_hearth"
+				}
+			]
+			rewards: [
+				{
+					id: "253017DB757FC754"
+					type: "item"
+					item: {
+						id: "minecraft:coal_block"
+						count: 1
+					}
+					count: 3
+				}
+				{
+					id: "48154CC55095B6D8"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "478AA219954F9A33"
+			x: 5.0d
+			y: 3.0d
+			dependencies: [
+				"6612E0C3C948D4C3"
+			]
+			tasks: [
+				{
+					id: "049A7683AC2A7D83"
+					type: "item"
+					item: {
+						id: "frostbound:pemmican"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5599C9718FA03195"
+					type: "item"
+					item: {
+						id: "minecraft:sweet_berries"
+						count: 1
+					}
+					count: 8
+				}
+			]
+		}
+		{
+			id: "52BCED72FB447E3B"
+			x: 7.5d
+			y: 3.0d
+			dependencies: [
+				"478AA219954F9A33"
+			]
+			icon: {
+				id: "minecraft:shield"
+				count: 1
+			}
+			tasks: [
+				{
+					id: "7A04CFC1A793BA02"
+					type: "item"
+					item: {
+						id: "minecraft:shield"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "370E8DF30869BB56"
+					type: "item"
+					item: {
+						id: "minecraft:bow"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "373F4FDEDBB49D76"
+					type: "item"
+					item: {
+						id: "minecraft:arrow"
+						count: 1
+					}
+					count: 32L
+				}
+				{
+					id: "64D080EE2F154001"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "689D18A17D50EBF0"
+					type: "item"
+					item: {
+						id: "minecraft:arrow"
+						count: 1
+					}
+					count: 32
+				}
+				{
+					id: "7D0782AF052ECC9E"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 6
+				}
+			]
+		}
+		{
+			id: "13DD1B88F5ADDE2B"
+			x: 10.0d
+			y: 3.0d
+			dependencies: [
+				"52BCED72FB447E3B"
+			]
+			shape: "octagon"
+			size: 1.6d
+			tasks: [
+				{
+					id: "0E32236CA35D0FBC"
+					type: "item"
+					item: {
+						id: "frostescalation:frost_core"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "155D6646AC9A1523"
+					type: "item"
+					item: {
+						id: "frostbound:pemmican"
+						count: 1
+					}
+					count: 6
+				}
+				{
+					id: "1963CD6A87926205"
+					type: "xp"
+					xp: 150
+				}
+			]
+		}
+		{
+			id: "598FCC7D7E65BE07"
+			x: 7.5d
+			y: 5.0d
+			dependencies: [
+				"478AA219954F9A33"
+			]
+			tasks: [
+				{
+					id: "009A73FC915A031C"
+					type: "item"
+					item: {
+						id: "frostescalation:frost_shard"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "3737864D2915C9A5"
+					type: "item"
+					item: {
+						id: "minecraft:arrow"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "0EFAC0F3F026DCAD"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "3962CFA655EA8BED"
+			x: 10.0d
+			y: 5.0d
+			dependencies: [
+				"598FCC7D7E65BE07"
+			]
+			shape: "diamond"
+			optional: true
+			tasks: [
+				{
+					id: "151BB6B0FE3F26EC"
+					type: "item"
+					item: {
+						id: "artifacts:snowshoes"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [
+				{
+					id: "5C2E526B0E44D1BF"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

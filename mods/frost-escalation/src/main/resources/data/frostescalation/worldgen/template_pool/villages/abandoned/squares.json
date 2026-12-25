@@ -1,0 +1,32 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/square/well",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/square/fir",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/square/bell",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

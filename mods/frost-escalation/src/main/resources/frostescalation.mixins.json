@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.frostbound.escalation.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BeehiveDecoratorMixin",
+    "ConfiguredFeatureMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "frostescalation:dead_village_frozen",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:dead_village_burnt",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:dead_village_plague",
+      "weight": 1
+    },
+    {
+      "structure": "frostescalation:dead_village_abandoned",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 10,
+    "salt": 1987650587,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    }
+  }
+}
