@@ -7,7 +7,7 @@
     "spread_type": "triangular",
     "exclusion_zone": {
       "other_set": "minecraft:villages",
-      "chunk_count": 8
+      "chunk_count": 10
     }
   },
   "structures": [

@@ -11,8 +11,8 @@ import zipfile
 import structures_manor as manor
 import structures_raiders as raiders
 import structures_villages as villages
-from ruins_datagen import (DAMAGED, ENCHANT_BOOK, F, FILLER, FOOD, FOREST, LOWLAND, NS, PLAINS, RU_LOWLAND, TAIGA, WINTER, chance_pool,
-                           dump, item, map_item, write_template)
+from ruins_datagen import (DAMAGED, ENCHANT_BOOK, F, FILLER, FOOD, FOREST, HILLS, LOWLAND, NS, PLAINS, RU_HILLS, RU_LOWLAND, TAIGA,
+                           WINTER, chance_pool, dump, item, map_item, write_template)
 
 RES = "mods/frost-escalation/src/main/resources"
 DATA = f"{RES}/data/{NS}"
@@ -105,26 +105,32 @@ def worldgen():
         yards = [(w, f"villages/yard/{n}", fate) for n, w in YARDS[fate].items()]
         pool(f"villages/{fate}/lots", houses + yards, F(f"villages/{fate}/yards"))
         structure(f"{DATA}/worldgen/structure/dead_village_{fate}.json", f"#{NS}:has_structure/dead_village", f"villages/{fate}/squares",
-                  fate, "piece", size=3, max_distance_from_center=64, radius=28, max_slope=18, max_wet=4,
+                  fate, "piece", size=3, max_distance_from_center=64, radius=28, max_slope=7, max_wet=2, search=28,
                   pool_aliases=[{"type": "minecraft:direct", "alias": F("villages/lots"), "target": F(f"villages/{fate}/lots")}])
     dump(f"{DATA}/tags/worldgen/biome/has_structure/dead_village.json", {"values": PLAINS + TAIGA + WINTER + RU_LOWLAND})
     dump(f"{DATA}/tags/worldgen/structure/dead_villages.json", {"values": [F(f"dead_village_{fate}") for fate in FATES]})
     dump(f"{DATA}/worldgen/structure_set/dead_villages.json", {
         "structures": [{"structure": F(f"dead_village_{fate}"), "weight": 1} for fate in FATES],
         "placement": {"type": "minecraft:random_spread", "spacing": 28, "separation": 10, "salt": 1987650587,
-                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 8}}})
-    # who gives way to whom: living villages, dead villages, the manor, forts, ruins
+                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 11}}})
+    # who gives way to whom: living villages, dead villages, the manor, forts, ruins; all of mine to other mods
     for name, sets in (("manor", [F("dead_villages")]), ("fort", [F("dead_villages"), "minecraft:woodland_mansions"]),
                        ("ruins", [F("dead_villages"), "minecraft:woodland_mansions", "minecraft:pillager_outposts"])):
         dump(f"{DATA}/tags/worldgen/structure_set/{name}_keep_away_from.json", {"values": sets})
+    dump(f"{DATA}/tags/worldgen/structure_set/other_mods.json", {"values": [{"id": s, "required": False} for s in (
+        "cataclysm:frosted_prison", "cataclysm:cursed_pyramid", "cataclysm:abandoned_structures",
+        "mowziesmobs:umvuthana_groves", "mowziesmobs:frostmaw_spawns")]})
     # what may not grow into a settlement (feature types, see SettlementStructure.cleared)
     dump(f"{DATA}/tags/worldgen/feature/kept_out_of_settlements.json", {"values": [
         "minecraft:tree", "minecraft:huge_brown_mushroom", "minecraft:huge_red_mushroom", "minecraft:forest_rock", "minecraft:ice_spike"
     ] + [{"id": f"regions_unexplored:{t}", "required": False} for t in RU_TREES]})
     # the fort
     pool("raiders/forts", [(1, f"raiders/fort/{n}", "fort") for n in raiders.FORTS])
-    structure(f"{VANILLA}/worldgen/structure/pillager_outpost.json", "#minecraft:has_structure/pillager_outpost", "raiders/forts",
-              "fort", "full", size=1, max_distance_from_center=40, radius=15, max_slope=5, keep_away_from=F("fort_keep_away_from"))
+    structure(f"{VANILLA}/worldgen/structure/pillager_outpost.json", f"#{NS}:has_structure/fort", "raiders/forts",
+              "fort", "full", size=1, max_distance_from_center=40, radius=15, max_slope=5, search=30,
+              keep_away_from=F("fort_keep_away_from"))
+    dump(f"{DATA}/tags/worldgen/biome/has_structure/fort.json",
+         {"values": unique(PLAINS + TAIGA + WINTER + RU_LOWLAND + HILLS + RU_HILLS + ["#minecraft:has_structure/pillager_outpost"])})
     # the manor: the centre is always lived in, each wing met its own end
     pool("raiders/manor_centres", [(1, "raiders/manor/centre", "manor")])
     pool("raiders/manor_court", [(1, "raiders/manor/court", "manor")])
@@ -132,12 +138,13 @@ def worldgen():
         pool(f"raiders/manor_{side}", [(w, f"raiders/manor/{room}_{side}", state) for room in ("dining", "library")
                                        for state, w in (("manor", 4), ("manor_collapsed", 2), ("manor_burnt", 2), ("manor_iced", 2))])
     structure(f"{VANILLA}/worldgen/structure/mansion.json", f"#{NS}:has_structure/manor", "raiders/manor_centres",
-              "manor", "full", size=1, max_distance_from_center=60, radius=24, max_slope=7, keep_away_from=F("manor_keep_away_from"))
+              "manor", "full", size=1, max_distance_from_center=60, radius=24, max_slope=7, search=48,
+              keep_away_from=F("manor_keep_away_from"))
     dump(f"{DATA}/tags/worldgen/biome/has_structure/manor.json",
          {"values": unique(TAIGA + FOREST + [b for b in LOWLAND if "taiga" in str(b) or "forest" in str(b)]
                            + ["#minecraft:has_structure/woodland_mansion"])})
     vanilla_set("woodland_mansions", spacing=56, separation=16,
-                exclusion_zone={"other_set": "minecraft:villages", "chunk_count": 8})
+                exclusion_zone={"other_set": "minecraft:villages", "chunk_count": 10})
     vanilla_set("pillager_outposts", frequency=0.4)
 
 

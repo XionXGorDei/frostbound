@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "cataclysm:frosted_prison",
+      "required": false
+    },
+    {
+      "id": "cataclysm:cursed_pyramid",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_structures",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_groves",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:frostmaw_spawns",
+      "required": false
+    }
+  ]
+}

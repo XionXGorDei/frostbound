@@ -8,8 +8,12 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import dev.frostbound.escalation.FrostEscalation;
+import it.unimi.dsi.fastutil.longs.Long2IntMap;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -17,8 +21,10 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
@@ -34,7 +40,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
 /**
  * A jigsaw structure that looks at the ground first: dead villages, the raiders' fort (pillager outpost) and the
  * manor (woodland mansion). The vanilla jigsaw type builds on any slope, which these large rigid pieces cannot take.
- * Height is sampled on a 5x5 grid over a square of `radius` blocks around the centre.
+ * Height is sampled on a 5x5 grid over a square of `radius` blocks around the centre. With `search` the start may leave
+ * the middle of its chunk for the most level square within that many blocks: all of them need flat ground, and there is
+ * little of it in one given spot.
  */
 public class SettlementStructure extends Structure {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -48,6 +56,7 @@ public class SettlementStructure extends Structure {
             Codec.intRange(0, 25).optionalFieldOf("max_wet", 0).forGetter(s -> s.maxWet),
             Codec.INT.optionalFieldOf("min_y", 60).forGetter(s -> s.minY),
             Codec.INT.optionalFieldOf("max_y", 160).forGetter(s -> s.maxY),
+            Codec.intRange(0, 48).optionalFieldOf("search", 0).forGetter(s -> s.search),
             TagKey.codec(Registries.STRUCTURE_SET).optionalFieldOf("keep_away_from").forGetter(s -> s.keepAwayFrom)
     ).apply(i, SettlementStructure::new));
 
@@ -72,10 +81,11 @@ public class SettlementStructure extends Structure {
     private final int maxWet;
     private final int minY;
     private final int maxY;
+    private final int search;
     private final Optional<TagKey<StructureSet>> keepAwayFrom;
 
     public SettlementStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int reach,
-                               List<PoolAliasBinding> poolAliases, int radius, int maxSlope, int maxWet, int minY, int maxY,
+                               List<PoolAliasBinding> poolAliases, int radius, int maxSlope, int maxWet, int minY, int maxY, int search,
                                Optional<TagKey<StructureSet>> keepAwayFrom) {
         super(settings);
         this.startPool = startPool;
@@ -87,6 +97,7 @@ public class SettlementStructure extends Structure {
         this.maxWet = maxWet;
         this.minY = minY;
         this.maxY = maxY;
+        this.search = search;
         this.keepAwayFrom = keepAwayFrom;
     }
 
@@ -97,35 +108,64 @@ public class SettlementStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        ChunkPos chunk = context.chunkPos();
-        if (keepAwayFrom.isPresent() && RuinStructure.crowded(context, chunk, keepAwayFrom.get(), ROOM)) return Optional.empty();
-        BlockPos pos = new BlockPos(chunk.getMiddleBlockX(), 0, chunk.getMiddleBlockZ());
-        if (!fits(context, pos.getX(), pos.getZ())) return Optional.empty();
-        return JigsawPlacement.addPieces(context, startPool, Optional.of(MIDDLE), size, pos, false,
-                Optional.of(Heightmap.Types.WORLD_SURFACE_WG), reach, PoolAliasLookup.create(poolAliases, pos, context.seed()),
-                DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING);
+        return site(context).flatMap(pos ->
+                JigsawPlacement.addPieces(context, startPool, Optional.of(MIDDLE), size, pos, false,
+                        Optional.of(Heightmap.Types.WORLD_SURFACE_WG), reach, PoolAliasLookup.create(poolAliases, pos, context.seed()),
+                        DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING));
     }
 
-    private boolean fits(GenerationContext context, int centreX, int centreZ) {
-        int low = Integer.MAX_VALUE;
-        int high = Integer.MIN_VALUE;
+    /** The most level square that passes every check, the nearest to the middle of the chunk if there are several. */
+    private Optional<BlockPos> site(GenerationContext context) {
+        Long2IntMap heights = new Long2IntOpenHashMap();
+        BlockPos middle = context.chunkPos().getMiddleBlockPosition(0);
+        BlockPos best = null;
+        int slope = maxSlope + 1;
+        for (BlockPos step : BlockPos.spiralAround(BlockPos.ZERO, search / radius, Direction.EAST, Direction.SOUTH)) {
+            BlockPos pos = middle.offset(step.multiply(radius));
+            if (keepAwayFrom.isPresent() && RuinStructure.crowded(context, new ChunkPos(pos), keepAwayFrom.get(), ROOM)) continue;
+            if (!context.validBiome().test(biome(context, pos.atY(height(context, heights, pos.getX(), pos.getZ()))))) continue;
+            int here = slope(context, heights, pos.getX(), pos.getZ(), slope);
+            if (here < slope && !RuinStructure.taken(context, new BoundingBox(pos).inflatedBy(reach))) {
+                slope = here;
+                best = pos;
+            }
+        }
+        return Optional.ofNullable(best);
+    }
+
+    /** The difference in height over the square, or `limit` as soon as it reaches that or the square fails another check. */
+    private int slope(GenerationContext context, Long2IntMap heights, int centreX, int centreZ, int limit) {
+        int low = maxY;
+        int high = minY;
         int wet = 0;
         for (int i = 0; i < SAMPLES; i++) {
             for (int j = 0; j < SAMPLES; j++) {
                 int x = centreX - radius + i * 2 * radius / (SAMPLES - 1);
                 int z = centreZ - radius + j * 2 * radius / (SAMPLES - 1);
-                int top = height(context, x, z, Heightmap.Types.WORLD_SURFACE_WG);
-                if (top > height(context, x, z, Heightmap.Types.OCEAN_FLOOR_WG) && ++wet > maxWet) return false;
+                int top = height(context, heights, x, z);
+                if (top < minY || top > maxY || isWater(context, x, z, top) && ++wet > maxWet) return limit;
                 low = Math.min(low, top);
                 high = Math.max(high, top);
-                if (high - low > maxSlope) return false;
+                if (high - low >= limit) return limit;
             }
         }
-        return low >= minY && high <= maxY;
+        return high - low;
     }
 
-    private static int height(GenerationContext context, int x, int z, Heightmap.Types type) {
-        return context.chunkGenerator().getFirstOccupiedHeight(x, z, type, context.heightAccessor(), context.randomState());
+    private static Holder<Biome> biome(GenerationContext context, BlockPos pos) {
+        return context.biomeSource().getNoiseBiome(QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()),
+                QuartPos.fromBlock(pos.getZ()), context.randomState().sampler());
+    }
+
+    private static int height(GenerationContext context, Long2IntMap known, int x, int z) {
+        return known.computeIfAbsent(ChunkPos.asLong(x, z), k -> context.chunkGenerator().getFirstOccupiedHeight(x, z,
+                Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()));
+    }
+
+    /** Open water never stands above sea level at this stage, so dry ground is not measured twice. */
+    private static boolean isWater(GenerationContext context, int x, int z, int top) {
+        return top < context.chunkGenerator().getSeaLevel() && top > context.chunkGenerator().getFirstOccupiedHeight(x, z,
+                Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
     }
 
     /** Whether a generating tree or boulder should be left out: always beside a building, two times in three elsewhere in a settlement. */

@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BeehiveDecoratorMixin",
-    "ConfiguredFeatureMixin"
+    "ConfiguredFeatureMixin",
+    "SakuraTreeFeatureMixin"
   ],
   "injectors": {
     "defaultRequire": 1
