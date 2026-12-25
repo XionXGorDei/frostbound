@@ -10,7 +10,7 @@ hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "54259894dcb2a339ad3a8a02dad71bce340ce5bcdf9714c89eccd46b844de2a6"
+hash = "84ee54c65ce4b6d0f349d8f0d52e93e480a44630a054aa71259a14460fb33519"
 
 [[files]]
 file = "config/frostescalation-server.toml"
@@ -22,7 +22,7 @@ hash = "848a617f72a4440970df272c10ccd1f02d2a4881dcbe2587de7dabcb0eef6ccd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/first_days.snbt"
-hash = "8023c84c7160c98db1f34a3e833bdf52d20d48605fadcc86aa217f315587542f"
+hash = "121d9d046619d879ceba0346f9d2e905b7749e0ddf5a76b0212d13d87a5a45f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/old_world.snbt"
@@ -34,7 +34,7 @@ hash = "4c22dc52966f7d0505e94dd83c6a4d9b739f0eebb9eb5b0540f5728432969fb1"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ru_ru.snbt"
-hash = "363ca8cafb15fd126854ab9e961bb95bf3bfc2efc1be72dff26a180a53bbc75b"
+hash = "b30e2cc166e569b5f542bbb1f32465a8066d2628797c5e8e6405521ce1124d06"
 
 [[files]]
 file = "config/hordes-common.toml"

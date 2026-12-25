@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.11.1",
+ "version": "0.11.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -554,7 +554,7 @@
    "path": "config/coldsweat/world.toml",
    "url": "pack/config/coldsweat/world.toml",
    "hashAlgo": "SHA256",
-   "hash": "54259894dcb2a339ad3a8a02dad71bce340ce5bcdf9714c89eccd46b844de2a6",
+   "hash": "84ee54c65ce4b6d0f349d8f0d52e93e480a44630a054aa71259a14460fb33519",
    "side": "both"
   },
   {
@@ -575,7 +575,7 @@
    "path": "config/ftbquests/quests/chapters/first_days.snbt",
    "url": "pack/config/ftbquests/quests/chapters/first_days.snbt",
    "hashAlgo": "SHA256",
-   "hash": "8023c84c7160c98db1f34a3e833bdf52d20d48605fadcc86aa217f315587542f",
+   "hash": "121d9d046619d879ceba0346f9d2e905b7749e0ddf5a76b0212d13d87a5a45f4",
    "side": "both"
   },
   {
@@ -596,7 +596,7 @@
    "path": "config/ftbquests/quests/lang/ru_ru.snbt",
    "url": "pack/config/ftbquests/quests/lang/ru_ru.snbt",
    "hashAlgo": "SHA256",
-   "hash": "363ca8cafb15fd126854ab9e961bb95bf3bfc2efc1be72dff26a180a53bbc75b",
+   "hash": "b30e2cc166e569b5f542bbb1f32465a8066d2628797c5e8e6405521ce1124d06",
    "side": "both"
   },
   {
