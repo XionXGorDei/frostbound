@@ -5,7 +5,8 @@
   "mixins": [
     "BeehiveDecoratorMixin",
     "ConfiguredFeatureMixin",
-    "SakuraTreeFeatureMixin"
+    "SakuraTreeFeatureMixin",
+    "villager.VillagerTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
