@@ -33,11 +33,12 @@ REGIONS = {
     "brick_side": (24, 12), "collar_top": (12, 12), "cap_top": (11, 11), "door": (14, 10), "door_glow": (14, 10),
     "porthole": (10, 10), "porthole_glow": (10, 10), "pipe_thin": (1, 9), "gauge": (8, 8), "foot_top": (8, 8),
     "mesh_top": (7, 7), "ash_door": (10, 6), "wheel": (6, 6), "foot_side": (8, 5), "pipe": (4, 4),
-    "needle": (1, 4), "crystal": (4, 12), "crystal_glow": (4, 12), "header": (16, 3), "band": (16, 3),
+    "needle": (1, 4), "crystal": (4, 12), "crystal_glow": (4, 12), "header": (16, 3), "band": (16, 2),
     "lid_side": (15, 3), "dome_side": (10, 3), "collar": (12, 3), "bracket": (8, 3), "mesh": (7, 3),
+    "dome_brass": (12, 4), "valve": (3, 7), "red_flat": (2, 2), "plate_c_glow": (16, 32),
     "pipe_end": (3, 3), "crystal_top": (2, 2), "chimney_band": (9, 2), "cap": (11, 2), "pipe_ring": (6, 2),
     "hinge": (2, 2), "brass_trim": (16, 1), "steel_flat": (2, 2), "band_flat": (2, 2), "brass_flat": (2, 2),
-    "band_brass": (16, 3), "drum_flat": (2, 2), "socket": (6, 2), "crystal_tip": (2, 3),
+    "band_brass": (16, 4), "drum_flat": (2, 2), "socket": (6, 2), "crystal_tip": (2, 3),
 }
 
 
@@ -68,6 +69,10 @@ EXTRA_RAMPS = {
     # cream enamel of the gauge face
     "enamel": "4a4436 6e6652 958c74 b8ae94 d4cbb0 e6dfc8 f3eedf fdfbf4",
     "soot": "0e0d0f 17161a 211f24 2b292f 37343b 46424a 58535c 6d6871",
+    # T1: dull rust-brown copper of an old patched boiler
+    "rusty_copper": "2c150f 47210f 683119 864326 9f5530 b86c40 cf8c5c e5b386",
+    # T3: blued steel, dark and cold, so the amber glow of the vents and crystals stands out
+    "blued_steel": "121620 1c222d 283040 364054 46526a 5d6b85 7f8ea6 a9b6c9",
 }
 
 
@@ -88,7 +93,7 @@ class Tier:
 
     def __init__(self, tier):
         self.tier = tier
-        self.plate = ramp({1: "fresh_rust", 2: "copper", 3: "copper"}[tier])
+        self.plate = ramp({1: "rusty_copper", 2: "copper", 3: "blued_steel"}[tier])
         self.rust = ramp("rust")
         self.steel = ramp("gunmetal")
         self.bright_steel = ramp("steel")
@@ -102,7 +107,10 @@ class Tier:
         # how much rust and wear: T1 a lot, T3 almost none
         self.wear = {1: 1.0, 2: 0.35, 3: 0.08}[tier]
         # base tone index of the plates: polished T3 is a step brighter
-        self.base = 3
+        # base tone index of the plates
+        self.base = {1: 4, 2: 3, 3: 4}[tier]
+        # rivets: copper on T1 and T2, brass on the steel of T3
+        self.rivet = self.brass if tier == 3 else self.plate
 
 
 class Canvas:
@@ -165,6 +173,19 @@ def rust_patch(c, rng, cx, cy, radius, t, strength):
 # Rows 1-3 and 26-28 hide behind the bands; the visible field is rows 4-25 with a seam at 14/15, plus the top edge
 # (row 0) and the skirt under the lower band (rows 29-31).
 
+VENT_ROWS = (8, 10, 19, 21)
+
+
+def plate_glow(t):
+    """T3 only: the slits of the vents glow amber (drawn full bright over plate_c)."""
+    c = Canvas(16, 32)
+    if t.tier >= 3:
+        for y in VENT_ROWS:
+            for x in range(4, 12):
+                c.px(x, y, t.amber[6] if 6 <= x <= 9 else t.amber[5])
+    return c
+
+
 def plate(t, variant, seed):
     rng = np.random.default_rng(seed + 101 * t.tier)
     p = t.plate
@@ -185,11 +206,12 @@ def plate(t, variant, seed):
         c.px(0, y, p[b] * 0.5 + p[b + 1] * 0.5)
     c.fill(15, 0, 15, 31, p[b - 2])
     # rivets: a pair under the upper band, a row on the lap of the seam, a pair above the lower band
+    rv, rb = (t.rivet, 4) if t.tier == 3 else (p, b)
     for x in (3, 11):
-        rivet(c, x, 6, p, b)
-        rivet(c, x, 23, p, b)
+        rivet(c, x, 6, rv, rb)
+        rivet(c, x, 23, rv, rb)
     for x in (2, 7, 12):
-        rivet(c, x, 17, p, b)
+        rivet(c, x, 17, rv, rb)
     if variant == "b" and t.tier == 1:
         # a riveted patch bolted over a burn-through, slightly darker copper
         c.fill(4, 7, 11, 11, p[b - 1])
@@ -209,10 +231,10 @@ def plate(t, variant, seed):
         for x in (6, 8):
             c.px(x, 9, br[2])
     if variant == "c":
-        # louvres of a vent in the lower plate
-        for y in (19, 21):
-            c.fill(5, y, 10, y, p[b - 3])
-            c.fill(5, y + 1, 10, y + 1, p[b] * 0.4 + p[b + 1] * 0.6)
+        # louvres of a vent in the upper and the lower plate
+        for y in VENT_ROWS:
+            c.fill(4, y, 11, y, p[b - 3])
+            c.fill(4, y + 1, 11, y + 1, p[b] * 0.4 + p[b + 1] * 0.6)
     if t.wear > 0.1:
         # rust: corners and the skirt, one or two streaks from rivets
         rust_patch(c, rng, 0.5, 25, 3.0, t, 0.5 * t.wear)
@@ -555,7 +577,20 @@ def draw_region(t, name):
         return plate(t, {"front": "a", "a": "a", "b": "b", "c": "c"}[variant],
                      seed={"front": 3, "a": 11, "b": 23, "c": 37}[variant])
     if name == "band":
-        return strip(t, 16, 3, s, 3, bolts=(2, 7, 12))
+        c = Canvas(16, 2)
+        c.fill(0, 0, 15, 0, s[4])
+        c.fill(0, 1, 15, 1, s[2])
+        for x in (3, 11):
+            c.px(x, 0, s[6])
+        return c
+    if name == "plate_c_glow":
+        return plate_glow(t)
+    if name == "dome_brass":
+        return strip(t, 12, 4, br, 4, bolts=(2, 8), bolt_row=2)
+    if name == "valve":
+        return column(3, 7, br, 4)
+    if name == "red_flat":
+        return flat((196, 40, 32))
     if name == "band_flat":
         return flat(s[3])
     if name == "steel_flat":
@@ -676,7 +711,7 @@ def draw_region(t, name):
     if name == "socket":
         return strip(t, 6, 2, br, 4)
     if name == "band_brass":
-        return strip(t, 16, 3, br, 4, bolts=(2, 7, 12))
+        return strip(t, 16, 4, br, 4, bolts=(2, 7, 12), bolt_row=2)
     if name == "drum_flat":
         return flat(p[t.base - 2])
     raise KeyError(name)

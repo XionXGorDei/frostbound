@@ -131,11 +131,16 @@ DRUM_SIDE = 16.0
 DRUM_H = octagon_half(DRUM_SIDE)            # 19.31: flats at 4.69 / 43.31
 DRUM_Y0, DRUM_Y1 = 12.0, 44.0
 BAND_SIDE = DRUM_SIDE * (DRUM_H + 1) / DRUM_H
-BAND_LOW, BAND_HIGH = (15.0, 18.0), (40.0, 43.0)
+# T1: two thin steel straps; T2 and T3: wide brass bands
+BANDS = {1: ((15.0, 17.0), (41.0, 43.0)), 2: ((14.0, 18.0), (39.0, 43.0)), 3: ((14.0, 18.0), (39.0, 43.0))}
 LID_SIDE = DRUM_SIDE * (DRUM_H - 1.5) / DRUM_H
 LID_Y0, LID_Y1 = 44.0, 47.0
 DOME_SIDE = 10.0
 DOME_Y0, DOME_Y1 = 47.0, 50.0
+# where the chimney collar sits: T2 has a taller brass dome
+DOME_TOP = {1: 50.0, 2: 54.0, 3: 50.0}
+# faces of the drum, N, NE, E, SE, S, SW, W, NW: the vents (plate_c) face the front diagonals
+PLATES = ["plate_front", "plate_c", "plate_a", "plate_b", "plate_a", "plate_b", "plate_a", "plate_c"]
 FRONT_Z = CZ - DRUM_H                        # 4.69: the front flat
 
 
@@ -168,19 +173,33 @@ def base(m, tier):
     m.box((19, 3, 11.4), (29, 9, 12), {"north": "ash_door", "east": "steel_flat", "west": "steel_flat",
                                        "up": "steel_flat", "down": "steel_flat"}, name="ash_door")
     # the drum
-    plates = ["plate_front", "plate_b", "plate_a", "plate_c", "plate_a", "plate_c", "plate_b", "plate_a"]
-    m.octagon(DRUM_Y0, DRUM_Y1 - 0.1, DRUM_SIDE, plates, top="drum_flat", bottom="steel_flat", name="drum")
+    m.octagon(DRUM_Y0, DRUM_Y1 - 0.1, DRUM_SIDE, PLATES, top="drum_flat", bottom="steel_flat", name="drum")
     # bands (stick out 1 px)
     band = "band" if tier < 2 else "band_brass"
     band_flat = "band_flat" if tier < 2 else "brass_flat"
-    for y0, y1 in (BAND_LOW, BAND_HIGH):
+    for y0, y1 in BANDS[tier]:
         m.octagon(y0, y1, BAND_SIDE, band, top=band_flat, bottom=band_flat, name="band", top_drop=0.02)
     # lid: narrower octagon with a cut-out top, then a small dome and the collar of the chimney
     m.octagon(LID_Y0, LID_Y1 - 0.1, LID_SIDE, "lid_side", top="drum_flat", name="lid")
     m.disc(LID_Y1, 2 * octagon_half(LID_SIDE), "lid_top", name="lid_top")
     m.disc(DRUM_Y1 + 0.01, 2 * DRUM_H, "drum_top", name="drum_top")  # rim of the drum around the lid
-    m.octagon(DOME_Y0, DOME_Y1 - 0.1, DOME_SIDE, "dome_side", top="drum_flat", name="dome")
-    m.disc(DOME_Y1, 2 * octagon_half(DOME_SIDE), "dome_top", name="dome_top")
+    if tier == 2:
+        # a brass steam dome in two steps with a safety valve and a whistle
+        m.octagon(47.0, 50.9, 12.0, "dome_brass", top="brass_flat", name="dome")
+        m.octagon(50.9, 53.9, 8.0, "dome_brass", top="brass_flat", name="dome")
+        m.disc(54.0, 2 * octagon_half(8.0), "dome_top", name="dome_top")
+        m.box((30.5, 47, 13.5), (33.5, 54, 16.5), {"north": "valve", "south": "valve", "east": "valve",
+                                                   "west": "valve", "up": "brass_flat"}, name="safety_valve")
+        m.box((33.5, 52, 14.5), (37.5, 53, 15.5), {"north": "red_flat", "south": "red_flat", "east": "red_flat",
+                                                   "up": "red_flat", "down": "red_flat"}, name="valve_lever")
+        m.box((15.5, 47, 30.5), (17.5, 57, 32.5), {"north": "pipe_thin", "south": "pipe_thin",
+                                                   "east": "pipe_thin", "west": "pipe_thin"}, name="whistle")
+        m.box((14.5, 57, 29.5), (18.5, 60, 33.5), {"north": "valve", "south": "valve", "east": "valve",
+                                                   "west": "valve", "up": "brass_flat", "down": "brass_flat"},
+              name="whistle_bell")
+    else:
+        m.octagon(DOME_Y0, DOME_Y1 - 0.1, DOME_SIDE, "dome_side", top="drum_flat", name="dome")
+        m.disc(DOME_Y1, 2 * octagon_half(DOME_SIDE), "dome_top", name="dome_top")
 
 
 DOOR = (17.0, 19.0, 31.0, 29.0)        # x0, y0, x1, y1 on the front flat
@@ -244,9 +263,10 @@ def side_parts(m, tier):
 
 def chimney(m, tier, x=CX, z=CZ, top=80.0, width=8.0, name="chimney", collar=True):
     half = width / 2
-    foot = DOME_Y1 + 3 if collar else LID_Y1
+    dome = DOME_TOP[tier]
+    foot = dome + 3 if collar else LID_Y1
     if collar:
-        m.box((x - 6, DOME_Y1, z - 6), (x + 6, DOME_Y1 + 3, z + 6),
+        m.box((x - 6, dome, z - 6), (x + 6, dome + 3, z + 6),
               {"north": "collar", "south": "collar", "east": "collar", "west": "collar", "up": "collar_top"},
               name="collar")
     m.box((x - half, foot, z - half), (x + half, top - 3, z + half),
@@ -262,7 +282,7 @@ def chimney(m, tier, x=CX, z=CZ, top=80.0, width=8.0, name="chimney", collar=Tru
           name="cap")
     m.box((x - half + 0.5, top - 1, z - half + 0.5), (x + half - 0.5, top + 1.5, z + half - 0.5),
           {"north": "mesh", "south": "mesh", "east": "mesh", "west": "mesh", "up": "mesh_top"}, name="mesh")
-    if tier >= 2:
+    if tier >= 2 and collar:
         m.box((x - half - 2.0, top + 1.5, z - half - 2.0), (x + half + 2.0, top + 2.5, z + half + 2.0),
               {"north": "cap", "south": "cap", "east": "cap", "west": "cap", "up": "cap_top", "down": "cap"},
               name="hat")
@@ -315,9 +335,9 @@ def build(tier):
     base(m, tier)
     front(m, tier)
     side_parts(m, tier)
-    chimney(m, tier)
+    chimney(m, tier, width=8.0 if tier == 1 else 10.0, top=80.0 if tier < 3 else 82.0)
     if tier >= 3:
-        chimney(m, tier, x=CX - 9.0, z=CZ + 8.0, top=70.0, width=6.0, name="chimney2", collar=False)
+        chimney(m, tier, x=CX - 9.5, z=CZ + 8.5, top=70.0, width=6.0, name="chimney2", collar=False)
     tier_parts(m, tier)
     return m
 
@@ -331,6 +351,12 @@ def build_glow(tier):
     px0, py0, px1, py1 = PORTHOLE
     m.box((px0, py0, z - 1.52), (px1, py1, z - 1.52), {"north": "porthole_glow"}, shade=False, name="heart_glow")
     if tier >= 3:
+        # the vents of the front diagonals glow amber
+        h = DRUM_H + 0.05
+        half = DRUM_SIDE / 2
+        for angle in (45, -45):
+            m.box((CX - half, DRUM_Y0, CZ - h), (CX + half, DRUM_Y1 - 0.1, CZ - h + 0.5), {"north": "plate_c_glow"},
+                  rot=("y", angle, (CX, DRUM_Y0, CZ)), shade=False, name="vent_glow")
         for (qx, qz), lean in zip(CRYSTALS, ((-1, -1), (1, -1), (1, 1), (-1, 1))):
             for x0, y0, size, height, tilt in crystal_parts(qx, qz, lean):
                 h = size / 2 + 0.05
@@ -349,8 +375,7 @@ def build_snow(tier):
     snow = {"region": (0, 0, ATLAS, ATLAS)}  # uv over the whole vanilla snow texture
     def s(frm, to):
         m.box(frm, to, {"up": snow, "north": snow, "south": snow, "east": snow, "west": snow})
-    s((CX - octagon_half(LID_SIDE) + 3, LID_Y1, CZ - octagon_half(LID_SIDE) + 3),
-      (CX + octagon_half(LID_SIDE) - 3, LID_Y1 + 1, CZ + octagon_half(LID_SIDE) - 3))
+    m.octagon(LID_Y1, LID_Y1 + 1.2, LID_SIDE * 0.92, snow, top=snow, name="snow_lid", top_drop=0.02)
     for fx in (1.0, 39.0):
         for fz in (1.0, 39.0):
             s((fx + 0.5, 5, fz + 0.5), (fx + 7.5, 6, fz + 7.5))

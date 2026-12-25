@@ -1,1 +1,1 @@
-{"textures":{"atlas":"frostescalation:block/settlement_furnace/t1","particle":"frostescalation:block/settlement_furnace/t1"},"elements":[{"from":[-6.4569,-0.75,3.75],"to":[-6.4569,1.0,4.25],"faces":{"west":{"uv":[14.0,9.25,14.125,9.75],"texture":"#atlas"}},"name":"needle","shade":false}]}
+{"textures":{"atlas":"frostescalation:block/settlement_furnace/t1","particle":"frostescalation:block/settlement_furnace/t1"},"elements":[{"from":[-6.4569,-0.75,3.75],"to":[-6.4569,1.0,4.25],"faces":{"west":{"uv":[4.375,10.75,4.5,11.25],"texture":"#atlas"}},"name":"needle","shade":false}]}
