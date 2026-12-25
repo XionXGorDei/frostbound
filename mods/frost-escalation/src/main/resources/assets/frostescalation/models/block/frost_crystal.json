@@ -1,0 +1,59 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "particle": "minecraft:block/amethyst_block",
+    "base_down": "minecraft:block/amethyst_block",
+    "base_up": "minecraft:block/amethyst_block",
+    "base_north": "minecraft:block/amethyst_block",
+    "base_south": "minecraft:block/amethyst_block",
+    "base_west": "minecraft:block/amethyst_block",
+    "base_east": "minecraft:block/amethyst_block"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base_down",
+          "cullface": "down",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#base_up",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#base_north",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#base_south",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#base_west",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#base_east",
+          "cullface": "east",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

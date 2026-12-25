@@ -1,0 +1,101 @@
+{
+  "has_precipitation": true,
+  "temperature": -0.7,
+  "downfall": 0.4,
+  "effects": {
+    "fog_color": 1920345,
+    "sky_color": 1920345,
+    "water_color": 4020182,
+    "water_fog_color": 329011,
+    "grass_color": 8359066,
+    "foliage_color": 8359066,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.012
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.deep_dark",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    },
+    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
+    "mood_sound": {
+      "sound": "minecraft:ambient.soul_sand_valley.mood",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": "minecraft:ambient.soul_sand_valley.additions",
+      "tick_chance": 0.0111
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "frostescalation:frost_skeleton",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "frostescalation:frost_wraith",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:stray",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "frostescalation:underfrost/cave"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "frostescalation:underfrost/ice_boulders"
+    ],
+    [],
+    [
+      "frostescalation:underfrost/geyser_fields"
+    ],
+    [],
+    [
+      "frostescalation:underfrost/cryo_quartz_ore",
+      "frostescalation:underfrost/relic_ice_large",
+      "frostescalation:underfrost/relic_ice_small",
+      "frostescalation:underfrost/frostlight_veins",
+      "frostescalation:underfrost/frozen_blazes",
+      "frostescalation:underfrost/packed_ice_veins",
+      "frostescalation:underfrost/soul_sand_disks",
+      "frostescalation:underfrost/gravel_disks"
+    ],
+    [],
+    [
+      "frostescalation:underfrost/nitrogen_springs"
+    ],
+    [
+      "frostescalation:underfrost/nether_wart"
+    ],
+    []
+  ]
+}

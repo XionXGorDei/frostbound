@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.11.2",
+ "version": "0.12.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -229,6 +229,13 @@
    "side": "both"
   },
   {
+   "path": "mods/iceandfire-2.0.jar",
+   "url": "https://cdn.modrinth.com/data/VpmCsizY/versions/soR168tk/iceandfire-2.0.jar",
+   "hashAlgo": "SHA512",
+   "hash": "5545eeb0d999bbc1de32085d0f14ebcdc2908b4d9025191ebea485c134488ef812f74fa0c65e79917d0d436b522f85f7d17e0d83e0f704406dfc524d34c51860",
+   "side": "both"
+  },
+  {
    "path": "mods/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
    "url": "https://cdn.modrinth.com/data/tIm2nV03/versions/uNRARSH2/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
    "hashAlgo": "SHA512",
@@ -268,6 +275,13 @@
    "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
    "hashAlgo": "SHA512",
    "hash": "ba1534370217b888f4cec4381139029745ff99339fe8b0a787c10d9aa1544d178fa621766a26b01a4ea6503a249e1a3ae20275de5787aa107dff4ac007d9a9e8",
+   "side": "both"
+  },
+  {
+   "path": "mods/jupiter-2.3.7-1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/XbiLGMMU/versions/Jpcw76rq/jupiter-2.3.7-1.21.1-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "b91665a0e7e74d7bfdc3903a297bc97477fdeea49c43e03f1de000cbb09422bf35d06a6f67a68c36029be23cd35b753770354967f25b8f09473654ea85473ee0",
    "side": "both"
   },
   {
@@ -516,6 +530,13 @@
    "side": "both"
   },
   {
+   "path": "mods/uranus-2.4.1-1.21.1-neoforge.jar",
+   "url": "https://cdn.modrinth.com/data/3Acxy864/versions/1YdU56pR/uranus-2.4.1-1.21.1-neoforge.jar",
+   "hashAlgo": "SHA512",
+   "hash": "bb7119fc18ed36095daa8dc0caffd5c5c3357ff1bae0ffce4edbab965d8a57a0fb7c63b7e07c1c790ffa4477a4cfc7625b0b23214b9ec7c5cfa10b7f0caa89b7",
+   "side": "both"
+  },
+  {
    "path": "mods/xaerominimap-neoforge-1.21.1-26.6.0.jar",
    "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
    "hashAlgo": "SHA512",
@@ -554,14 +575,21 @@
    "path": "config/coldsweat/world.toml",
    "url": "pack/config/coldsweat/world.toml",
    "hashAlgo": "SHA256",
-   "hash": "84ee54c65ce4b6d0f349d8f0d52e93e480a44630a054aa71259a14460fb33519",
+   "hash": "b7164be5986694671d85d3985f94f78cc0258f5ef0fbf8feab995bf125486c8a",
    "side": "both"
   },
   {
    "path": "config/frostescalation-server.toml",
    "url": "pack/config/frostescalation-server.toml",
    "hashAlgo": "SHA256",
-   "hash": "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c",
+   "hash": "c7c67f58a6feecdf433b1d5e0f13dc1c02e9e08a0c0f09b363c8fea000e3a448",
+   "side": "both"
+  },
+  {
+   "path": "config/frostescalation-underfrost-server.toml",
+   "url": "pack/config/frostescalation-underfrost-server.toml",
+   "hashAlgo": "SHA256",
+   "hash": "eaa52760dd7651458465bc2d1a8a3b497a4b6c13591a98b2ebaea5b6eed373ac",
    "side": "both"
   },
   {
@@ -604,6 +632,13 @@
    "url": "pack/config/hordes-common.toml",
    "hashAlgo": "SHA256",
    "hash": "38e33ec941fa70b200ad01dacf0eac09649ab82a2ae486211a5df30dbff31cfe",
+   "side": "both"
+  },
+  {
+   "path": "config/iceandfire/iaf-common.json",
+   "url": "pack/config/iceandfire/iaf-common.json",
+   "hashAlgo": "SHA256",
+   "hash": "b3d87a7b843f070729752530bf9ba8138d4172bebae2b856c5aedcc7c1601a1d",
    "side": "both"
   },
   {
@@ -1167,10 +1202,10 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.9.1.jar",
-   "url": "pack/mods/frostescalation-0.9.1.jar",
+   "path": "mods/frostescalation-0.10.0.jar",
+   "url": "pack/mods/frostescalation-0.10.0.jar",
    "hashAlgo": "SHA256",
-   "hash": "99e0d3396b40e03f0e400510d06cf9baf1174b30278ff5ada3ea2e5a0cebc4c5",
+   "hash": "f9f5ce6ffdedcb403d15d2620ce60580b35a040b6b1b15105226bdf830d63b77",
    "side": "both"
   }
  ]

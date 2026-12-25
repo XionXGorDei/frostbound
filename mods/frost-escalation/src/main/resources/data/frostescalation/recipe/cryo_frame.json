@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OPO",
+    "PCP",
+    "OPO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "item": "minecraft:packed_ice"
+    },
+    "C": {
+      "item": "frostescalation:frost_core"
+    }
+  },
+  "result": {
+    "id": "frostescalation:cryo_frame",
+    "count": 4
+  }
+}

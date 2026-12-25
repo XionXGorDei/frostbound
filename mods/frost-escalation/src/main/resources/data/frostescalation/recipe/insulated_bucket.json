@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "frostescalation:frost_shard"
+    }
+  ],
+  "result": {
+    "id": "frostescalation:insulated_bucket",
+    "count": 1
+  }
+}

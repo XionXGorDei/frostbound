@@ -20,6 +20,7 @@ import dev.frostbound.escalation.siege.FrostNight;
 import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.stat.ModStats;
+import dev.frostbound.escalation.underfrost.Underfrost;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import net.minecraft.resources.ResourceLocation;
@@ -50,6 +51,7 @@ public final class FrostEscalation {
         ModSounds.SOUNDS.register(modBus);
         modBus.addListener(ModItems::addToTabs);
         modBus.addListener(FrostEscalation::registerPayloads);
+        Underfrost.register(modBus, container);
 
         NeoForge.EVENT_BUS.register(DayTicker.class);
         NeoForge.EVENT_BUS.register(MobScaling.class);
@@ -62,6 +64,7 @@ public final class FrostEscalation {
 
         if (FMLEnvironment.dist.isClient()) {
             dev.frostbound.escalation.client.ClientSetup.init(modBus, container);
+            dev.frostbound.escalation.client.underfrost.UnderfrostClient.init(modBus);
         }
     }
 

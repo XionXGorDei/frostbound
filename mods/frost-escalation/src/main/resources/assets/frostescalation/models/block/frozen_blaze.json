@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "minecraft:block/packed_ice",
+    "base_down": "minecraft:block/packed_ice",
+    "base_up": "minecraft:block/packed_ice",
+    "base_north": "minecraft:block/packed_ice",
+    "base_south": "minecraft:block/packed_ice",
+    "base_west": "minecraft:block/packed_ice",
+    "base_east": "minecraft:block/packed_ice",
+    "o0_down": "frostescalation:block/frozen_blaze_overlay",
+    "o0_up": "frostescalation:block/frozen_blaze_overlay",
+    "o0_north": "frostescalation:block/frozen_blaze_overlay",
+    "o0_south": "frostescalation:block/frozen_blaze_overlay",
+    "o0_west": "frostescalation:block/frozen_blaze_overlay",
+    "o0_east": "frostescalation:block/frozen_blaze_overlay"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#base_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#base_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#base_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#base_east",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#o0_down",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#o0_up",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#o0_north",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#o0_south",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#o0_west",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#o0_east",
+          "cullface": "east"
+        }
+      },
+      "neoforge_data": {
+        "block_light": 13,
+        "sky_light": 13
+      }
+    }
+  ]
+}

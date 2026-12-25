@@ -27,3 +27,12 @@ config="frostescalation.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# Optional: when Ice and Fire is installed, load after it, so the Underfrost's overrides of its biome tags and loot
+# tables (ice dragons only in the Underfrost, no dragon eggs) win over its own files.
+[[dependencies.${mod_id}]]
+    modId="iceandfire"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

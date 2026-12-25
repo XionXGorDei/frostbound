@@ -61,7 +61,8 @@ neoForge {
         // Dev client that joins the dev server (run-server, port 25570) right away: used for scripted blizzard screenshots.
         clientTest {
             client()
-            programArguments.addAll '--quickPlayMultiplayer', 'localhost:25570', '--width', '1280', '--height', '720'
+            // -PdevServer=localhost:25571 points it at a second dev server (when 25570 is taken).
+            programArguments.addAll '--quickPlayMultiplayer', (project.findProperty('devServer') ?: 'localhost:25570').toString(), '--width', '1280', '--height', '720'
         }
 
         server {

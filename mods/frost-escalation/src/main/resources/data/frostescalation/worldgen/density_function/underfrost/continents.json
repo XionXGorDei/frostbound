@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:noise",
+    "noise": "frostescalation:underfrost/continents",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:noise",
+      "noise": "frostescalation:underfrost/coast",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    },
+    "argument2": 0.15
+  }
+}

@@ -10,11 +10,15 @@ hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "84ee54c65ce4b6d0f349d8f0d52e93e480a44630a054aa71259a14460fb33519"
+hash = "b7164be5986694671d85d3985f94f78cc0258f5ef0fbf8feab995bf125486c8a"
 
 [[files]]
 file = "config/frostescalation-server.toml"
-hash = "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c"
+hash = "c7c67f58a6feecdf433b1d5e0f13dc1c02e9e08a0c0f09b363c8fea000e3a448"
+
+[[files]]
+file = "config/frostescalation-underfrost-server.toml"
+hash = "eaa52760dd7651458465bc2d1a8a3b497a4b6c13591a98b2ebaea5b6eed373ac"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -39,6 +43,10 @@ hash = "b30e2cc166e569b5f542bbb1f32465a8066d2628797c5e8e6405521ce1124d06"
 [[files]]
 file = "config/hordes-common.toml"
 hash = "38e33ec941fa70b200ad01dacf0eac09649ab82a2ae486211a5df30dbff31cfe"
+
+[[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "b3d87a7b843f070729752530bf9ba8138d4172bebae2b856c5aedcc7c1601a1d"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -486,8 +494,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.9.1.jar"
-hash = "99e0d3396b40e03f0e400510d06cf9baf1174b30278ff5ada3ea2e5a0cebc4c5"
+file = "mods/frostescalation-0.10.0.jar"
+hash = "f9f5ce6ffdedcb403d15d2620ce60580b35a040b6b1b15105226bdf830d63b77"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
@@ -525,6 +533,11 @@ hash = "afbf995d300c4337cc36704087731f5c9a3d7bc49f9110bcfe72b9c345f24bd7"
 metafile = true
 
 [[files]]
+file = "mods/iceandfire-ce.pw.toml"
+hash = "7531680147d1c3d57ef70aabfcb0c17c8bb4e0f89a0948326244f123b9467ee4"
+metafile = true
+
+[[files]]
 file = "mods/immersiveengineering.pw.toml"
 hash = "91875c996a9958aeea794843fb449915218625f52aaf0234ccd1faffa887e277"
 metafile = true
@@ -552,6 +565,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "ceae33d762a9e4d3fda14f576fec5d00f93983cbfdee6aef27fe24e009937d78"
+metafile = true
+
+[[files]]
+file = "mods/jupiter.pw.toml"
+hash = "3f44721c554a06b9e922c6102bed6402fed57d6d340de0299ee4237544724c48"
 metafile = true
 
 [[files]]
@@ -727,6 +745,11 @@ metafile = true
 [[files]]
 file = "mods/the-hordes.pw.toml"
 hash = "833243070805cde4ac158fd478334c92d5ed1035da3ba00789e8aaec81d54276"
+metafile = true
+
+[[files]]
+file = "mods/uranus.pw.toml"
+hash = "c16ee91eeb20999c83deedbf93ce3787bb9bfefad56abd242d90a94dc0534ca0"
 metafile = true
 
 [[files]]

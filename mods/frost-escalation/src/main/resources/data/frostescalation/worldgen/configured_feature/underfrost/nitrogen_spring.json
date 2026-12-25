@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "frostescalation:liquid_nitrogen",
+      "Properties": {
+        "falling": "true"
+      }
+    },
+    "requires_block_below": true,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "frostescalation:permafrost",
+      "frostescalation:frost_slate",
+      "minecraft:packed_ice",
+      "minecraft:snow_block"
+    ]
+  }
+}
