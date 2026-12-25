@@ -39,6 +39,8 @@ def _str(out, s):
 def _tag_id(v):
     if isinstance(v, bool) or isinstance(v, int):
         return 3
+    if isinstance(v, float):
+        return 6
     if isinstance(v, str):
         return 8
     if isinstance(v, list):
@@ -52,6 +54,8 @@ def _payload(out, v):
     t = _tag_id(v)
     if t == 3:
         out.append(struct.pack(">i", int(v)))
+    elif t == 6:
+        out.append(struct.pack(">d", v))
     elif t == 8:
         _str(out, v)
     elif t == 9:
@@ -1132,13 +1136,24 @@ HILLS = ["minecraft:windswept_hills", "minecraft:windswept_forest", "minecraft:w
 # (tools/biomes_datagen.py), so the ruins use those instead.
 WINTER = ["frostescalation:tundra", "frostescalation:frozen_wastes", "frostescalation:siberian_taiga",
           "frostescalation:frozen_marsh"]
+
+
+def ru(*names):
+    """Regions Unexplored biomes (they take parts of the vanilla ones above); optional, so the tags load without it."""
+    return [{"id": "regions_unexplored:" + n, "required": False} for n in names]
+
+
+RU_LOWLAND = ru("tundra", "frozen_pine_taiga", "cold_boreal_taiga", "pine_taiga", "boreal_taiga", "old_growth_boreal_taiga",
+                "old_growth_golden_boreal_taiga", "redwoods", "sparse_redwoods", "maple_forest", "autumnal_maple_forest",
+                "silver_birch_forest", "willow_forest", "old_growth_forest", "blackwood_taiga", "shrubland", "highland_fields")
+RU_HILLS = ru("spires", "icy_heights", "pine_slopes", "windswept_maple_forest")
 # Land kinds take any dry biome; the slope, water and altitude checks decide where they actually fit.
-LOWLAND = PLAINS + TAIGA + FOREST + WINTER + ["minecraft:ice_spikes", "minecraft:meadow"]
+LOWLAND = PLAINS + TAIGA + FOREST + WINTER + ["minecraft:ice_spikes", "minecraft:meadow"] + RU_LOWLAND
 BIOMES = {
     "lowland": LOWLAND,
     "land": LOWLAND + [b for b in HILLS if b not in LOWLAND] + ["frostescalation:frozen_mesa", "minecraft:snowy_beach",
-                                                                "minecraft:stony_shore"],
-    "frozen_ocean": ["minecraft:frozen_ocean", "minecraft:deep_frozen_ocean"],
+                                                                "minecraft:stony_shore"] + RU_HILLS,
+    "frozen_ocean": ["minecraft:frozen_ocean", "minecraft:deep_frozen_ocean"] + ru("hyacinth_deeps"),
 }
 
 # Share of grid cells in each band that may hold a ruin: dense near spawn, sparse far out.
@@ -1160,7 +1175,7 @@ def dump(path, obj):
         f.write("\n")
 
 
-def write_template(path, b):
+def write_template(path, b, entities=()):
     palette, index, blocks = [], {}, []
     for (x, y, z), (state, nbt) in sorted(b.cells.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
         if state not in index:
@@ -1170,7 +1185,7 @@ def write_template(path, b):
         if nbt is not None:
             entry["nbt"] = nbt
         blocks.append(entry)
-    write_nbt(path, {"DataVersion": DATA_VERSION, "size": [b.sx, b.sy, b.sz], "palette": palette, "blocks": blocks, "entities": []})
+    write_nbt(path, {"DataVersion": DATA_VERSION, "size": [b.sx, b.sy, b.sz], "palette": palette, "blocks": blocks, "entities": list(entities)})
     return len(blocks)
 
 

@@ -11,6 +11,9 @@ description='''
 Frostbound core: a world day counter, winter epochs, mobs that grow stronger every day, elite mobs with traits and Frost Night sieges.
 '''
 
+[[mixins]]
+config="frostescalation.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

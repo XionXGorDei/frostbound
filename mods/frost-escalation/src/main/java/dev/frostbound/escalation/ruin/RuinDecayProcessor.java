@@ -102,12 +102,12 @@ public class RuinDecayProcessor extends StructureProcessor {
 
         assignLoot(g, random, t);
         limitSalvage(g, random, t);
-        collapseRoofs(g, random, t);
-        erodeWalls(g, seed, t);
-        rot(g, random, t);
+        collapseRoofs(g, random, ROOF_LOSS[t], 1.2 + 1.4 * t);
+        if (!UNERODED.contains(kind)) erodeWalls(g, seed, EROSION[t]);
+        rot(g, random, ROT[t], GLASS_LOSS[t]);
         age(g, random, t, seed);
         dropHangingChains(g);
-        List<StructureBlockInfo> drifts = snow(g, level, settings, offset, seed, t);
+        List<StructureBlockInfo> drifts = snow(g, level, settings, offset, seed, SNOW[t], t == 2 ? 0.3f : 0f, !kind.equals("icebreaker"));
 
         // Ships sit in water: no shape updates there, they would let the sea flow into the hull.
         if (!kind.equals("icebreaker")) settings.setKnownShape(false);
@@ -170,7 +170,7 @@ public class RuinDecayProcessor extends StructureProcessor {
      * A roof column is a thin run of blocks (at most 3) at the top of a column with air under it. Holes of random size
      * are punched until the tier's share of roof area is gone; some of the fallen blocks land on the floor below.
      */
-    private void collapseRoofs(Grid g, RandomSource random, int t) {
+    static void collapseRoofs(Grid g, RandomSource random, float loss, double spread) {
         int[] roofTop = new int[g.sx * g.sz];
         int[] roofBottom = new int[g.sx * g.sz];
         List<int[]> roofs = new ArrayList<>();
@@ -189,11 +189,11 @@ public class RuinDecayProcessor extends StructureProcessor {
             }
         }
         if (roofs.isEmpty()) return;
-        int target = Math.round(roofs.size() * ROOF_LOSS[t]);
+        int target = Math.round(roofs.size() * loss);
         int removed = 0;
         for (int attempt = 0; attempt < 80 && removed < target; attempt++) {
             int[] centre = roofs.get(random.nextInt(roofs.size()));
-            double radius = 1.3 + random.nextDouble() * (1.2 + 1.4 * t);
+            double radius = 1.3 + random.nextDouble() * spread;
             int r = Mth.ceil(radius + 1);
             for (int x = centre[0] - r; x <= centre[0] + r; x++) {
                 for (int z = centre[1] - r; z <= centre[1] + r; z++) {
@@ -231,8 +231,7 @@ public class RuinDecayProcessor extends StructureProcessor {
      * Masonry and timber walls lose their top along a smooth noise line, never below two blocks. Metal (wagons, tanks,
      * lattice towers, masts) does not crumble from the top; it rusts through instead (rot, holes).
      */
-    private void erodeWalls(Grid g, long seed, int t) {
-        if (UNERODED.contains(kind)) return;
+    static void erodeWalls(Grid g, long seed, int depth) {
         for (int x = 0; x < g.sx; x++) {
             for (int z = 0; z < g.sz; z++) {
                 int top = g.top(x, z);
@@ -242,7 +241,7 @@ public class RuinDecayProcessor extends StructureProcessor {
                 int run = top - y;
                 if (run < 3) continue;
                 float n = noise(seed + 101, x, z, 3.5f);
-                int bite = Math.min(run - 2, (int) (n * n * (EROSION[t] + 1)));
+                int bite = Math.min(run - 2, (int) (n * n * (depth + 1)));
                 for (int i = 0; i < bite; i++) {
                     if (isProtected(g.get(x, top - i, z))) break;
                     g.set(x, top - i, z, Blocks.AIR.defaultBlockState());
@@ -252,14 +251,14 @@ public class RuinDecayProcessor extends StructureProcessor {
     }
 
     /** Scattered missing blocks and knocked-out glass. The floor layer stays whole. */
-    private void rot(Grid g, RandomSource random, int t) {
+    static void rot(Grid g, RandomSource random, float loss, float glassLoss) {
         for (int y = 1; y < g.sy; y++) {
             for (int z = 0; z < g.sz; z++) {
                 for (int x = 0; x < g.sx; x++) {
                     BlockState s = g.get(x, y, z);
                     if (s == null || s.isAir() || isProtected(s)) continue;
                     boolean glass = s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(Tags.Blocks.GLASS_PANES);
-                    if (random.nextFloat() < (glass ? GLASS_LOSS[t] : ROT[t])) g.set(x, y, z, Blocks.AIR.defaultBlockState());
+                    if (random.nextFloat() < (glass ? glassLoss : loss)) g.set(x, y, z, Blocks.AIR.defaultBlockState());
                 }
             }
         }
@@ -302,7 +301,7 @@ public class RuinDecayProcessor extends StructureProcessor {
     }
 
     /** Chains that hung from a fallen roof would float; let them go. */
-    private static void dropHangingChains(Grid g) {
+    static void dropHangingChains(Grid g) {
         for (int y = g.sy - 2; y >= 1; y--) {
             for (int z = 0; z < g.sz; z++) {
                 for (int x = 0; x < g.sx; x++) {
@@ -318,11 +317,10 @@ public class RuinDecayProcessor extends StructureProcessor {
     /**
      * Snow layers on floors that are open to the sky now, deeper further out, and drifts against the outside of walls.
      * Drifts go into structure void, so they look at the actual ground first, and only inside the chunk being placed
-     * (the other chunks decide for themselves with the same noise).
+     * (the other chunks decide for themselves with the same noise). `indoors` is the share of roofed floor dusted with snow.
      */
-    private List<StructureBlockInfo> snow(Grid g, ServerLevelAccessor level, StructurePlaceSettings settings, BlockPos offset,
-                                          long seed, int t) {
-        int max = SNOW[t];
+    static List<StructureBlockInfo> snow(Grid g, ServerLevelAccessor level, StructurePlaceSettings settings, BlockPos offset,
+                                         long seed, int max, float indoors, boolean drifting) {
         for (int x = 0; x < g.sx; x++) {
             for (int z = 0; z < g.sz; z++) {
                 int floor = -1;
@@ -336,13 +334,13 @@ public class RuinDecayProcessor extends StructureProcessor {
                 boolean open = true;
                 for (int y = floor + 1; y < g.sy && open; y++) open = !g.solid(x, y, z);
                 float n = noise(seed + 401, x, z, 3f);
-                int layers = open ? 1 + (int) (n * max) : (t == 2 && n > 0.7f ? 1 : 0);
+                int layers = open ? 1 + (int) (n * max) : (n > 1f - indoors ? 1 : 0);
                 if (layers > 0) g.set(x, floor, z, snowLayers(layers));
             }
         }
 
         List<StructureBlockInfo> drifts = new ArrayList<>();
-        if (kind.equals("icebreaker") || g.sy < 2) return drifts;
+        if (!drifting || g.sy < 2) return drifts;
         BoundingBox box = settings.getBoundingBox();
         for (int x = 0; x < g.sx; x++) {
             for (int z = 0; z < g.sz; z++) {
@@ -364,7 +362,7 @@ public class RuinDecayProcessor extends StructureProcessor {
         return drifts;
     }
 
-    private static BlockState snowLayers(int layers) {
+    static BlockState snowLayers(int layers) {
         if (layers >= 8) return Blocks.SNOW_BLOCK.defaultBlockState();
         return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, Math.max(1, layers));
     }
@@ -379,12 +377,12 @@ public class RuinDecayProcessor extends StructureProcessor {
                 || sound == SoundType.COPPER_BULB || sound == SoundType.COPPER_GRATE;
     }
 
-    private static boolean isProtected(BlockState state) {
+    static boolean isProtected(BlockState state) {
         return state != null && (state.hasBlockEntity() || state.is(ModTags.SALVAGE));
     }
 
     /** Smooth 2D value noise in 0..1. */
-    private static float noise(long seed, int x, int z, float scale) {
+    static float noise(long seed, int x, int z, float scale) {
         float fx = x / scale;
         float fz = z / scale;
         int x0 = Mth.floor(fx);
@@ -407,7 +405,7 @@ public class RuinDecayProcessor extends StructureProcessor {
     }
 
     /** The template in its own coordinates, where block state properties line up with the axes. */
-    private static final class Grid {
+    static final class Grid {
         final int sx, sy, sz;
         /** null = structure void. */
         final BlockState[] state;

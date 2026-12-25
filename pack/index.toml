@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/biome_replacer.properties"
-hash = "ec04ce7804a71ff9763774957e8f83ec152b2cd1bf0fd177a2004f7166aa5458"
+hash = "4730fc4659d6e40886aaeb386b528f74f13dd75291e6c5d47f09a4aeba9db1f0"
 
 [[files]]
 file = "config/coldsweat/main.toml"
@@ -10,11 +10,31 @@ hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "0b506abefcb7f4a5fecfb3d5cc156bcbe6a93b6b3a07a8b28a76d404d4af03e0"
+hash = "54259894dcb2a339ad3a8a02dad71bce340ce5bcdf9714c89eccd46b844de2a6"
 
 [[files]]
 file = "config/frostescalation-server.toml"
 hash = "18b3096f76ef8e5631ea84f769ff435b74225af19db05c5a2324c40845f8213c"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "848a617f72a4440970df272c10ccd1f02d2a4881dcbe2587de7dabcb0eef6ccd"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/first_days.snbt"
+hash = "8023c84c7160c98db1f34a3e833bdf52d20d48605fadcc86aa217f315587542f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/old_world.snbt"
+hash = "554ddcbd5e3d8afb1d157b4bc8a4d9e2dadb18313527cdcc055451172dfc8675"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "4c22dc52966f7d0505e94dd83c6a4d9b739f0eebb9eb5b0540f5728432969fb1"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ru_ru.snbt"
+hash = "363ca8cafb15fd126854ab9e961bb95bf3bfc2efc1be72dff26a180a53bbc75b"
 
 [[files]]
 file = "config/hordes-common.toml"
@@ -23,6 +43,10 @@ hash = "38e33ec941fa70b200ad01dacf0eac09649ab82a2ae486211a5df30dbff31cfe"
 [[files]]
 file = "config/improvedmobs/common.toml"
 hash = "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd"
+
+[[files]]
+file = "config/mowziesmobs-common.toml"
+hash = "b7ec75dbe96d3f5d3306a295f0ae78e37416bc2673ca95cc1c0fe401a6ddaf4f"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"
@@ -109,16 +133,204 @@ file = "config/puffish_skills/config.json"
 hash = "34f6ab6beb3854a67194358201e0de136a96dbf7c8772df29e67a1410af0badd"
 
 [[files]]
+file = "config/regions_unexplored/common.json"
+hash = "07342540f1534508d58a0703b4660346c318f48472700b7163aeee0d95b3aabf"
+
+[[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "af60db3e4734f073dea57495337142d3e14b828251fdab56f53d53db8d24734a"
+hash = "0394214c8088e3852a41456dd0855cccdd6a404f9186efec600b054bad67b567"
 
 [[files]]
 file = "config/snowrealmagic-common.yaml"
 hash = "b14041e13b1a0716a7e18a673c4134616ae816ddb336d8c4364c94be38f1cfe0"
 
 [[files]]
+file = "kubejs/assets/frostbound/textures/item/cleaned_gear.png"
+hash = "e97335144dd71c1764fd56a0079c23e294870fcca7a37400a8dad704426a7010"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/control_unit.png"
+hash = "3ed2074573330e592b4121427b4824e7ea8cb8b78b98a492b310bcaf1249c541"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/felt.png"
+hash = "99289bd1e3f45debbaf040a5dd4392b000c8e7adbf7c41cbef6d4ca4a82df434"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/fireclay.png"
+hash = "3f426f9171099893239f26f663be6ea0769267640a7a84486c7d02566995f40f"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/frost_dust.png"
+hash = "5c9ff06d0264582df8627bbab20fcc648fa1622eb96a729b24652e13913b8c7f"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/frost_steel.png"
+hash = "d1cd800110de0caddd604c6729f5a08f3ec7653b8f95e2f3eeb63972d83bb288"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/heating_coil.png"
+hash = "32c9fd752588dbdda1d3a68c4ed58363a125a06797968809f8d3c07a29360e99"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/ice_lens.png"
+hash = "3a339e91fe67e167fbd75300f945066d79dbedd33dad3171ed8268f227c08d79"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/lining.png"
+hash = "b1becab89e36023750baf8b02c18160919d7b822fc9c262924e2d1361c398f99"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/patched_plate.png"
+hash = "4550e428cb47508780940cc83be4d0f01755b463608c3a980eddacd822c80b5e"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/pemmican.png"
+hash = "1da094a0929e331047536ae571fa7e2f5d01a80679dbbbf81c0165966e76b0ec"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/restored_board.png"
+hash = "2ea3cfab2d4cd0e31346a5d24f2337c76b34cbedb62ea1ba34785eedbc677007"
+
+[[files]]
+file = "kubejs/assets/frostbound/textures/item/restored_mechanism.png"
+hash = "52edc1682f78d44a229fa4c3d99832731516dee1b8dba5a122b01bc60bbd2625"
+
+[[files]]
 file = "kubejs/client_scripts/tooltips.js"
-hash = "a697dc1530f4b46ae19aab126375e7da7a1ecb268f8a2c9e87f37d4a39dc3d6b"
+hash = "9bd875cf93f7edc21bbb6349117d06dbbb23b9a24543116617c75fcf8a8333c0"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_savanna.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_taiga.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/farm.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2003wise.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_2_dling.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_d_4rk_devil_x.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_darktitan.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_derivas.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_euthymia.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_feral.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_fubuki_banzai.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_memesus.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_mike_and_rory.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_nino_4416.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_orion.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_petasi.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_plug.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_rotborne.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_somfunambulist.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_tem_187.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/grave_the_gentleman_frog.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/gravecarrionexe.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/infernal_pumpkin.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/amethyst_nest.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure_set/desert_structures.json"
+hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
+
+[[files]]
+file = "kubejs/data/frostbound/cold_sweat/item/insulator/lining.json"
+hash = "b147ac44be38df08048bd23ba6910300891507dccb2cf4aff93715cdcd7afd3c"
+
+[[files]]
+file = "kubejs/data/frostbound/tags/item/copper_wires.json"
+hash = "83c1f8a2a10e47b7db273b7ec458082f4d0d5a2009bce97a593b40159cdd5ae5"
+
+[[files]]
+file = "kubejs/server_scripts/chain_electric.js"
+hash = "0d30ca7118863de5d2f13a62e0773686a111253271d53d6fb8d293c870eb7e14"
+
+[[files]]
+file = "kubejs/server_scripts/chain_frost.js"
+hash = "2ea01bf5067571b6479a48231002e3fb950b674470d68767ed7769c0d3bef579"
+
+[[files]]
+file = "kubejs/server_scripts/chain_heat.js"
+hash = "a16d74d9fd9f623152461e83d8e6915440e9deb0892d62b76f9bb92098590963"
+
+[[files]]
+file = "kubejs/server_scripts/chain_mechanics.js"
+hash = "e58b000810a0aef96372e0610dec3505f7de8c938bd2031c5998fb300e4242d7"
+
+[[files]]
+file = "kubejs/server_scripts/chain_warmth.js"
+hash = "9020c5e6c18a31a841d23ba8b5552d48ccb43c55ad89f8b4dd73f617a034afe2"
 
 [[files]]
 file = "kubejs/server_scripts/t0_survival.js"
@@ -143,6 +355,10 @@ hash = "43518595471f2ef86a99630a1f47cda36282adbaddfbc258daa1a4de6b4031d8"
 [[files]]
 file = "kubejs/server_scripts/t5_endgame.js"
 hash = "197f0449bbbfb7befb52ed1360801de6543e16671353b708cd0875da97dc85fa"
+
+[[files]]
+file = "kubejs/startup_scripts/parts.js"
+hash = "1530ee7e2db91abce1f6349e17a1edb88671990dd9f70d696de82279b7117e51"
 
 [[files]]
 file = "mods/advancedae.pw.toml"
@@ -270,8 +486,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.8.0.jar"
-hash = "2792b3a8edd85b9f9d45f1882d79d82db091a0b03fbd3236b760550ab6e4614a"
+file = "mods/frostescalation-0.9.0.jar"
+hash = "af0076736ad39411e88d7c73a91455fddf936566408846077441f5438f7c7e2f"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
@@ -359,6 +575,11 @@ hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
 metafile = true
 
 [[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
+metafile = true
+
+[[files]]
 file = "mods/lootjs.pw.toml"
 hash = "e42581d8eb65aa947dcbe6edb71b2082e84f31936b01f131758395d88dabc919"
 metafile = true
@@ -431,6 +652,11 @@ metafile = true
 [[files]]
 file = "mods/open-parties-and-claims.pw.toml"
 hash = "a4aeeafd790acf92d91b48c7c3518b6c76100ecebc1e23e8be6dc051a3a29c32"
+metafile = true
+
+[[files]]
+file = "mods/regions-unexplored.pw.toml"
+hash = "3dcbee513d6df6f3feeca4749a60f0b425fe6b729af700eab5d8dfd50d5c7816"
 metafile = true
 
 [[files]]

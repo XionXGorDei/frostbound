@@ -16,6 +16,10 @@ public final class ModStructures {
             TYPES.register("ruin", () -> () -> RuinStructure.CODEC);
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<RuinDecayProcessor>> RUIN_DECAY =
             PROCESSORS.register("ruin_decay", () -> () -> RuinDecayProcessor.CODEC);
+    public static final DeferredHolder<StructureType<?>, StructureType<SettlementStructure>> SETTLEMENT =
+            TYPES.register("settlement", () -> () -> SettlementStructure.CODEC);
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<DerelictProcessor>> DERELICT =
+            PROCESSORS.register("derelict", () -> () -> DerelictProcessor.CODEC);
 
     private ModStructures() {}
 }

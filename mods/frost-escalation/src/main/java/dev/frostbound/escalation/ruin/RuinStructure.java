@@ -6,9 +6,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import dev.frostbound.escalation.FrostEscalation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -18,7 +22,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -46,6 +52,10 @@ public class RuinStructure extends Structure {
             Codec.floatRange(0f, 1f).optionalFieldOf("density", 1f).forGetter(s -> s.density),
             Codec.intRange(-16, 16).optionalFieldOf("start_offset", 0).forGetter(s -> s.startOffset)
     ).apply(i, RuinStructure::new));
+
+    private static final TagKey<StructureSet> KEEP_AWAY_FROM = TagKey.create(Registries.STRUCTURE_SET,
+            ResourceLocation.fromNamespaceAndPath(FrostEscalation.MODID, "ruins_keep_away_from"));
+    private static final int ROOM = 5;
 
     /** Set by /frost ruins place: skip every site check and place right here. */
     public static final ThreadLocal<Boolean> FORCE = ThreadLocal.withInitial(() -> false);
@@ -104,7 +114,7 @@ public class RuinStructure extends Structure {
     }
 
     /** Why a spot was taken or turned down; /frost ruins survey counts these. */
-    public enum Verdict { OK, BAND, DENSITY, CHANCE, NO_PIECE, BIOME, WATER, SLOPE, ALTITUDE }
+    public enum Verdict { OK, BAND, DENSITY, CHANCE, CROWDED, NO_PIECE, BIOME, WATER, SLOPE, ALTITUDE }
 
     /** biome: where the start piece landed, when the check got that far (null before). */
     public record Result(Verdict verdict, Optional<GenerationStub> stub, Holder<Biome> biome) {
@@ -126,6 +136,7 @@ public class RuinStructure extends Structure {
             if (!RuinTiers.inBand(tier, x, z)) return Result.no(Verdict.BAND);
             if (density < 1f && cellRoll(context.seed(), chunk) >= density) return Result.no(Verdict.DENSITY);
             if (chance < 1f && context.random().nextFloat() >= chance) return Result.no(Verdict.CHANCE);
+            if (crowded(context, chunk, KEEP_AWAY_FROM, ROOM)) return Result.no(Verdict.CROWDED);
         }
         Optional<GenerationStub> stub = JigsawPlacement.addPieces(context, startPool, Optional.empty(), size,
                 new BlockPos(x, startOffset, z), false, Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 80,
@@ -151,6 +162,24 @@ public class RuinStructure extends Structure {
         h = (h ^ (h >>> 27)) * 0x94D049BB133111EBL;
         h ^= h >>> 31;
         return (h >>> 40) / (float) (1L << 24);
+    }
+
+    /**
+     * Whether a structure from the sets in the tag may stand within `room` chunks. A set has only one exclusion zone (the
+     * living villages use it), so the others are asked here where they would build.
+     */
+    static boolean crowded(GenerationContext context, ChunkPos chunk, TagKey<StructureSet> tag, int room) {
+        for (Holder<StructureSet> set : context.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).getTagOrEmpty(tag)) {
+            if (!(set.value().placement() instanceof RandomSpreadStructurePlacement spread)) continue;
+            for (int x = chunk.x - room; x <= chunk.x + room; x += room) {
+                for (int z = chunk.z - room; z <= chunk.z + room; z += room) {
+                    ChunkPos other = spread.getPotentialStructureChunk(context.seed(), x, z);
+                    if (other.getChessboardDistance(chunk) <= room
+                            && spread.applyAdditionalChunkRestrictions(other.x, other.z, context.seed())) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private Verdict site(GenerationContext context, BoundingBox box) {

@@ -1,0 +1,15 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "plague",
+      "boards": 0.75,
+      "cobwebs": 0.3,
+      "roof": 0.05,
+      "rot": 0.02,
+      "glass": 0.1,
+      "snow": 4,
+      "roof_snow": 0.4
+    }
+  ]
+}

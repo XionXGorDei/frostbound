@@ -1,0 +1,15 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "frozen",
+      "ice": 0.55,
+      "snow": 8,
+      "roof_snow": 0.8,
+      "indoor_snow": 0.8,
+      "glass": 0.4,
+      "roof": 0.12,
+      "rot": 0.02
+    }
+  ]
+}

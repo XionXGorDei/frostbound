@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "frostescalation:tundra",
+    "frostescalation:frozen_wastes",
+    {
+      "id": "regions_unexplored:tundra",
+      "required": false
+    }
+  ]
+}

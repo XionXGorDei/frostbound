@@ -24,7 +24,6 @@
     ],
     [
       "frostescalation:frozen_puddles",
-      "frostescalation:permafrost_patches",
       "frostescalation:snow_piles"
     ],
     [],
@@ -66,17 +65,19 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_snowy",
       "minecraft:flower_default",
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "frostescalation:tundra_shrubs",
       "frostescalation:tundra_berries",
-      "frostescalation:dwarf_spruces"
+      "frostescalation:dwarf_spruces",
+      "frostescalation:tundra_grass",
+      "frostescalation:tundra_tall_grass"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "frostescalation:thawed_permafrost"
     ]
   ],
   "has_precipitation": true,

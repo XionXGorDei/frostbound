@@ -1,0 +1,203 @@
+{
+  "fallback": "frostescalation:villages/abandoned/yards",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/izba_a",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/izba_b",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/izba_c",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/longhouse_a",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/longhouse_b",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/gablehouse_a",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/gablehouse_b",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/hall",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/barn",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/smithy",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/chapel",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/granary",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/banya",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/shop",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/house/lookout",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/garden",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/well",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/wood",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/tree",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/hay",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/sled",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:villages/yard/graves",
+        "processors": "frostescalation:settlements/abandoned",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
