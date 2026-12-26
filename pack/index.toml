@@ -10,7 +10,11 @@ hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "b7164be5986694671d85d3985f94f78cc0258f5ef0fbf8feab995bf125486c8a"
+hash = "926b3da7249ab2811bc994adf2afeb6127e4ca238eaf40eb0c19ee04d6304d6c"
+
+[[files]]
+file = "config/frostescalation-furnace-server.toml"
+hash = "e45d119615eacc59430a936f311e874abc500235cf795bdcd1f76281b9839a44"
 
 [[files]]
 file = "config/frostescalation-server.toml"
@@ -209,6 +213,10 @@ file = "kubejs/client_scripts/tooltips.js"
 hash = "9bd875cf93f7edc21bbb6349117d06dbbb23b9a24543116617c75fcf8a8333c0"
 
 [[files]]
+file = "kubejs/data/ae2/worldgen/structure_set/meteorite.json"
+hash = "7a7942736ba678944a06775d9f41b1593f1f31336cc1d8d28e6abfd047d45374"
+
+[[files]]
 file = "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json"
 hash = "95b22e0f9927720ba224fc53d8df19ededba006aaf75a77dd4ac20c5b597ee85"
 
@@ -327,6 +335,10 @@ hash = "0d30ca7118863de5d2f13a62e0773686a111253271d53d6fb8d293c870eb7e14"
 [[files]]
 file = "kubejs/server_scripts/chain_frost.js"
 hash = "2ea01bf5067571b6479a48231002e3fb950b674470d68767ed7769c0d3bef579"
+
+[[files]]
+file = "kubejs/server_scripts/chain_furnace.js"
+hash = "78ff39b085a43eefb0dffcf4de26ee32cb32af32701c32a91606b3b0cf9637d3"
 
 [[files]]
 file = "kubejs/server_scripts/chain_heat.js"
@@ -494,8 +506,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.10.0.jar"
-hash = "f9f5ce6ffdedcb403d15d2620ce60580b35a040b6b1b15105226bdf830d63b77"
+file = "mods/frostescalation-0.11.0.jar"
+hash = "5cc5951a61efe70363310a555331d26a8a6ac899449b2f022b0b50651b29c4f9"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"

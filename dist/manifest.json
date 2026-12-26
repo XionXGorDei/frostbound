@@ -1,6 +1,6 @@
 {
  "name": "Frostbound",
- "version": "0.12.0",
+ "version": "0.13.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "files": [
@@ -575,7 +575,14 @@
    "path": "config/coldsweat/world.toml",
    "url": "pack/config/coldsweat/world.toml",
    "hashAlgo": "SHA256",
-   "hash": "b7164be5986694671d85d3985f94f78cc0258f5ef0fbf8feab995bf125486c8a",
+   "hash": "926b3da7249ab2811bc994adf2afeb6127e4ca238eaf40eb0c19ee04d6304d6c",
+   "side": "both"
+  },
+  {
+   "path": "config/frostescalation-furnace-server.toml",
+   "url": "pack/config/frostescalation-furnace-server.toml",
+   "hashAlgo": "SHA256",
+   "hash": "e45d119615eacc59430a936f311e874abc500235cf795bdcd1f76281b9839a44",
    "side": "both"
   },
   {
@@ -922,6 +929,13 @@
    "side": "both"
   },
   {
+   "path": "kubejs/data/ae2/worldgen/structure_set/meteorite.json",
+   "url": "pack/kubejs/data/ae2/worldgen/structure_set/meteorite.json",
+   "hashAlgo": "SHA256",
+   "hash": "7a7942736ba678944a06775d9f41b1593f1f31336cc1d8d28e6abfd047d45374",
+   "side": "both"
+  },
+  {
    "path": "kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json",
    "url": "pack/kubejs/data/born_in_chaos_v1/worldgen/structure_set/clown_caravan_plains.json",
    "hashAlgo": "SHA256",
@@ -1132,6 +1146,13 @@
    "side": "both"
   },
   {
+   "path": "kubejs/server_scripts/chain_furnace.js",
+   "url": "pack/kubejs/server_scripts/chain_furnace.js",
+   "hashAlgo": "SHA256",
+   "hash": "78ff39b085a43eefb0dffcf4de26ee32cb32af32701c32a91606b3b0cf9637d3",
+   "side": "both"
+  },
+  {
    "path": "kubejs/server_scripts/chain_heat.js",
    "url": "pack/kubejs/server_scripts/chain_heat.js",
    "hashAlgo": "SHA256",
@@ -1202,10 +1223,10 @@
    "side": "both"
   },
   {
-   "path": "mods/frostescalation-0.10.0.jar",
-   "url": "pack/mods/frostescalation-0.10.0.jar",
+   "path": "mods/frostescalation-0.11.0.jar",
+   "url": "pack/mods/frostescalation-0.11.0.jar",
    "hashAlgo": "SHA256",
-   "hash": "f9f5ce6ffdedcb403d15d2620ce60580b35a040b6b1b15105226bdf830d63b77",
+   "hash": "5cc5951a61efe70363310a555331d26a8a6ac899449b2f022b0b50651b29c4f9",
    "side": "both"
   }
  ]
