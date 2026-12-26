@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:furnace_firebrick",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:furnace_part",
+                  "properties": {
+                    "kind": "firebrick"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:furnace_casing",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:furnace_part",
+                  "properties": {
+                    "kind": "casing"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:furnace_grate",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:furnace_part",
+                  "properties": {
+                    "kind": "grate"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:furnace_flue",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:furnace_part",
+                  "properties": {
+                    "kind": "flue"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

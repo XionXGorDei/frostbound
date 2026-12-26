@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#minecraft:planks",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    "minecraft:bookshelf",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:barrel",
+    "minecraft:crafting_table",
+    "minecraft:note_block",
+    "minecraft:jukebox",
+    "minecraft:composter"
+  ]
+}

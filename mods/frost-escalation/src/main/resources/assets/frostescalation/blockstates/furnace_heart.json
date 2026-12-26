@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "facing=north,formed=false,lit=false": {
+      "model": "frostescalation:block/furnace_heart"
+    },
+    "facing=north,formed=false,lit=true": {
+      "model": "frostescalation:block/furnace_heart"
+    },
+    "facing=north,formed=true,lit=false": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=north,formed=true,lit=true": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=east,formed=false,lit=false": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 90
+    },
+    "facing=east,formed=false,lit=true": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 90
+    },
+    "facing=east,formed=true,lit=false": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=east,formed=true,lit=true": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=south,formed=false,lit=false": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 180
+    },
+    "facing=south,formed=false,lit=true": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 180
+    },
+    "facing=south,formed=true,lit=false": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=south,formed=true,lit=true": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=west,formed=false,lit=false": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 270
+    },
+    "facing=west,formed=false,lit=true": {
+      "model": "frostescalation:block/furnace_heart",
+      "y": 270
+    },
+    "facing=west,formed=true,lit=false": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "facing=west,formed=true,lit=true": {
+      "model": "frostescalation:block/furnace_part_casing"
+    }
+  }
+}

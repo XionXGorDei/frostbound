@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "frostescalation:block/furnace_casing_top",
+    "front": "frostescalation:block/furnace_heart_front",
+    "side": "frostescalation:block/furnace_casing"
+  }
+}

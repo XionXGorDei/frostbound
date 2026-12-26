@@ -169,6 +169,7 @@
 	# • *tempLimit: The maximum world temperature at which this block temp will have any effect.
 	#   (Represents the minimum temp if the block temp is negative)
 	"Block Temperatures" = [
+	    ["frostescalation:furnace_heart", 30, 5, "f", 40, "lit=true", "", 70],
 	    ["cold_sweat:boiler", 15, 7, "f", 36, "lit=true", "", 212],
 	    ["cold_sweat:icebox", -15, 7, "f", 36, "frosted=true", "", 32],
 	    ["minecraft:lava", 30, 7, "f", 200, "", "", 1000, true],
@@ -283,7 +284,8 @@
 		# The distance the hearth's air will travel from a source, like the hearth itself or the end of a pipe
 		# Default: 20
 		# Range: > 0
-		"Hearth Range" = 20
+		# Frostbound: 8, the hearth warms one room; big rooms and domes are for the settlement furnace (Frost Escalation)
+		"Hearth Range" = 8
 		#─────────────────────────────────────────────────────────────────────────
 		# The maximum distance that air can be piped away from the hearth
 		# Default: 96
@@ -293,7 +295,8 @@
 		# The maximum volume of the hearth's area of effect
 		# Default: 12000
 		# Range: > 1
-		"Hearth Volume" = 12000
+		# Frostbound: 600, about a 10x10x6 room
+		"Hearth Volume" = 600
 		#─────────────────────────────────────────────────────────────────────────
 		# The time it takes for the hearth to be fully functional after being placed
 		# Default: 1200
