@@ -198,6 +198,8 @@ def coop(p, seed=2170):
     b.set(3, 3, 4, AIR)
     for (z, y, half) in ((5, 2, "bottom"), (6, 1, "top"), (7, 1, "bottom")):
         b.set(3, y, z, mc(p["wood"] + "_slab", type=half))
+    b.set(3, 2, 8, mc(p["fence"] + "_fence"))  # the plank ends at the fence: one block higher there keeps the hens in
+    b.set(3, 3, 8, mc("lantern", hanging="false"))
     b.set(2, 3, 5, mc("lantern", hanging="true"))
     win(b, 5, 4, 2, "east", shutters=False)
     win(b, 1, 4, 3, "west", shutters=False)
@@ -336,6 +338,7 @@ def windmill(p, seed=2190):
         b.set(4, y, 2, mc("ladder", facing="south"))
     bed(b, 1, 2, 2, "north")
     chest(b, 2, 2, 1, "south")
+    b.set(5, 2, 3, mc("furnace", facing="west", lit="true"))
     b.set(5, 2, 4, mc("composter", level=3))
     for (x, y, z) in ((5, 2, 5), (1, 2, 5), (4, 7, 4), (2, 7, 4), (2, 7, 3), (2, 8, 4)):
         b.set(x, y, z, mc(b.pick("hay_block", "white_wool")))

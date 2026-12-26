@@ -171,6 +171,7 @@ def chapel(p, seed=2020):
     bed(b, 1, 2, 2, "north")
     chest(b, 5, 2, 1, "south")
     b.set(5, 2, 2, mc("brewing_stand", has_bottle_0="true", has_bottle_1="false", has_bottle_2="true"))
+    stove(b, 5, 3, 2, "west")
     lamp(b, 3, 5, 9)
     steps(b, 2, 4, 12)
     for x in (1, 5):
@@ -268,6 +269,7 @@ def library(p, seed=2040):
         table(b, x, 2, 5, candles(1))
         seat(b, x, 2, 6, "south")
     b.set(3, 2, 7, mc("decorated_pot", facing="north"))
+    stove(b, 1, 7, 2, "east")
     lamp(b, 4, 7, 5)
     b.put(4, 4, 2, mc("lantern", hanging="true"))
     steps(b, 3, 5, 9)

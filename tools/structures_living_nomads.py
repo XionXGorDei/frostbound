@@ -31,7 +31,6 @@ FELT = {
 }
 PALETTES = {"hide": HIDE, "felt": FELT}
 FIRE = mc("campfire", lit="true", signal_fire="false", facing="south", waterlogged="false")
-SOUL = mc("soul_campfire", lit="true", signal_fire="false", facing="south", waterlogged="false")
 STANDING, HANGING = mc("lantern", hanging="false"), mc("lantern", hanging="true")
 SNOW, ICE = mc("snow_block"), mc("packed_ice")
 
@@ -88,6 +87,7 @@ def skin(b, levels, bands=(), soot=2, over=None):
     """Draws a skin over a solid: cells with the solid on all four sides and above stay empty. `bands` are the heights with an ornament, the
     uppermost `soot` levels are black with smoke, over(x, y, z) may give another block. Returns the height of the top."""
     p, top, hide = b.p, max(levels), sewn(b)
+    laid = [c for c, (state, _) in b.cells.items() if state == FIRE]  # the fire on the ground is there before the hides are
 
     def cover(x, y, z):
         state = over(x, y, z) if over else None
@@ -100,6 +100,8 @@ def skin(b, levels, bands=(), soot=2, over=None):
     for y, cells in levels.items():
         above = levels.get(y + 1, ())
         for x, z in sorted(cells):
+            if (x, y, z) in laid:
+                continue
             inner = (x, z) in above and all((x + dx, z + dz) in cells for dx, dz in OUT.values())
             b.set(x, y, z, AIR if inner else cover(x, y, z))
     return top

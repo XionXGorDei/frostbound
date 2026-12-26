@@ -229,6 +229,9 @@ def stave_church(p, seed=4120):
         for x in (3, 4, 6, 7):
             seat(b, x, 2, z, "south")
     rug(b, 5, 3, 5, 8, 2, ("red", "red"))
+    for x in (3, 7):  # fire bowls beside the altar, the smoke gathers under the high roof
+        b.set(x, 1, 3, mc("chiseled_stone_bricks"))
+        b.set(x, 2, 3, mc("campfire", lit="true", signal_fire="false", facing="south", waterlogged="false"))
     bed(b, 1, 2, 2, "north")
     chest(b, 2, 2, 1, "south")
     b.set(9, 2, 1, mc("brewing_stand", has_bottle_0="true", has_bottle_1="false", has_bottle_2="true"))
@@ -360,7 +363,7 @@ def runes(p, seed=4220):
     for x, z, n in ((4, 1, 4), (1, 2, 2), (7, 2, 3)):
         b.set(x, 1, z, candles(n))
     b.set(4, 0, 3, mc("cobbled_deepslate"))
-    b.set(4, 1, 3, mc("soul_campfire", lit="true", signal_fire="false", facing="south", waterlogged="false"))
+    b.set(4, 1, 3, mc("campfire", lit="true", signal_fire="false", facing="south", waterlogged="false"))
     path(b, 4, 4, 5, 8)
     return b.done(4, 8)
 

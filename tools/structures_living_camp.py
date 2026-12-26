@@ -5,9 +5,9 @@ import math
 from ruins_datagen import AIR, mc
 from structures_kit import OUT, middle, sled
 from structures_living import (Home, bed, bell_post, bell_stand, bench, candles, chest, fence_line, firewood, flag, flue, folk, lantern_post, plaque,
-                               rack, seat, signboard, stone)
+                               rack, seat, signboard, stone, stove)
 from structures_living_farms import NOBODY
-from structures_living_nomads import (FIRE, HANGING, ICE, SNOW, SOUL, STANDING, canopy, disc, dome, entry, felt, furs, ground, opened, pointed, poles,
+from structures_living_nomads import (FIRE, HANGING, ICE, SNOW, STANDING, canopy, disc, dome, entry, felt, furs, ground, opened, pointed, poles,
                                       ridged, sewn, skin, smoke_hole)
 from structures_living_north import BONE, fish, runestone, ship, stone_man
 from structures_living_squares import closed, fire, log_seats, plaza
@@ -224,12 +224,11 @@ def weaver(p, seed=5230):
 
 
 def shaman(p, seed=5240):
-    """Black hides, blue fire. He knows when the storm comes, and he is asked first."""
+    """Black hides, blue lamps. He knows when the storm comes, and he is asked first. The fire is a common one: with Cold Sweat soul fire chills."""
     q = {**p, "mix": {**p["mix"], "skin": ["gray_wool"] * 3 + ["black_wool", "brown_wool"], "soot": ["black_wool"], "band": ["cyan_wool"]},
          "dotted": False, "trim": "dark_oak", "furs": ("gray", "cyan", "black", "purple")}
     b, c = Home(q, seed), 6
     ground(b, disc(c, c, 4.9), (c, c))
-    b.set(c, 1, c, SOUL)
     solid = pointed(c, c, 4.6, 10)
     top = skin(b, solid, (3, 7))
     poles(b, solid, c, c, mc(BONE, axis="y"))
@@ -244,6 +243,7 @@ def shaman(p, seed=5240):
     b.put(c + 3, 1, c - 1, mc("chiseled_bookshelf", facing="west", **{f"slot_{i}_occupied": "false" for i in range(6)}))
     b.set(c + 3, 2, c - 1, candles(4, "cyan"))
     b.put(c + 3, 1, c + 1, mc("soul_lantern", hanging="false"))
+    b.put(c - 2, 1, c - 2, mc("soul_lantern", hanging="false"))
     furs(b, disc(c, c, 3.7), 0.6)
     totem(b, 1, c + 4, 7)
     totem(b, 11, c + 4, 6)
@@ -320,6 +320,7 @@ def fisher(p, seed=5260):
     b.put(6, 1, 3, mc("barrel", facing="west"))
     b.put(6, 1, 4, mc("decorated_pot", facing="west"))
     seat(b, 5, 1, 4, "east")
+    stove(b, 6, 2, 1, "west", 1)
     b.put(3, 1, 2, STANDING)
     furs(b, {(x, z) for x in range(2, 7) for z in range(2, 7) if (x, z) not in ((4, 3), (4, 4))}, 0.5)
     for x, z in ((9, 3), (10, 7)):
@@ -458,7 +459,8 @@ def mushroom_tent(p, seed=5300):
         b.set(6 + dx, 6, 5 + dz, mc("shroomlight"))
     bed(b, 1, 1, 2, "north")
     chest(b, 4, 1, 1, "south")
-    b.put(5, 1, 1, mc("decorated_pot", facing="south"))
+    stove(b, 5, 1, 1, "south", 1)
+    b.put(3, 1, 1, mc("decorated_pot", facing="south"))
     b.put(7, 1, 1, mc("hay_block", axis="y"))
     b.put(5, 1, 9, mc("composter", level=4))
     b.put(3, 1, 9, STANDING)
@@ -505,6 +507,8 @@ def carver(p, seed=5310):
     b.set(3, 1, 7, mc("stone"))  # one just begun
     b.set(3, 2, 7, mc("stone_stairs", facing="east"))
     b.set(3, 1, 8, mc("cobblestone_slab", type="bottom"))
+    b.set(2, 0, 5, mc("cobblestone"))
+    b.set(2, 1, 5, FIRE)
     patch(b, 0, 5, 8, 10)
     patch(b, 8, 0, 12, 9, keep=0.6)
     folk(b, (5, 1, 3))
@@ -547,7 +551,7 @@ def totems(p, seed=5410):
     totem(b, 4, 1, 9)
     totem(b, 7, 2, 7)
     b.set(4, 0, 5, mc("cobbled_deepslate"))
-    b.set(4, 1, 5, SOUL)
+    b.set(4, 1, 5, FIRE)
     for x, z in ((3, 5), (5, 5), (4, 4), (4, 6)):
         b.set(x, 1, z, mc("cobblestone_slab", type="bottom"))
     b.set(2, 1, 3, candles(3, "white"))
@@ -612,9 +616,10 @@ def llama_pen(p, seed=5450):
     for x in (0, 8):
         fence_line(b, x, 1, x, 5)
         b.set(x, 2, 6, STANDING)
-    for x, y, axis in ((1, 1, "x"), (2, 1, "z"), (1, 2, "y")):
-        b.set(x, y, 1, mc("hay_block", axis=axis))
-    b.set(7, 1, 1, mc("spruce_log", axis="x"))
+    # nothing to climb on next to the fence, or they step over it
+    for x, y, axis in ((2, 1, "x"), (3, 1, "z"), (2, 2, "y")):
+        b.set(x, y, 2, mc("hay_block", axis=axis))
+    b.set(5, 1, 4, mc("spruce_log", axis="x"))
     for (x, z), coat, carpet in zip(((3, 3), (5, 2), (6, 4)), (1, 0, 2), (p["furs"][0], "orange", "light_blue")):
         b.mob(x, 1, z, "llama", Tame=1, Variant=coat, Strength=3, ChestedHorse=1, body_armor_item={"id": f"minecraft:{carpet}_carpet", "count": 1})
     return b.done(4, 7)
