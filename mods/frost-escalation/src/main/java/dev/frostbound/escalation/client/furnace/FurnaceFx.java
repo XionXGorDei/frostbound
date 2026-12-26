@@ -56,6 +56,14 @@ public final class FurnaceFx {
         }
     }
 
+    private static boolean sameOpening(List<HeatRoom.Leak> leaks, BlockPos cell, Direction d) {
+        long key = cell.asLong();
+        for (HeatRoom.Leak l : leaks) {
+            if (l.cell() == key && l.dir() == d && (l.kind() == Insulation.Kind.OPEN || l.kind() == Insulation.Kind.LEAKY)) return true;
+        }
+        return false;
+    }
+
     private static void smoke(Level level, BlockPos heart, Direction facing, RandomSource r) {
         BlockPos top = FurnacePattern.flueTop(heart, facing).above();
         while (level.getBlockState(top).is(Furnaces.FLUE.get())) top = top.above();
@@ -82,12 +90,22 @@ public final class FurnaceFx {
             level.addParticle(ParticleTypes.SNOWFLAKE, x - d.getStepX() * 0.15, y, z - d.getStepZ() * 0.15, 0, -0.02, 0);
             return;
         }
-        boolean high = be.relativeHeight(cell) >= 0.5 || d == Direction.UP;
+        // in an opening warm air leaves through its upper part and cold air comes in through its lower part
+        boolean high = switch (d) {
+            case UP -> true;
+            case DOWN -> false;
+            default -> {
+                boolean above = sameOpening(be.clientLeaks(), cell.above(), d), below = sameOpening(be.clientLeaks(), cell.below(), d);
+                if (above != below) yield below;
+                // one block high (or the middle of a tall one): the upper half of the face blows out
+                yield above ? r.nextBoolean() : y > cell.getY() + 0.5;
+            }
+        };
         if (high) {
             // warm air leaves and turns to vapour in the cold
-            level.addParticle(ParticleTypes.WHITE_SMOKE, x, y, z, d.getStepX() * 0.06, 0.02 + d.getStepY() * 0.06, d.getStepZ() * 0.06);
-            if (r.nextInt(3) == 0) {
-                level.addParticle(ModParticles.BREATH.get(), x, y, z, d.getStepX() * 0.1, 0.03, d.getStepZ() * 0.1);
+            level.addParticle(ParticleTypes.CLOUD, x, y, z, d.getStepX() * 0.05, 0.015 + d.getStepY() * 0.05, d.getStepZ() * 0.05);
+            if (r.nextInt(2) == 0) {
+                level.addParticle(ModParticles.BREATH.get(), x, y, z, d.getStepX() * 0.12, 0.03, d.getStepZ() * 0.12);
             }
         } else {
             // cold air slides in along the floor

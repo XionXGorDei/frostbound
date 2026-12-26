@@ -155,7 +155,7 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
         // upgrade button label
         Component label = tier() >= 3 ? Component.translatable("gui.frostescalation.furnace.max_tier")
                 : Component.translatable("gui.frostescalation.furnace.upgrade", tier() + 1);
-        g.drawCenteredString(font, label, BTN_X + BTN_W / 2, BTN_Y + 3, tier() >= 3 ? 0x6E5A3E : BRASS_DARK);
+        g.drawString(font, label, BTN_X + (BTN_W - font.width(label)) / 2, BTN_Y + 3, tier() >= 3 ? 0x6E5A3E : BRASS_DARK, false);
     }
 
     @Override
