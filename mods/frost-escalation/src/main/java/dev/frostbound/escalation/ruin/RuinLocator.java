@@ -45,7 +45,8 @@ public final class RuinLocator {
     /**
      * Nearest ruin among the targets, ring by ring of grid cells around the position (the nearest hit of the first ring
      * that has one). With skipFound, ruins a player has already found or a map already points to are passed over, and
-     * the hit gets reserved for this map.
+     * the hit gets reserved for this map. Runs on the calling thread (old maps, from loot); the commands use
+     * {@link RuinSearch}, which finds the same ruins without holding the server thread.
      */
     public static Hit find(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings, boolean skipFound) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
@@ -107,7 +108,7 @@ public final class RuinLocator {
         return null;
     }
 
-    private static RandomSpreadStructurePlacement placement(ChunkGeneratorStructureState state, HolderSet<Structure> targets) {
+    static RandomSpreadStructurePlacement placement(ChunkGeneratorStructureState state, HolderSet<Structure> targets) {
         for (Holder<Structure> holder : targets) {
             for (StructurePlacement p : state.getPlacementsForStructure(holder)) {
                 if (p instanceof RandomSpreadStructurePlacement spread) return spread;

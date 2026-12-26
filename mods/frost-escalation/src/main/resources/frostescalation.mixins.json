@@ -6,7 +6,9 @@
     "BeehiveDecoratorMixin",
     "ConfiguredFeatureMixin",
     "JigsawPlacerMixin",
-    "SakuraTreeFeatureMixin"
+    "SakuraTreeFeatureMixin",
+    "StructureCheckAccessor",
+    "StructureManagerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
