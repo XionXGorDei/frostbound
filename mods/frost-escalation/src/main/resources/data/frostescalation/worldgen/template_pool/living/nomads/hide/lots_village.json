@@ -1,0 +1,621 @@
+{
+  "fallback": "frostescalation:living/nomads/hide/yards",
+  "elements": [
+    {
+      "weight": 79,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/chum",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chum",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 53,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/great_chum",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "great_chum",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 79,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/lavvu",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "lavvu",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 53,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yaranga",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "yaranga",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 26,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/long_tent",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "long_tent",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 53,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/bone_hut",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bone_hut",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 53,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/igloo",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "igloo",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 26,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/twin_igloo",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "twin_igloo",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 53,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/balok",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "balok",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 26,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/goahti",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "goahti",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 26,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/ribhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "ribhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 16,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/trader",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "trader",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 16,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/forge_tent",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "forge_tent",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 16,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/mushroom_tent",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mushroom_tent",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/leather_tent",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "leather_tent",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/weaver",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "weaver",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/shaman",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "shaman",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/hunters",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "hunters",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/fisher",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "fisher",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/smoke_tent",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "smoke_tent",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/sweat_lodge",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sweat_lodge",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 11,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/storyteller",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "storyteller",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/carver",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "carver",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/campfire",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "campfire",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/snowmen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "snowmen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/fort",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "fort",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/sculptures",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sculptures",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/stall",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stall",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/slide",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "slide",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/hides",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "hides",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/stockfish",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stockfish",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/icefishing",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "icefishing",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/stonemen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stonemen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/whale",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "whale",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/njalla",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "njalla",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/sled_dogs",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sled_dogs",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/totems",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "totems",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/ovoo",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "ovoo",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/sled_park",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sled_park",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/windbreak",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "windbreak",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/llama_pen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "llama_pen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/skin_boat",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "skin_boat",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/cook_place",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "cook_place",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/yard/stone_beast",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stone_beast",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    }
+  ]
+}

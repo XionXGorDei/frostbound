@@ -1,0 +1,54 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10387312,
+    "separation": 8,
+    "spacing": 34
+  },
+  "structures": [
+    {
+      "structure": "frostescalation:taiga_hamlet",
+      "weight": 12
+    },
+    {
+      "structure": "frostescalation:taiga_village",
+      "weight": 20
+    },
+    {
+      "structure": "frostescalation:taiga_town",
+      "weight": 8
+    },
+    {
+      "structure": "frostescalation:tundra_hamlet",
+      "weight": 9
+    },
+    {
+      "structure": "frostescalation:tundra_village",
+      "weight": 15
+    },
+    {
+      "structure": "frostescalation:tundra_town",
+      "weight": 6
+    },
+    {
+      "structure": "frostescalation:nomads_hamlet",
+      "weight": 6
+    },
+    {
+      "structure": "frostescalation:nomads_village",
+      "weight": 10
+    },
+    {
+      "structure": "frostescalation:settler_hamlet",
+      "weight": 9
+    },
+    {
+      "structure": "frostescalation:settler_village",
+      "weight": 15
+    },
+    {
+      "structure": "frostescalation:settler_town",
+      "weight": 6
+    }
+  ]
+}

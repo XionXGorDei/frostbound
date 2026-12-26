@@ -1,0 +1,41 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/painted/square/great_fir",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/painted/square/great_market",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/painted/square/rink",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/painted/square/ice_palace",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

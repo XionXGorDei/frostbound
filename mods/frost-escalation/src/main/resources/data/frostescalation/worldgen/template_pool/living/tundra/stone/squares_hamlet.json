@@ -1,0 +1,41 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/tundra/stone/square/little_well",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/tundra/stone/square/little_fire",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/tundra/stone/square/little_stones",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/tundra/stone/square/little_ribs",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

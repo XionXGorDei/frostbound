@@ -1,0 +1,187 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/lamp",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_lamp",
+        "max": 4,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/sled",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_sled",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/snowman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_snowman",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/brazier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_brazier",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/ice",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_ice",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/goods",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_goods",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/cairn",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_cairn",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/stone_man",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_stone_man",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/rib",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_rib",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/totem",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_totem",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/flagpole",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_flagpole",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/hides",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_hides",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/nomads/hide/side/bundle",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "side_bundle",
+        "max": 3,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    }
+  ]
+}

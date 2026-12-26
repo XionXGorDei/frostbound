@@ -21,7 +21,17 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.SnowyDirtBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -30,6 +40,7 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -112,6 +123,38 @@ public class SettlementStructure extends Structure {
                 JigsawPlacement.addPieces(context, startPool, Optional.of(MIDDLE), size, pos, false,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG), reach, PoolAliasLookup.create(poolAliases, pos, context.seed()),
                         DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING));
+    }
+
+    /**
+     * Joins fences, panes and walls, turns the corners of stairs and whitens the ground under drifts: templates know nothing of
+     * their neighbours. Each chunk also looks one block into those made before it.
+     */
+    @Override
+    public void afterPlace(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
+                           BoundingBox box, ChunkPos chunk, PiecesContainer pieces) {
+        for (StructurePiece piece : pieces.pieces()) {
+            BoundingBox room = piece.getBoundingBox().inflatedBy(1);  // fences of two lots may meet where two chunks do
+            if (!room.intersects(box)) continue;
+            for (int y = room.maxY(); y >= room.minY(); y--) {  // downwards: a wall is tall if the one above has its arms already
+                for (BlockPos pos : BlockPos.betweenClosed(
+                        Math.max(room.minX(), box.minX() - 1), y, Math.max(room.minZ(), box.minZ() - 1),
+                        Math.min(room.maxX(), box.maxX() + 1), y, Math.min(room.maxZ(), box.maxZ() + 1))) {
+                    BlockState state = level.getBlockState(pos);
+                    if (!joins(state)) continue;
+                    BlockState joined = Block.updateFromNeighbourShapes(state, level, pos);
+                    if (joined == state) continue;
+                    // A fence in the next chunk may carry snow by now, and the region would clear what the snow mod stores with it.
+                    if (state.hasBlockEntity()) level.getChunk(pos).setBlockState(pos, joined, false);
+                    else level.setBlock(pos, joined, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+        }
+    }
+
+    private static boolean joins(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof CrossCollisionBlock || block instanceof WallBlock || block instanceof StairBlock
+                || block instanceof FenceGateBlock || block instanceof SnowyDirtBlock;
     }
 
     /** The most level square that passes every check, the nearest to the middle of the chunk if there are several. */

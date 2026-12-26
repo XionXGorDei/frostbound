@@ -1,0 +1,10 @@
+{
+  "processors": [
+    {
+      "processor_type": "frostescalation:derelict",
+      "fate": "living",
+      "intact": true,
+      "snow": 2
+    }
+  ]
+}

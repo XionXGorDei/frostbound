@@ -5,6 +5,7 @@
   "mixins": [
     "BeehiveDecoratorMixin",
     "ConfiguredFeatureMixin",
+    "JigsawPlacerMixin",
     "SakuraTreeFeatureMixin"
   ],
   "injectors": {

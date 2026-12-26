@@ -1,0 +1,59 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/fir",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/well",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/fire",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/market",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/stage",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/taiga/frame/square/belltower",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

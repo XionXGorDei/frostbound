@@ -44,6 +44,7 @@ public final class FrostEscalation {
         ModItems.ITEMS.register(modBus);
         ModStructures.TYPES.register(modBus);
         ModStructures.PROCESSORS.register(modBus);
+        ModStructures.POOL_ELEMENTS.register(modBus);
         ModLoot.FUNCTIONS.register(modBus);
         ModStats.STATS.register(modBus);
         modBus.addListener(ModStats::setup);

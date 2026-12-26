@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/settler/copper/square/great_tower",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "frostescalation:living/settler/copper/square/station",
+        "processors": "frostescalation:living/square",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

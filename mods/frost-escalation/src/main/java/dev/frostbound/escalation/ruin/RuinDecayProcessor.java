@@ -15,6 +15,7 @@ import dev.frostbound.escalation.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -335,7 +336,7 @@ public class RuinDecayProcessor extends StructureProcessor {
                 for (int y = floor + 1; y < g.sy && open; y++) open = !g.solid(x, y, z);
                 float n = noise(seed + 401, x, z, 3f);
                 int layers = open ? 1 + (int) (n * max) : (n > 1f - indoors ? 1 : 0);
-                if (layers > 0) g.set(x, floor, z, snowLayers(layers));
+                if (layers > 0 && carriesSnow(g.get(x, floor - 1, z))) g.set(x, floor, z, snowLayers(layers));
             }
         }
 
@@ -350,6 +351,8 @@ public class RuinDecayProcessor extends StructureProcessor {
                 if (layers <= 0) continue;
                 BlockPos world = StructureTemplate.calculateRelativePosition(settings, new BlockPos(x, 1, z)).offset(offset);
                 if (box != null && !box.isInside(world)) continue;
+                BlockState below = g.get(x, 0, z) != null ? g.get(x, 0, z) : level.getBlockState(world.below());
+                if (!carriesSnow(below)) continue;
                 BlockState here = level.getBlockState(world);
                 if (here.is(Blocks.SNOW)) {
                     layers = Math.max(layers, here.getValue(SnowLayerBlock.LAYERS));
@@ -369,6 +372,10 @@ public class RuinDecayProcessor extends StructureProcessor {
 
     private static boolean sturdyTop(BlockState state) {
         return state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP) && !state.is(Blocks.SNOW);
+    }
+
+    private static boolean carriesSnow(BlockState state) {
+        return sturdyTop(state) && !state.is(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON);
     }
 
     private static boolean isMetal(BlockState state) {

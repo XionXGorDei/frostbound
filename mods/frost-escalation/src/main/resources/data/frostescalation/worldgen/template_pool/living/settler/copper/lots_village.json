@@ -1,0 +1,2035 @@
+{
+  "fallback": "frostescalation:living/settler/copper/yards",
+  "elements": [
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/tower_flat",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tower_flat",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/rowhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "rowhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/barrack",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "barrack",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/boiler_cottage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "boiler_cottage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/mansard",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mansard",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/turret",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "turret",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/loft",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "loft",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/arches",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "arches",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/chimney_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chimney_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/izba",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "izba",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/gablefront",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "gablefront",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/corner_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "corner_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/longhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "longhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/high_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "high_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/terem",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "terem",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/twins",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "twins",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/chalet",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chalet",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/merchant",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "merchant",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/hunter",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "hunter",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/saltbox",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "saltbox",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/crossgable",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "crossgable",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/stack_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stack_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/homestead",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "homestead",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/cottage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "cottage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/nissen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "nissen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/wagon",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "wagon",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/silo",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "silo",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/tower_flat",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tower_flat",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/rowhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "rowhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/barrack",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "barrack",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/boiler_cottage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "boiler_cottage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/mansard",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mansard",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/turret",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "turret",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/loft",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "loft",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/arches",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "arches",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 20,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/chimney_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chimney_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/izba",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "izba",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/gablefront",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "gablefront",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/corner_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "corner_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/longhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "longhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/high_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "high_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/terem",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "terem",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/twins",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "twins",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/chalet",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chalet",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/merchant",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "merchant",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/hunter",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "hunter",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/saltbox",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "saltbox",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/crossgable",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "crossgable",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/stack_house",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stack_house",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/homestead",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "homestead",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/cottage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "cottage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/nissen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "nissen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/wagon",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "wagon",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/silo",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "silo",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/canteen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "canteen",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/glasshouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "glasshouse",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/foundry",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "foundry",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/workshop",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "workshop",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/infirmary",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "infirmary",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/radio",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "radio",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/tailor",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tailor",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/garage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "garage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/mine",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mine",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/armory",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "armory",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/school",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "school",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/observatory",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "observatory",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/smithy",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "smithy",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/tavern",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tavern",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/chapel",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chapel",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/bathhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bathhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/library",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "library",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/bakery",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bakery",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/sawmill",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sawmill",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/furrier",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "furrier",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/feltmaker",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "feltmaker",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/smokehouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "smokehouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/mason",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mason",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/post",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "post",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/fishery",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "fishery",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/healer",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "healer",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/toys",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "toys",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/townhall",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "townhall",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/greenhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "greenhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/barn",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "barn",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/granary",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "granary",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/kennel",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "kennel",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/brick/watchtower",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "watchtower",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/canteen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "canteen",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/glasshouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "glasshouse",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/foundry",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "foundry",
+        "max": 1,
+        "min": 1,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/workshop",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "workshop",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/infirmary",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "infirmary",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/radio",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "radio",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/tailor",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tailor",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/garage",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "garage",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/mine",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mine",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/armory",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "armory",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/school",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "school",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/observatory",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "observatory",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/smithy",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "smithy",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/tavern",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "tavern",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/chapel",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "chapel",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/bathhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bathhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/library",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "library",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/bakery",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bakery",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/sawmill",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "sawmill",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/furrier",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "furrier",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/feltmaker",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "feltmaker",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/smokehouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "smokehouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/mason",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "mason",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/post",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "post",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/fishery",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "fishery",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/healer",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "healer",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/toys",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "toys",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/townhall",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "townhall",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/greenhouse",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "greenhouse",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/barn",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "barn",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/granary",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "granary",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/kennel",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "kennel",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/watchtower",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "watchtower",
+        "max": 1,
+        "min": 0,
+        "max_rise": 11,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/bunker",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "bunker",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/manifold",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "manifold",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/fires",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "fires",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/water_tower",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "water_tower",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/generator",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "generator",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/aerials",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "aerials",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/turbine",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "turbine",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/solar",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "solar",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/containers",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "containers",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/scrapyard",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "scrapyard",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/siding",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "siding",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/snowcats",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "snowcats",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/drill",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "drill",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/rocket",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "rocket",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/balloon",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "balloon",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/coldframes",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "coldframes",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/campfire",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "campfire",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/snowmen",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "snowmen",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/slide",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "slide",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/rink",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "rink",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/laundry",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "laundry",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/cemetery",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "cemetery",
+        "max": 1,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/woodyard",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "woodyard",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/stall",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "stall",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/copper/yard/well",
+        "processors": "frostescalation:living/house",
+        "projection": "rigid",
+        "kind": "well",
+        "max": 2,
+        "min": 0,
+        "max_rise": 14,
+        "max_slope": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "type": "frostescalation:settlement",
+  "biomes": "#frostescalation:has_structure/taiga_village",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "start_pool": "frostescalation:living/taiga/log/squares_village",
+  "size": 6,
+  "max_distance_from_center": 80,
+  "radius": 30,
+  "max_slope": 11,
+  "max_wet": 3,
+  "search": 32,
+  "pool_aliases": [
+    {
+      "type": "minecraft:random_group",
+      "groups": [
+        {
+          "weight": 1,
+          "data": [
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/taiga/log/squares_village",
+              "target": "frostescalation:living/taiga/log/squares_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/streets",
+              "target": "frostescalation:living/taiga/log/streets_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/lots",
+              "target": "frostescalation:living/taiga/log/lots_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/roadside",
+              "target": "frostescalation:living/taiga/log/roadside"
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "data": [
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/taiga/log/squares_village",
+              "target": "frostescalation:living/taiga/frame/squares_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/streets",
+              "target": "frostescalation:living/taiga/frame/streets_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/lots",
+              "target": "frostescalation:living/taiga/frame/lots_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/roadside",
+              "target": "frostescalation:living/taiga/frame/roadside"
+            }
+          ]
+        },
+        {
+          "weight": 1,
+          "data": [
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/taiga/log/squares_village",
+              "target": "frostescalation:living/taiga/painted/squares_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/streets",
+              "target": "frostescalation:living/taiga/painted/streets_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/lots",
+              "target": "frostescalation:living/taiga/painted/lots_village"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/roadside",
+              "target": "frostescalation:living/taiga/painted/roadside"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,9 @@ import net.neoforged.neoforge.common.Tags;
  * boarded up, depending on the {@link Wear} in the processor list (tools/structures_datagen.py keeps those). Shares the
  * template conventions and the collapse, erosion and snow passes with {@link RuinDecayProcessor}.
  *
- * `fate` replaces "{fate}" in the containers' LootTables.
+ * `fate` replaces "{fate}" in the containers' LootTables. An `intact` house has its people still: nothing falls down in it, not
+ * even what the game would drop while a chunk is being made, such as crops, which have no light yet, and beds that reach into
+ * a chunk without their other half.
  */
 public class DerelictProcessor extends StructureProcessor {
     /** Shares are 0..1 of what each pass could touch; erosion and snow are depths (blocks, snow layers). */
@@ -62,6 +64,7 @@ public class DerelictProcessor extends StructureProcessor {
 
     public static final MapCodec<DerelictProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.fieldOf("fate").forGetter(p -> p.fate),
+            Codec.BOOL.optionalFieldOf("intact", false).forGetter(p -> p.intact),
             Wear.CODEC.forGetter(p -> p.wear)
     ).apply(i, DerelictProcessor::new));
 
@@ -69,10 +72,12 @@ public class DerelictProcessor extends StructureProcessor {
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     private final String fate;
+    private final boolean intact;
     private final Wear wear;
 
-    public DerelictProcessor(String fate, Wear wear) {
+    public DerelictProcessor(String fate, boolean intact, Wear wear) {
         this.fate = fate;
+        this.intact = intact;
         this.wear = wear;
     }
 
@@ -96,15 +101,15 @@ public class DerelictProcessor extends StructureProcessor {
         if (wear.erosion > 0) RuinDecayProcessor.erodeWalls(g, seed, wear.erosion);
         RuinDecayProcessor.rot(g, random, wear.rot, wear.glass);
         scorch(g, random, seed);
-        dropLoose(g);
+        if (!intact) dropLoose(g);
         freeze(g, seed);
-        RuinDecayProcessor.dropHangingChains(g);
+        if (!intact) RuinDecayProcessor.dropHangingChains(g);
         cobwebs(g, random);
         roofSnow(g, seed);
         List<StructureBlockInfo> drifts = RuinDecayProcessor.snow(g, level, settings, offset, seed, wear.snow, wear.indoorSnow, true);
 
         // Let torches, carpets, doors and the like drop off walls and floors that are gone.
-        settings.setKnownShape(false);
+        if (!intact) settings.setKnownShape(false);
 
         List<StructureBlockInfo> out = new ArrayList<>(processed.size() + drifts.size());
         for (int i = 0; i < processed.size(); i++) {
