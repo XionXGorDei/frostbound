@@ -2,16 +2,17 @@
 """Pixel art of the winter villagers: the three villager types, the profession overlays, zombie villagers and the
 wandering trader. 64x64 skins on the vanilla villager model.
 
-Usage: python tools/villager_art.py [repo_dir] [--preview dir] [--hordes file.png]
+Usage: python tools/villager_art.py [repo_dir] [--preview dir]
 Deterministic (fixed seeds). Writes into mods/frost-escalation/src/main/resources/assets:
   frostescalation/textures/entity/villager/type/<taiga|tundra|settler>.png (+ zombie_villager/type)
   minecraft/textures/entity/villager/profession/<profession>.png            (+ zombie_villager/profession)
   immersiveengineering|ae2|iceandfire/textures/entity/villager/profession/... (+ zombie_villager)
   minecraft/textures/entity/wandering_trader.png
 Every texture gets a .png.mcmeta with its villager.hat (none / partial / full).
---hordes writes the zombie wandering trader of The Hordes (zombie villager layout, a whole skin). It is not in the mod:
-The Hordes reads hordes:textures/entity/zombie_wandering_trader.png from the pack it keeps in config/hordes, which sits
-above the mods' resources; the file has to go there (config/hordes/assets/hordes/textures/entity/).
+The zombie wandering trader of The Hordes (zombie villager layout, a whole skin) goes into the pack instead:
+pack/config/hordes/assets/hordes/textures/entity/zombie_wandering_trader.png. The Hordes reads it from the pack it keeps
+in config/hordes, which sits above the mods' resources. The pack ships that whole folder with data_version -1 in
+hordes-info.json, so The Hordes never regenerates it (compare it with config_defaults in the jar when updating the mod).
 --preview renders every look on the model (front, three quarters, back, child, zombie) over the vanilla base skin read
 from the Minecraft resources jar in mods/frost-escalation/build/moddev/artifacts (preview only, nothing of it is written
 into the mod).
@@ -2028,6 +2029,7 @@ def sheet(cells, path, cols):
 
 # ---------------------------------------------------------------------------------------------------------- output
 RES = os.path.join("mods", "frost-escalation", "src", "main", "resources", "assets")
+HORDES = os.path.join("pack", "config", "hordes", "assets", "hordes", "textures", "entity", "zombie_wandering_trader.png")
 SEED = {"taiga": 11, "tundra": 23, "settler": 37}
 
 
@@ -2125,11 +2127,6 @@ def main():
         i = args.index("--preview")
         preview = args[i + 1]
         del args[i:i + 2]
-    hordes = None
-    if "--hordes" in args:
-        i = args.index("--hordes")
-        hordes = args[i + 1]
-        del args[i:i + 2]
     root = args[0] if args else "."
     types = build_types()
     for name, img in types.items():
@@ -2149,10 +2146,10 @@ def main():
     path = os.path.join(root, RES, "minecraft", "textures", "entity", "wandering_trader.png")
     trader.save(path)
     print("wrote the wandering trader")
-    if hordes:
-        os.makedirs(os.path.dirname(os.path.abspath(hordes)), exist_ok=True)
-        build_zombie_trader().save(hordes)
-        print("wrote the zombie wandering trader of The Hordes to", hordes)
+    hordes = os.path.join(root, HORDES)
+    os.makedirs(os.path.dirname(hordes), exist_ok=True)
+    build_zombie_trader().save(hordes)
+    print("wrote the zombie wandering trader of The Hordes into the pack")
     if preview:
         os.makedirs(preview, exist_ok=True)
         preview_types(types, os.path.join(preview, "types.png"))

@@ -166,7 +166,8 @@ public final class WinterTrades {
     static Map<ResourceLocation, Table> tables(RegistryAccess access) {
         Map<ResourceLocation, Table> t = new LinkedHashMap<>();
 
-        // Armourer and boiler man: iron armour, warm devices of Cold Sweat, fuel and scrap; the master sells a thermal element.
+        // Armourer and boiler man: iron armour, warm devices of Cold Sweat, fuel and scrap. No thermal element: it stays loot
+        // of the boiler houses and the farthest ruins.
         t.put(mc("armorer"), new Table(access, true)
                 .at(1).buy("minecraft:coal", 15, 16, 2).buy("frostescalation:scrap_metal", 16, 16, 2)
                 .sell("minecraft:iron_helmet", 1, 5, 12, 1, HIGH).sell("minecraft:iron_boots", 1, 4, 12, 1, HIGH)
@@ -176,8 +177,7 @@ public final class WinterTrades {
                 .at(3).buy("immersiveengineering:coal_coke", 10, 16, 20).buy("minecraft:lava_bucket", 1, 12, 20)
                 .sell("minecraft:shield", 1, 5, 12, 10, HIGH).sell("cold_sweat:hearth", 1, 12, 4, 10)
                 .at(4).buy("minecraft:diamond", 1, 12, 30).enchanted(Items.DIAMOND_LEGGINGS, 14, 3, 15).enchanted(Items.DIAMOND_BOOTS, 8, 3, 15)
-                .at(5).enchanted(Items.DIAMOND_HELMET, 8, 3, 30).enchanted(Items.DIAMOND_CHESTPLATE, 16, 3, 30)
-                .barter("frostbound:heating_coil", 1, 32, "frostescalation:thermal_element", 1, 1, 30));
+                .at(5).enchanted(Items.DIAMOND_HELMET, 8, 3, 30).enchanted(Items.DIAMOND_CHESTPLATE, 16, 3, 30));
 
         // Butcher: buys game and berries, sells cooked meat, pemmican for the road and hot stews.
         t.put(mc("butcher"), new Table(access, true)
@@ -346,10 +346,12 @@ public final class WinterTrades {
                 .at(1).buy("frostescalation:scrap_metal", 16, 16, 2)
                 .at(3).buyFor("frostescalation:frost_shard", 1, 3, 8, 20)
                 .at(4).add(slownessArrows(access)));
+        // Its presses are on the neverSell list (meteorites), so level 4 gets a winter trade instead.
         t.put(ResourceLocation.fromNamespaceAndPath("ae2", "fluix_researcher"), new Table(access, false)
                 .at(1).buy("frostescalation:copper_wire", 8, 16, 2)
                 .at(2).buyFor("frostescalation:old_circuit", 1, 2, 6, 10)
-                .at(3).buyFor("frostescalation:frost_shard", 1, 3, 8, 20));
+                .at(3).buyFor("frostescalation:frost_shard", 1, 3, 8, 20)
+                .at(4).buyFor("frostescalation:old_circuit", 2, 5, 6, 30));
         t.put(ResourceLocation.fromNamespaceAndPath("iceandfire", "scribe"), new Table(access, false)
                 .at(1).buy("minecraft:paper", 24, 16, 2)
                 .at(2).map(StructureMaps.Kind.RUINS, 8, 2, 10)

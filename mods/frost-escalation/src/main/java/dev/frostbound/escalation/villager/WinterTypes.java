@@ -1,8 +1,11 @@
 package dev.frostbound.escalation.villager;
 
+import java.util.function.Supplier;
+
 import dev.frostbound.escalation.FrostEscalation;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -30,15 +33,27 @@ public final class WinterTypes {
     }
 
     /**
-     * The type for newborn, cured and naturally spawned villagers. The data map wins over everything else (Lithostitched
-     * hands Regions Unexplored biomes to vanilla types by its own tags); a biome nobody mapped to a winter type gets
-     * the winter cousin of whatever vanilla type it would have had.
+     * The type a biome gives to spawned and summoned villagers and zombie villagers. The data map wins over everything
+     * else (Lithostitched hands Regions Unexplored biomes to vanilla types by its own tags); a biome nobody mapped to a
+     * winter type gets the winter cousin of whatever vanilla type it would have had.
      */
     public static VillagerType forBiome(Holder<Biome> biome, VillagerType original) {
         BiomeVillagerType mapped = biome.getData(NeoForgeDataMaps.VILLAGER_TYPES);
         if (mapped != null && isWinter(mapped.type())) return mapped.type();
         if (isWinter(original)) return original;
         return cousin(original);
+    }
+
+    /**
+     * The type of a newborn (VillagerBreedMixin). Vanilla gives it the biome's type half of the time, so a village near
+     * another biome slowly changes its people; a child of winter parents takes the type of one of them instead.
+     */
+    public static VillagerType forChild(VillagerType own, VillagerType partner, RandomSource random, Supplier<VillagerType> biome) {
+        boolean a = isWinter(own), b = isWinter(partner);
+        if (a && b) return random.nextBoolean() ? own : partner;
+        if (a) return own;
+        if (b) return partner;
+        return biome.get();
     }
 
     /** Winter cousin of a vanilla type; other mods' types stay as they are. */

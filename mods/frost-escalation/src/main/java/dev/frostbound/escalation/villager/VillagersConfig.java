@@ -30,8 +30,8 @@ public final class VillagersConfig {
             "immersiveengineering:tesla_coil", "immersiveengineering:turret_gun", "immersiveengineering:turret_chem",
             "immersiveengineering:railgun", "immersiveengineering:component_iron", "immersiveengineering:component_steel",
             "immersiveengineering:light_engineering", "immersiveengineering:heavy_engineering", "immersiveengineering:sample_drill",
-            // AE2: fluix needs quartz from the Underfrost
-            "ae2:fluix_crystal", "ae2:fluix_block", "ae2:controller",
+            // AE2: fluix needs quartz from the Underfrost, the inscriber presses are found in meteorites
+            "ae2:fluix_crystal", "ae2:fluix_block", "ae2:controller", "#ae2:inscriber_presses", "megacells:accumulation_processor_press",
             // Ice and Fire: drops of creatures that live only in the Underfrost or not at all in the pack
             "iceandfire:dragonbone", "iceandfire:fire_dragon_flesh", "iceandfire:ice_dragon_flesh", "iceandfire:lightning_dragon_flesh",
             "iceandfire:sea_serpent_fang", "iceandfire:hydra_fang", "iceandfire:troll_tusk", "iceandfire:stymphalian_bird_feather",
