@@ -11,6 +11,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -62,7 +63,8 @@ public final class Insulation {
      */
     public static boolean blocks(BlockGetter level, BlockPos pos, BlockState state, Direction dir) {
         if (state.isAir()) return false;
-        if (state.is(LEAKY)) return true;
+        // an open fence gate is a hole; a closed one, a fence or bars let air through like a gap
+        if (state.is(LEAKY)) return !(state.hasProperty(BlockStateProperties.OPEN) && state.getValue(BlockStateProperties.OPEN));
         Byte known = COVER.get(state);
         if (known == null) {
             known = (byte) (0x80 | coverBits(state.getCollisionShape(level, pos)));

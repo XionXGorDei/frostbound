@@ -10,6 +10,12 @@
     "frostescalation:frost_crystal_cluster",
     "frostescalation:frozen_blaze",
     "frostescalation:cryo_frame",
-    "frostescalation:cryo_geyser"
+    "frostescalation:cryo_geyser",
+    "frostescalation:furnace_heart",
+    "frostescalation:furnace_firebrick",
+    "frostescalation:furnace_casing",
+    "frostescalation:furnace_grate",
+    "frostescalation:furnace_flue",
+    "frostescalation:furnace_part"
   ]
 }

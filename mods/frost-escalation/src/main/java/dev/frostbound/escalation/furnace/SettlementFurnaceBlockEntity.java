@@ -82,6 +82,7 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
     /** Client copy of the biggest leaks, for the particles, and whether there is a room at all. */
     private List<HeatRoom.Leak> clientLeaks = List.of();
     private boolean clientRoom;
+    private int clientMinY, clientMaxY;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -365,6 +366,11 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
         return clientLeaks;
     }
 
+    /** 0 at the floor of the room, 1 at its ceiling (client copy). */
+    public double relativeHeight(BlockPos cell) {
+        return (cell.getY() - clientMinY + 0.5) / (clientMaxY - clientMinY + 1.0);
+    }
+
     /** The whole formed machine, for the renderer's culling. */
     public AABB renderBox() {
         return new AABB(worldPosition).inflate(2.5, 0, 2.5).expandTowards(0, 5, 0).expandTowards(0, -1.5, 0);
@@ -406,6 +412,8 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
         tag.putDouble("Out", outC);
         tag.putBoolean("Snowy", snowy);
         tag.putBoolean("HasRoom", room.exists());
+        tag.putInt("MinY", room.minY());
+        tag.putInt("MaxY", room.maxY());
         List<HeatRoom.Leak> leaks = room.leaks();
         long[] cells = new long[leaks.size()];
         byte[] info = new byte[leaks.size()];
@@ -429,6 +437,8 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
         outC = tag.getDouble("Out");
         snowy = tag.getBoolean("Snowy");
         clientRoom = tag.getBoolean("HasRoom");
+        clientMinY = tag.getInt("MinY");
+        clientMaxY = tag.getInt("MaxY");
         long[] cells = tag.getLongArray("LeakCells");
         byte[] info = tag.getByteArray("LeakInfo");
         List<HeatRoom.Leak> leaks = new ArrayList<>(cells.length);

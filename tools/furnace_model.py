@@ -424,6 +424,8 @@ def main():
     repo = args[0] if args else os.path.dirname(HERE)
     furnace_art.write_textures(repo)
     models = write_models(repo)
+    import furnace_resources
+    furnace_resources.write(repo)
     if preview:
         import furnace_preview
         furnace_preview.render_all(repo, models, preview)

@@ -842,6 +842,108 @@ COMPONENTS = {
 }
 
 
+# ------------------------------------------------------------------ the window (textures/gui/settlement_furnace.png)
+# After the board "Окно печи": a brass frame, a dark panel, dark slots. Text, bars and the thermometer fill are drawn
+# by SettlementFurnaceScreen; this is the static part plus the three looks of the upgrade button below the window.
+
+GUI_W, GUI_H = 176, 206
+FLAME = ["......o.......", ".....oo.......", ".....oyo......", "....oyyo..o...", "...oyyyoo.o...", "...oyywyooo...",
+         "..oyywwyyoo...", "..oyywwwyyo...", ".ooyyywwyyoo..", ".oyyyywwyyyo..", ".oyyywwwwyyo..", "..oyyywwyyo...",
+         "...ooyyyyoo...", ".....oooo....."]
+GEAR = ["...aaa...", ".aaaaaaa.", ".aabbbaa.", "aab...baa", "aab...baa", "aab...baa", ".aabbbaa.", ".aaaaaaa.", "...aaa..."]
+CUBE = ["...xxx...", ".xx...xx.", "x..xxx..x", "x...x...x", "x...x...x", "x...x...x", "x...x...x", ".xx.x.xx.", "...xxx..."]
+WIND = [".........", "xxxxxx...", "......x..", "xxxxxxx..", ".........", "xxxx.....", "....xx...", "xxxxxx...", "........."]
+
+
+def hexc(h):
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float32)
+
+
+def gui():
+    c = Canvas(256, 256)
+    brass, brass_row, hi, sh, line = hexc("C9963F"), hexc("BE8C39"), hexc("F0CF7E"), hexc("7A5524"), hexc("3B2614")
+    panel, p_dark, p_light = hexc("2B2622"), hexc("15110F"), hexc("4E443B")
+    slot_fill, slot_dark, slot_light = hexc("1F1B18"), hexc("15110F"), hexc("57504A")
+    rng = np.random.default_rng(61)
+
+    def bevel(x0, y0, x1, y1, fill, light, dark, inset=False):
+        c.fill(x0, y0, x1, y1, fill)
+        tl, br = (dark, light) if inset else (light, dark)
+        c.fill(x0, y0, x1, y0, tl)
+        c.fill(x0, y0, x0, y1, tl)
+        c.fill(x0, y1, x1, y1, br)
+        c.fill(x1, y0, x1, y1, br)
+
+    def slot(x, y):
+        bevel(x, y, x + 17, y + 17, slot_fill, slot_light, slot_dark, inset=True)
+
+    def sprite(rows, colours, x, y):
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch in colours:
+                    c.px(x + i, y + j, colours[ch])
+
+    # brass frame with faint brushed rows and a dark outline
+    c.fill(0, 0, GUI_W - 1, GUI_H - 1, brass)
+    for y in range(2, GUI_H - 2, 3):
+        c.fill(2, y, GUI_W - 3, y, brass_row)
+    c.fill(0, 0, GUI_W - 1, 0, line)
+    c.fill(0, GUI_H - 1, GUI_W - 1, GUI_H - 1, line)
+    c.fill(0, 0, 0, GUI_H - 1, line)
+    c.fill(GUI_W - 1, 0, GUI_W - 1, GUI_H - 1, line)
+    c.fill(1, 1, GUI_W - 2, 1, hi)
+    c.fill(1, 1, 1, GUI_H - 2, hi)
+    c.fill(1, GUI_H - 2, GUI_W - 2, GUI_H - 2, sh)
+    c.fill(GUI_W - 2, 1, GUI_W - 2, GUI_H - 2, sh)
+    for (x, y) in ((3, 3), (GUI_W - 5, 3), (3, GUI_H - 5), (GUI_W - 5, GUI_H - 5), (3, 110), (GUI_W - 5, 110)):
+        c.px(x, y, hi)
+        c.px(x + 1, y, brass)
+        c.px(x, y + 1, sh)
+        c.px(x + 1, y + 1, line)
+    sprite(GEAR, {"a": hexc("7A5524"), "b": hexc("5C3E1A")}, 134, 4)
+
+    # dark panel of the machine
+    bevel(6, 16, 169, 109, panel, p_light, p_dark, inset=True)
+    noise = rng.random((92, 162))
+    for j in range(92):
+        for i in range(162):
+            if noise[j, i] < 0.08:
+                c.px(7 + i, 17 + j, panel * 0.92)
+            elif noise[j, i] > 0.95:
+                c.px(7 + i, 17 + j, panel * 1.08)
+    sprite(FLAME, {"o": hexc("C9461C"), "y": hexc("F59A3A"), "w": hexc("FFE08A")}, 10, 20)
+    for k in range(3):
+        slot(8, 37 + k * 18)
+    c.fill(28, 37, 31, 90, p_dark)
+    c.fill(40, 59, 141, 59, hexc("3D352E"))
+    sprite(CUBE, {"x": hexc("8FD0F2")}, 40, 62)
+    c.fill(40, 73, 141, 75, p_dark)
+    sprite(WIND, {"x": hexc("F59A3A")}, 40, 78)
+    # thermometer: a dark tube in brass, ticks every 10 degrees, the cold zone in blue, the target in bright brass
+    c.fill(150, 20, 159, 105, sh)
+    c.fill(151, 21, 158, 104, p_dark)
+    for t in range(-30, 41, 10):
+        y = int(round(105 - (t + 30) / 70 * 84))
+        c.fill(147, y, 148, y, hexc("A89A88"))
+    c.fill(146, 57, 146, 104, hexc("7FC4F0"))
+    c.fill(161, 44, 163, 46, hi)
+    c.px(161, 45, line)
+
+    # player inventory
+    for row in range(3):
+        for col in range(9):
+            slot(7 + col * 18, 123 + row * 18)
+    for col in range(9):
+        slot(7 + col * 18, 181)
+
+    # the upgrade button: normal, hovered, disabled
+    for y0, fill, light, dark in ((208, "D9B26A", "F6DE9C", "8A6326"), (221, "E8C77E", "FFF0B8", "9A7230"),
+                                  (234, "8A7A5E", "A89878", "5E5040")):
+        c.fill(0, y0, 101, y0 + 12, line)
+        bevel(1, y0 + 1, 100, y0 + 11, hexc(fill), hexc(light), hexc(dark))
+    return c
+
+
 def atlas(tier):
     t = Tier(tier)
     img = np.zeros((ATLAS_SIZE, ATLAS_SIZE, 4), dtype=np.float32)
@@ -861,6 +963,10 @@ def write_textures(repo):
         im = atlas(tier)
         im.save(os.path.join(out, f"t{tier}.png"))
         images[tier] = im
+    gui_dir = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
+    os.makedirs(gui_dir, exist_ok=True)
+    g = gui()
+    Image.fromarray(np.clip(g.a, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(gui_dir, "settlement_furnace.png"))
     t1 = Tier(1)
     for name, fn in COMPONENTS.items():
         c = fn(t1)

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "frostescalation:block/furnace_casing_top",
+    "side": "frostescalation:block/furnace_grate"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "kind=firebrick": {
+      "model": "frostescalation:block/furnace_part_firebrick"
+    },
+    "kind=casing": {
+      "model": "frostescalation:block/furnace_part_casing"
+    },
+    "kind=grate": {
+      "model": "frostescalation:block/furnace_part_grate"
+    },
+    "kind=flue": {
+      "model": "frostescalation:block/furnace_part_flue"
+    }
+  }
+}
