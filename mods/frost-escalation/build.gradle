@@ -28,6 +28,16 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    // Modrinth's maven, only for mods we compile against (the same files the pack downloads).
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter { includeGroup "maven.modrinth" }
+    }
 }
 
 base {
@@ -125,6 +135,10 @@ configurations {
 }
 
 dependencies {
+    // Cold Sweat 2.4.5 (version id LTu4f6QB, the jar of pack/mods/cold-sweat.pw.toml): its temperature API for the
+    // settlement furnace. Compile only: the mod runs without it, furnace.compat.ColdSweatCompat loads when it is there.
+    compileOnly "maven.modrinth:cold-sweat:LTu4f6QB"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
