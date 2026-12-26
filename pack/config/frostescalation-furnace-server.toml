@@ -35,6 +35,15 @@
 	# Default: 40
 	# Range: 10 ~ 1200
 	scanInterval = 40
+	#Degrees Celsius the burning body adds right at the casing, per tier, room or no room (needs
+	#Cold Sweat). Scales with the fire and fades to nothing at radiantRadius: in hard frost it only helps.
+	radiantCelsius = [35.0, 45.0, 55.0]
+	#Blocks from the casing where the body's heat is gone, per tier
+	radiantRadius = [5.0, 6.0, 8.0]
+	#The body's heat alone never warms a player above this, in Celsius
+	# Default: 25.0
+	# Range: 0.0 ~ 100.0
+	radiantCapCelsius = 25.0
 
 [insulation]
 	#Heat lost through one face of the room per degree of difference. Walls several blocks thick add up

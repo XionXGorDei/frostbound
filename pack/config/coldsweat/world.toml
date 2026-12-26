@@ -169,7 +169,6 @@
 	# • *tempLimit: The maximum world temperature at which this block temp will have any effect.
 	#   (Represents the minimum temp if the block temp is negative)
 	"Block Temperatures" = [
-	    ["frostescalation:furnace_heart", 30, 5, "f", 40, "lit=true", "", 70],
 	    ["cold_sweat:boiler", 15, 7, "f", 36, "lit=true", "", 212],
 	    ["cold_sweat:icebox", -15, 7, "f", 36, "frosted=true", "", 32],
 	    ["minecraft:lava", 30, 7, "f", 200, "", "", 1000, true],

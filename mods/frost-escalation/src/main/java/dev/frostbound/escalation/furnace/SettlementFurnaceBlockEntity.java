@@ -46,7 +46,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * is colder than the target, then only as much as leaks out. Fuel burns in proportion to P.
  */
 public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuProvider {
-    public static final int DATA_COUNT = 16;
+    public static final int DATA_COUNT = 18;
     public static final int NO_ROOM = Short.MIN_VALUE;
     static final int FLAG_ROOM = 1, FLAG_NO_DRAFT = 2, FLAG_CAPPED = 4, FLAG_LIT = 8;
 
@@ -70,6 +70,8 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
     private double roomC = Double.NaN;
     private double outC;
     private double power;
+    /** Heat the room loses at the target temperature, as percent of the tier's full power: all of it, and through gaps. */
+    private int loss, lossGaps;
     private double trendFrom = Double.NaN;
     private int trend;
     private HeatRoom room = HeatRoom.NONE;
@@ -105,6 +107,8 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
                 case 13 -> room.kinds()[Insulation.Kind.POOR.ordinal()];
                 case 14 -> trend;
                 case 15 -> FurnaceConfig.tierValue(FurnaceConfig.REACH, tier);
+                case 16 -> loss;
+                case 17 -> lossGaps;
                 default -> 0;
             };
         }
@@ -135,6 +139,8 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
     private void tickServer(ServerLevel level, BlockState state) {
         if (!state.getValue(FurnaceHeartBlock.FORMED)) {
             if (state.getValue(FurnaceHeartBlock.LIT)) level.setBlock(worldPosition, state.setValue(FurnaceHeartBlock.LIT, false), Block.UPDATE_ALL);
+            // taken apart: neither the room nor the body warms anybody any more
+            forget();
             return;
         }
         ticks++;
@@ -187,6 +193,9 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
             if (Double.isNaN(roomC)) roomC = outC;
             double ua = room.ua(FurnaceWeather.openingFactors(level));
             double target = FurnaceConfig.TARGET.get();
+            double atTarget = Math.max(0, target - outC) * 100 / Math.max(1, pMax);
+            loss = (int) Math.min(999, Math.round(ua * atTarget));
+            lossGaps = (int) Math.min(999, Math.round(Math.max(0, ua - room.walls()) * atTarget));
             double needed = ua * (roomC - outC);
             p = roomC < target ? available : Math.min(available, Math.max(0, needed));
             double cap = Math.max(1, room.capacity());
@@ -200,6 +209,7 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
             // under the open sky the heat goes into the street
             roomC = outC;
             p = available;
+            loss = lossGaps = 0;
         }
         power = pMax > 0 ? p / pMax : 0;
         if (lit) {
@@ -227,6 +237,9 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
             level.setBlock(worldPosition, state.setValue(FurnaceHeartBlock.LIT, lit), Block.UPDATE_ALL);
         }
         FurnaceRooms.put(level, worldPosition, room, roomC);
+        AABB body = new AABB(FurnacePattern.centre(worldPosition, facing)).inflate(1);
+        FurnaceRooms.heat(level, worldPosition, body, FurnaceConfig.tierDouble(FurnaceConfig.RADIANT, tier) * core,
+                FurnaceConfig.tierDouble(FurnaceConfig.RADIANT_RADIUS, tier));
         setChanged();
         if (changed || Double.isNaN(syncedRoomC) || Math.abs(roomC - syncedRoomC) > 0.5) sync(level, getBlockState());
     }
@@ -304,7 +317,7 @@ public class SettlementFurnaceBlockEntity extends BlockEntity implements MenuPro
         }
     }
 
-    /** The heart is gone: its room no longer warms anybody. */
+    /** The heart is gone: its room and body no longer warm anybody. */
     void forget() {
         if (level != null) FurnaceRooms.remove(level, worldPosition);
     }

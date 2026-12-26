@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Locale;
 
 import dev.frostbound.escalation.FrostEscalation;
-import dev.frostbound.escalation.furnace.FurnaceConfig;
 import dev.frostbound.escalation.furnace.SettlementFurnaceBlockEntity;
 import dev.frostbound.escalation.furnace.SettlementFurnaceMenu;
 import dev.frostbound.escalation.furnace.UpgradeCost;
@@ -21,17 +20,18 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * The furnace window, after the board "Окно печи": a brass frame with a dark panel. Left: the fuel and the heat of the
- * firebox. Middle: the air of the room big, the outside below, the air volume and the leaks. Right: a thermometer with
- * the cold zone and the target. Under them the upgrade button. Every number has a tooltip.
+ * The furnace window: a brass frame with a dark panel, almost no words. Left: the fuel and the heat of the firebox.
+ * Middle: the air of the room big with a trend arrow, a red word only when something is wrong, then two bars: the air
+ * against the tier's limit and the heat lost against the tier's power (the gaps part first). Right: a thermometer.
+ * Under them the upgrade button. The numbers are in short tooltips.
  */
 public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementFurnaceMenu> {
     private static final ResourceLocation TEXTURE = FrostEscalation.id("textures/gui/settlement_furnace.png");
-    private static final int TEXT = 0xF2E6CF, DIM = 0xA89A88, ORANGE = 0xF59A3A, RED = 0xF07A62, BLUE = 0x8FD0F2, BRASS_DARK = 0x3B2614;
+    private static final int TEXT = 0xF2E6CF, ORANGE = 0xF59A3A, RED = 0xF07A62, BLUE = 0x8FD0F2, BRASS_DARK = 0x3B2614;
     // positions inside the window
     private static final int HEAT_X = 28, HEAT_Y = 37, HEAT_H = 54;
-    private static final int TEMP_X = 40, TEMP_Y = 19;
-    private static final int BAR_X = 40, BAR_Y = 73, BAR_W = 102;
+    private static final int TEMP_X = 40, TEMP_Y = 25;
+    private static final int BAR_X = 52, BAR_W = 92, AIR_Y = 64, LOSS_Y = 79;
     private static final int BTN_X = 40, BTN_Y = 92, BTN_W = 102, BTN_H = 13;
     private static final int THERMO_X = 151, THERMO_TOP = 21, THERMO_BOTTOM = 105;
     private static final double THERMO_MIN = -30, THERMO_MAX = 40;
@@ -78,10 +78,20 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
             g.fill(x + HEAT_X, y + HEAT_Y + HEAT_H - heat, x + HEAT_X + 4, y + HEAT_Y + HEAT_H, 0xFFF59A3A);
             g.fill(x + HEAT_X, y + HEAT_Y + HEAT_H - heat, x + HEAT_X + 4, y + HEAT_Y + HEAT_H - heat + 1, 0xFFFFE08A);
         }
-        // air volume of the room against the limit of the tier
-        int cap = Math.max(1, data(3));
-        int fill = Math.min(BAR_W, Math.round(BAR_W * data(2) / (float) cap));
-        if (fill > 0) g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + fill, y + BAR_Y + 3, flag(4) ? 0xFFE0533D : 0xFF8FD0F2);
+        if (hasRoom()) {
+            // air of the room against the limit of the tier, red when the room is bigger
+            int fill = Math.min(BAR_W, Math.round(BAR_W * data(2) / (float) Math.max(1, data(3))));
+            if (fill > 0) g.fill(x + BAR_X, y + AIR_Y, x + BAR_X + fill, y + AIR_Y + 4, flag(4) ? 0xFFE0533D : 0xFF8FD0F2);
+            // heat lost at the target against the power of the tier: through gaps (red) and walls (brass)
+            int all = Math.min(BAR_W, Math.round(BAR_W * data(16) / 100f));
+            int gaps = Math.min(all, Math.round(BAR_W * data(17) / 100f));
+            if (all > 0) g.fill(x + BAR_X, y + LOSS_Y, x + BAR_X + all, y + LOSS_Y + 4, 0xFFC9963F);
+            if (gaps > 0) g.fill(x + BAR_X, y + LOSS_Y, x + BAR_X + gaps, y + LOSS_Y + 4, 0xFFE0533D);
+            // more than the furnace can give: the end of the bar blinks
+            if (data(16) > 100 && (System.currentTimeMillis() / 400) % 2 == 0) {
+                g.fill(x + BAR_X + BAR_W - 3, y + LOSS_Y - 1, x + BAR_X + BAR_W, y + LOSS_Y + 5, 0xFFFF3B2A);
+            }
+        }
         // thermometer: the room, or the outside when there is no room
         double c = (hasRoom() ? data(0) : data(1)) / 10.0;
         int top = thermoY(c);
@@ -107,54 +117,25 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
         g.drawCenteredString(font, "T" + tier(), 157, 5, 0xF0CF7E);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, BRASS_DARK, false);
 
-        // the air of the room, big
+        // the air of the room, big, and which way it goes
         String big = hasRoom() ? signed(data(0) / 10.0) : "—";
         g.pose().pushPose();
         g.pose().translate(TEMP_X, TEMP_Y, 0);
         g.pose().scale(2f, 2f, 1f);
         g.drawString(font, big, 0, 0, hasRoom() && data(0) >= 100 ? TEXT : BLUE, false);
         g.pose().popPose();
-
-        // state line: the fire and the room
-        Component state;
-        int stateColour;
-        if (flag(2)) {
-            state = Component.translatable("gui.frostescalation.furnace.no_draft");
-            stateColour = RED;
-        } else if (!hasRoom()) {
-            state = Component.translatable("gui.frostescalation.furnace.no_room");
-            stateColour = RED;
-        } else if (data(14) > 0) {
-            state = Component.literal("▲ ").append(Component.translatable("gui.frostescalation.furnace.warming"));
-            stateColour = ORANGE;
-        } else if (data(14) < 0) {
-            state = Component.literal("▼ ").append(Component.translatable("gui.frostescalation.furnace.cooling"));
-            stateColour = RED;
-        } else if (flag(8) && data(6) >= 99 && data(0) / 10.0 < target() - 0.5) {
-            // full fire and still below the target: the walls lose more than the tier gives
-            state = Component.translatable("gui.frostescalation.furnace.too_weak");
-            stateColour = ORANGE;
-        } else {
-            state = Component.translatable(flag(8) ? "gui.frostescalation.furnace.holding" : "gui.frostescalation.furnace.out");
-            stateColour = flag(8) ? TEXT : DIM;
+        if (hasRoom() && data(14) != 0) {
+            g.drawString(font, data(14) > 0 ? "▲" : "▼", TEMP_X + font.width(big) * 2 + 4, TEMP_Y + 4,
+                    data(14) > 0 ? ORANGE : BLUE, false);
         }
-        g.drawString(font, state, TEMP_X, 38, stateColour, false);
-        Component outside = hasRoom()
-                ? Component.translatable("gui.frostescalation.furnace.outside", signed(data(1) / 10.0))
-                : Component.translatable("gui.frostescalation.furnace.heat_lost");
-        g.drawString(font, outside, TEMP_X, 48, DIM, false);
 
-        // air volume and leaks
-        g.drawString(font, Component.translatable("gui.frostescalation.furnace.air", data(2), data(3)), 52, 62, flag(4) ? RED : TEXT, false);
-        int leaks = data(4);
-        Component leakLine = leaks > 0
-                ? Component.translatable("gui.frostescalation.furnace.leaks", leaks)
-                : Component.translatable("gui.frostescalation.furnace.no_leaks");
-        g.drawString(font, leakLine, 52, 79, leaks > 0 ? ORANGE : DIM, false);
+        // a word only when something is wrong
+        Component warning = flag(2) ? Component.translatable("gui.frostescalation.furnace.no_draft")
+                : !hasRoom() ? Component.translatable("gui.frostescalation.furnace.no_room") : null;
+        if (warning != null) g.drawString(font, warning, TEMP_X, 45, RED, false);
 
         // upgrade button label
-        Component label = tier() >= 3 ? Component.translatable("gui.frostescalation.furnace.max_tier")
-                : Component.translatable("gui.frostescalation.furnace.upgrade", tier() + 1);
+        Component label = Component.translatable(tier() >= 3 ? "gui.frostescalation.furnace.max_tier" : "gui.frostescalation.furnace.upgrade");
         g.drawString(font, label, BTN_X + (BTN_W - font.width(label)) / 2, BTN_Y + 3, tier() >= 3 ? 0x6E5A3E : BRASS_DARK, false);
     }
 
@@ -168,14 +149,6 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private static double target() {
-        try {
-            return FurnaceConfig.TARGET.get();
-        } catch (IllegalStateException e) {
-            return 20.0;
-        }
-    }
-
     private static boolean inside(int x, int y, int rx, int ry, int w, int h) {
         return x >= rx && x < rx + w && y >= ry && y < ry + h;
     }
@@ -187,50 +160,32 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
 
     private void tooltips(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
         List<Component> lines = new ArrayList<>();
-        if (inside(x, y, TEMP_X, TEMP_Y, 100, 38)) {
-            if (hasRoom()) {
-                lines.add(Component.translatable("gui.frostescalation.furnace.tip.room", fmt(data(0) / 10.0)).withStyle(ChatFormatting.WHITE));
-            } else {
-                lines.add(Component.translatable("gui.frostescalation.furnace.tip.no_room").withStyle(ChatFormatting.WHITE));
-            }
+        if (inside(x, y, TEMP_X, TEMP_Y - 2, 100, 32)) {
+            lines.add((hasRoom() ? Component.translatable("gui.frostescalation.furnace.tip.room", fmt(data(0) / 10.0))
+                    : Component.translatable("gui.frostescalation.furnace.tip.no_room")).withStyle(ChatFormatting.WHITE));
             lines.add(Component.translatable("gui.frostescalation.furnace.tip.outside", fmt(data(1) / 10.0)).withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.power", data(6)).withStyle(ChatFormatting.GRAY));
             if (flag(2)) lines.add(Component.translatable("gui.frostescalation.furnace.tip.no_draft").withStyle(ChatFormatting.RED));
         } else if (inside(x, y, 8, 20, 26, 72)) {
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.heat", data(5)).withStyle(ChatFormatting.WHITE));
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.fuel", data(9)).withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.fuel_hint").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (inside(x, y, 40, 61, 104, 16)) {
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.air", data(2), data(3), data(15)).withStyle(ChatFormatting.WHITE));
+            lines.add(Component.translatable("gui.frostescalation.furnace.tip.fire", data(5), data(9)).withStyle(ChatFormatting.WHITE));
+        } else if (hasRoom() && inside(x, y, TEMP_X, AIR_Y - 4, 104, 12)) {
+            lines.add(Component.translatable("gui.frostescalation.furnace.tip.air", data(2), data(3)).withStyle(ChatFormatting.WHITE));
             if (flag(4)) lines.add(Component.translatable("gui.frostescalation.furnace.tip.capped").withStyle(ChatFormatting.RED));
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.air_hint").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (inside(x, y, 40, 77, 104, 12)) {
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.leaks").withStyle(ChatFormatting.WHITE));
-            addLeak(lines, data(10), "open", ChatFormatting.RED);
-            addLeak(lines, data(11), "gaps", ChatFormatting.GOLD);
-            addLeak(lines, data(12), "thin", ChatFormatting.YELLOW);
-            addLeak(lines, data(13), "glass", ChatFormatting.AQUA);
-            if (data(4) == 0) lines.add(Component.translatable("gui.frostescalation.furnace.tip.sealed").withStyle(ChatFormatting.GRAY));
+        } else if (hasRoom() && inside(x, y, TEMP_X, LOSS_Y - 4, 104, 12)) {
+            lines.add(Component.translatable("gui.frostescalation.furnace.tip.loss", data(16))
+                    .withStyle(data(16) > 100 ? ChatFormatting.RED : ChatFormatting.WHITE));
+            int gaps = data(10) + data(11);
+            if (gaps > 0) lines.add(Component.translatable("gui.frostescalation.furnace.tip.gaps", gaps).withStyle(ChatFormatting.GOLD));
         } else if (inside(x, y, 146, 18, 20, 90)) {
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.thermometer").withStyle(ChatFormatting.WHITE));
-            lines.add(Component.translatable("gui.frostescalation.furnace.tip.thermometer_hint").withStyle(ChatFormatting.GRAY));
-        } else if (inside(x, y, BTN_X, BTN_Y, BTN_W, BTN_H)) {
-            if (tier() >= 3) {
-                lines.add(Component.translatable("gui.frostescalation.furnace.tip.max_tier").withStyle(ChatFormatting.GRAY));
-            } else {
-                lines.add(Component.translatable("gui.frostescalation.furnace.tip.upgrade", tier() + 1).withStyle(ChatFormatting.WHITE));
-                for (UpgradeCost cost : UpgradeCost.forTier(tier())) {
-                    boolean enough = minecraft.player.isCreative() || cost.available(minecraft.player) >= cost.count();
-                    MutableComponent line = Component.literal(cost.count() + " × ").append(cost.name());
-                    lines.add(line.withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.RED));
-                }
+            lines.add(Component.translatable("gui.frostescalation.furnace.tip.thermometer").withStyle(ChatFormatting.GRAY));
+        } else if (tier() < 3 && inside(x, y, BTN_X, BTN_Y, BTN_W, BTN_H)) {
+            lines.add(Component.translatable("gui.frostescalation.furnace.tip.upgrade", tier() + 1).withStyle(ChatFormatting.WHITE));
+            for (UpgradeCost cost : UpgradeCost.forTier(tier())) {
+                boolean enough = minecraft.player.isCreative() || cost.available(minecraft.player) >= cost.count();
+                MutableComponent line = Component.literal(cost.count() + " × ").append(cost.name());
+                lines.add(line.withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
         }
         if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mouseX, mouseY);
-    }
-
-    private static void addLeak(List<Component> lines, int count, String key, ChatFormatting colour) {
-        if (count > 0) lines.add(Component.translatable("gui.frostescalation.furnace.tip.leak_" + key, count).withStyle(colour));
     }
 
     private static String fmt(double c) {

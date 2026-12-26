@@ -915,10 +915,14 @@ def gui():
     for k in range(3):
         slot(8, 37 + k * 18)
     c.fill(28, 37, 31, 90, p_dark)
-    c.fill(40, 59, 141, 59, hexc("3D352E"))
-    sprite(CUBE, {"x": hexc("8FD0F2")}, 40, 62)
-    c.fill(40, 73, 141, 75, p_dark)
-    sprite(WIND, {"x": hexc("F59A3A")}, 40, 78)
+    # two bars beside their icons: the air against the tier's limit, the heat lost against the power
+    c.fill(40, 56, 143, 56, hexc("3D352E"))
+    sprite(CUBE, {"x": hexc("8FD0F2")}, 40, 61)
+    c.fill(51, 63, 144, 68, hexc("3D352E"))
+    c.fill(52, 64, 143, 67, p_dark)
+    sprite(WIND, {"x": hexc("C9B9A0")}, 40, 76)
+    c.fill(51, 78, 144, 83, hexc("3D352E"))
+    c.fill(52, 79, 143, 82, p_dark)
     # thermometer: a dark tube in brass, ticks every 10 degrees, the cold zone in blue, the target in bright brass
     c.fill(150, 20, 159, 105, sh)
     c.fill(151, 21, 158, 104, p_dark)
