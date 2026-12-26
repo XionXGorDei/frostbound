@@ -15,6 +15,7 @@ import dev.frostbound.escalation.net.SyncPayload;
 import dev.frostbound.escalation.particle.ModParticles;
 import dev.frostbound.escalation.ruin.ModLoot;
 import dev.frostbound.escalation.ruin.ModStructures;
+import dev.frostbound.escalation.ruin.OldMaps;
 import dev.frostbound.escalation.ruin.Ruins;
 import dev.frostbound.escalation.siege.FrostNight;
 import dev.frostbound.escalation.skill.SkillAbilities;
@@ -63,6 +64,7 @@ public final class FrostEscalation {
         NeoForge.EVENT_BUS.register(FrostNight.class);
         NeoForge.EVENT_BUS.register(SkillAbilities.class);
         NeoForge.EVENT_BUS.register(Ruins.class);
+        NeoForge.EVENT_BUS.register(OldMaps.class);
 
         if (FMLEnvironment.dist.isClient()) {
             dev.frostbound.escalation.client.ClientSetup.init(modBus, container);

@@ -74,6 +74,7 @@
   "item.frostescalation.crowbar": "Crowbar",
   "item.frostescalation.crowbar.prying": "Prying the safe open %s",
   "item.frostescalation.old_map": "Old Map",
+  "item.frostescalation.old_map.unread": "The ink is still coming through…",
   "item.frostescalation.boiler_map": "Map to a Boiler House",
   "block.frostescalation.rusty_casing": "Rusty Casing",
   "block.frostescalation.broken_plating": "Torn Plating",

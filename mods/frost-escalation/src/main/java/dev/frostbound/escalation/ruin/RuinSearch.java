@@ -2,9 +2,16 @@ package dev.frostbound.escalation.ruin;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 
 import dev.frostbound.escalation.mixin.StructureCheckAccessor;
 import dev.frostbound.escalation.mixin.StructureManagerAccessor;
@@ -37,24 +44,71 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
- * The ruin search of /frost ruins locate and tp, split so the server thread is never held for long. Ring by ring, a
+ * The ruin search of /frost ruins locate, tp and old maps, split so the server thread is never held for long. Ring by ring, a
  * worker thread works out from the generator alone which wanted ruins could start in each grid cell, and for a cell where
  * one could, which ruin the generator's own weighted pick puts there. The server thread then puts each cell to the
  * vanilla structure check, a few milliseconds per turn: a chunk that was generated answers from memory or from disk, the
- * others take the worker's answer. Same hits as {@link RuinLocator#find} (the nearest of the first ring that has one),
- * and no chunk gets generated for it.
+ * others take the worker's answer. The hit is the nearest of the first ring that has one, and no chunk gets generated.
+ * <p>
+ * For a map it passes over ruins a player has found, ruins another map points to (RuinData, or a vanilla reference left
+ * by maps from before) and reserves its hit for this map in RuinData: generating the chunk just to count a reference
+ * there is what made old maps stall the server.
  */
 public final class RuinSearch {
     /** How long the server thread may spend on the search before it lets the tick go on. */
     private static final long TURN_NANOS = 5_000_000L;
     /** Per target in a cell: its distance band or density roll rules it out, its site check fails, or it fits. */
     private static final byte RULED_OUT = 0, NO = 1, FITS = 2;
+    private static final Map<ServerLevel, Cache> CACHES = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Site checks and picks per chunk, kept while the level lives: they depend on nothing but the seed and the generator,
+     * so a second map from the same chest or a second locate does not run them again.
+     */
+    private static final class Cache {
+        private static final int MAX = 200_000;
+        private final Map<Structure, Map<Long, Boolean>> fits = new ConcurrentHashMap<>();
+        private final Map<Long, Optional<StructureStart>> picks = new ConcurrentHashMap<>();
+        private final AtomicInteger size = new AtomicInteger();
+
+        boolean fits(Structure structure, ChunkPos chunk, Supplier<Boolean> check) {
+            Map<Long, Boolean> known = fits.computeIfAbsent(structure, s -> new ConcurrentHashMap<>());
+            Boolean fit = known.get(chunk.toLong());
+            if (fit == null) {
+                fit = check.get();
+                grow();
+                known.put(chunk.toLong(), fit);
+            }
+            return fit;
+        }
+
+        StructureStart pick(ChunkPos chunk, Supplier<StructureStart> pick) {
+            Optional<StructureStart> start = picks.get(chunk.toLong());
+            if (start == null) {
+                start = Optional.ofNullable(pick.get());
+                grow();
+                picks.put(chunk.toLong(), start);
+            }
+            return start.orElse(null);
+        }
+
+        /** A rough cap, so a server that runs for weeks does not keep every cell it ever looked at. */
+        private void grow() {
+            if (size.incrementAndGet() > MAX) {
+                fits.clear();
+                picks.clear();
+                size.set(0);
+            }
+        }
+    }
 
     private final ServerLevel level;
     private final MinecraftServer server;
     private final List<Holder<Structure>> targets;
     private final BlockPos from;
     private final int maxRings;
+    /** The old map this search is for, or null for the commands. */
+    private final UUID map;
     private final ChunkGeneratorStructureState state;
     private final RandomSpreadStructurePlacement placement;
     private final StructureSet set;
@@ -64,6 +118,7 @@ public final class RuinSearch {
     private final RandomState randomState;
     private final StructureTemplateManager templates;
     private final LevelHeightAccessor height;
+    private final Cache cache;
     private final CompletableFuture<RuinLocator.Hit> result = new CompletableFuture<>();
     private volatile boolean finished;
     // The server thread's side.
@@ -77,13 +132,14 @@ public final class RuinSearch {
 
     private record Ring(int index, List<Cell> cells) {}
 
-    private RuinSearch(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings,
+    private RuinSearch(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings, UUID map,
                        RandomSpreadStructurePlacement placement, StructureSet set) {
         this.level = level;
         this.server = level.getServer();
         this.targets = targets.stream().toList();
         this.from = from;
         this.maxRings = maxRings;
+        this.map = map;
         this.state = level.getChunkSource().getGeneratorState();
         this.placement = placement;
         this.set = set;
@@ -94,6 +150,7 @@ public final class RuinSearch {
         this.templates = level.getStructureManager();
         // The ruins get a bare height range instead of the level, as they do from a chunk during world generation.
         this.height = LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight());
+        this.cache = CACHES.computeIfAbsent(level, l -> new Cache());
     }
 
     /**
@@ -101,11 +158,22 @@ public final class RuinSearch {
      * within maxRings rings of grid cells. It is cancelled (on any thread) when the server stops first.
      */
     public static CompletableFuture<RuinLocator.Hit> find(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings) {
+        return start(level, targets, from, maxRings, null);
+    }
+
+    /** The same for an old map: only a free ruin counts, and the hit is reserved for this map before the future completes. */
+    public static CompletableFuture<RuinLocator.Hit> findForMap(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings,
+                                                                UUID map) {
+        return start(level, targets, from, maxRings, map);
+    }
+
+    private static CompletableFuture<RuinLocator.Hit> start(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings,
+                                                            UUID map) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
         RandomSpreadStructurePlacement placement = RuinLocator.placement(state, targets);
         StructureSet set = placement == null ? null : setOf(state, placement, targets);
         if (set == null) return CompletableFuture.completedFuture(null);
-        RuinSearch search = new RuinSearch(level, targets, from, maxRings, placement, set);
+        RuinSearch search = new RuinSearch(level, targets, from, maxRings, map, placement, set);
         CompletableFuture.runAsync(search::plan, Util.backgroundExecutor());
         return search.result;
     }
@@ -156,11 +224,11 @@ public final class RuinSearch {
                     if (!RuinTiers.inBand(ruin.tier(), chunk.getMiddleBlockX(), chunk.getMiddleBlockZ()) || !ruin.passesDensity(seed, chunk)) continue;
                     if (fits == null) fits = new byte[targets.size()];
                     // What StructureCheck would work out on the server thread for a chunk that was never generated.
-                    boolean fit = ruin.findValidGenerationPoint(context(ruin, chunk)).isPresent();
+                    boolean fit = cache.fits(ruin, chunk, () -> ruin.findValidGenerationPoint(context(ruin, chunk)).isPresent());
                     fits[i] = fit ? FITS : NO;
                     any |= fit;
                 }
-                if (fits != null) cells.add(new Cell(chunk, fits, any ? pick(chunk) : null));
+                if (fits != null) cells.add(new Cell(chunk, fits, any ? cache.pick(chunk, () -> pick(chunk)) : null));
             }
         }
         return new Ring(ring, cells);
@@ -245,6 +313,11 @@ public final class RuinSearch {
                 nextCell = 0;
                 if (best != null || ring.index() == maxRings) {
                     finished = true;
+                    if (best != null && map != null) {
+                        RuinData data = RuinData.get(level);
+                        data.entry(best.start().getChunkPos().toLong()).map = map;
+                        data.setDirty();
+                    }
                     result.complete(best);
                     return;
                 }
@@ -256,7 +329,7 @@ public final class RuinSearch {
     }
 
     /**
-     * A wanted ruin that starts in this cell's chunk, as RuinLocator.check finds it, except that a chunk which was never
+     * A wanted ruin that starts in this cell's chunk. A chunk that exists answers from memory or disk; one that was never
      * generated is not generated now: the vanilla check gets the worker's site check instead of running its own, and the
      * start is the one the generator's pick will put there.
      */
@@ -271,7 +344,7 @@ public final class RuinSearch {
             Structure ruin = holder.value();
             // Only read when the chunk is neither in memory nor on disk, and the same answer the check would compute.
             siteChecks.computeIfAbsent(ruin, s -> new Long2BooleanOpenHashMap()).put(cell.chunk().toLong(), fit == FITS);
-            StructureCheckResult result = manager.checkStructurePresence(cell.chunk(), ruin, placement, false);
+            StructureCheckResult result = manager.checkStructurePresence(cell.chunk(), ruin, placement, map != null);
             if (result == StructureCheckResult.START_NOT_PRESENT) continue;
             StructureStart start;
             if (result == StructureCheckResult.CHUNK_LOAD_NEEDED && fit == FITS) {
@@ -281,8 +354,15 @@ public final class RuinSearch {
                 ChunkAccess access = level.getChunk(cell.chunk().x, cell.chunk().z, ChunkStatus.STRUCTURE_STARTS);
                 start = manager.getStartForStructure(SectionPos.bottomOf(access), ruin, access);
             }
-            if (start != null && start.isValid()) return new RuinLocator.Hit(start, holder);
+            if (start != null && start.isValid() && (map == null || free(start))) return new RuinLocator.Hit(start, holder);
         }
         return null;
+    }
+
+    /** For a map: nobody has found the ruin yet and no other map points to it. */
+    private boolean free(StructureStart start) {
+        if (!start.canBeReferenced()) return false;
+        RuinData.Entry entry = RuinData.get(level).peek(start.getChunkPos().toLong());
+        return entry == null || entry.found.isEmpty() && (entry.map == null || entry.map.equals(map));
     }
 }

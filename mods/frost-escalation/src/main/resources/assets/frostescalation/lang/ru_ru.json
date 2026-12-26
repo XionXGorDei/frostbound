@@ -74,6 +74,7 @@
   "item.frostescalation.crowbar": "Лом",
   "item.frostescalation.crowbar.prying": "Вскрываем сейф %s",
   "item.frostescalation.old_map": "Старая карта",
+  "item.frostescalation.old_map.unread": "Чернила ещё проступают…",
   "item.frostescalation.boiler_map": "Карта к котельной",
   "block.frostescalation.rusty_casing": "Ржавая обшивка",
   "block.frostescalation.broken_plating": "Рваная обшивка",
