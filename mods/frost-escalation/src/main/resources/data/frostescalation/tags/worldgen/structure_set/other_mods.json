@@ -19,6 +19,34 @@
     {
       "id": "mowziesmobs:frostmaw_spawns",
       "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:firewell",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:mound_of_hounds",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_forest",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_plain",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_taiga",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:observation_tower_forest",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:observation_tower_plains",
+      "required": false
     }
   ]
 }

@@ -119,7 +119,9 @@ def worldgen():
         dump(f"{DATA}/tags/worldgen/structure_set/{name}_keep_away_from.json", {"values": sets})
     dump(f"{DATA}/tags/worldgen/structure_set/other_mods.json", {"values": [{"id": s, "required": False} for s in (
         "cataclysm:frosted_prison", "cataclysm:cursed_pyramid", "cataclysm:abandoned_structures",
-        "mowziesmobs:umvuthana_groves", "mowziesmobs:frostmaw_spawns")]})
+        "mowziesmobs:umvuthana_groves", "mowziesmobs:frostmaw_spawns", "born_in_chaos_v1:firewell", "born_in_chaos_v1:mound_of_hounds",
+        "born_in_chaos_v1:dark_tower_forest", "born_in_chaos_v1:dark_tower_plain", "born_in_chaos_v1:dark_tower_taiga",
+        "born_in_chaos_v1:observation_tower_forest", "born_in_chaos_v1:observation_tower_plains")]})
     # what may not grow into a settlement (feature types, see SettlementStructure.cleared)
     dump(f"{DATA}/tags/worldgen/feature/kept_out_of_settlements.json", {"values": [
         "minecraft:tree", "minecraft:huge_brown_mushroom", "minecraft:huge_red_mushroom", "minecraft:forest_rock", "minecraft:ice_spike"
