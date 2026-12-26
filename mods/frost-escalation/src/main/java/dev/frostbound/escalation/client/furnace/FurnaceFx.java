@@ -44,8 +44,16 @@ public final class FurnaceFx {
         double diff = be.roomCelsius() - be.outsideCelsius();
         List<HeatRoom.Leak> leaks = be.clientLeaks();
         if (leaks.isEmpty() || Double.isNaN(diff) || diff < 4 || level.getGameTime() % 2 != 0) return;
-        int spawns = diff > 20 ? 3 : diff > 10 ? 2 : 1;
-        for (int i = 0; i < spawns; i++) leak(level, be, leaks.get(r.nextInt(leaks.size())), r);
+        // the warmer the room against the outside, the more it steams
+        double strength = Math.min(1.0, diff / 25.0);
+        for (HeatRoom.Leak leak : leaks) {
+            double chance = switch (leak.kind()) {
+                case OPEN -> 0.7;
+                case LEAKY -> 0.35;
+                default -> 0.04;
+            } * strength;
+            if (r.nextDouble() < chance) leak(level, be, leak, r);
+        }
     }
 
     private static void smoke(Level level, BlockPos heart, Direction facing, RandomSource r) {
@@ -77,11 +85,14 @@ public final class FurnaceFx {
         boolean high = be.relativeHeight(cell) >= 0.5 || d == Direction.UP;
         if (high) {
             // warm air leaves and turns to vapour in the cold
-            level.addParticle(ModParticles.BREATH.get(), x, y, z, d.getStepX() * 0.08, 0.03 + d.getStepY() * 0.08, d.getStepZ() * 0.08);
+            level.addParticle(ParticleTypes.WHITE_SMOKE, x, y, z, d.getStepX() * 0.06, 0.02 + d.getStepY() * 0.06, d.getStepZ() * 0.06);
+            if (r.nextInt(3) == 0) {
+                level.addParticle(ModParticles.BREATH.get(), x, y, z, d.getStepX() * 0.1, 0.03, d.getStepZ() * 0.1);
+            }
         } else {
             // cold air slides in along the floor
             level.addParticle(ParticleTypes.SNOWFLAKE, x + d.getStepX() * 0.3, y, z + d.getStepZ() * 0.3,
-                    -d.getStepX() * 0.09, -0.01, -d.getStepZ() * 0.09);
+                    -d.getStepX() * 0.11, -0.01, -d.getStepZ() * 0.11);
         }
     }
 }

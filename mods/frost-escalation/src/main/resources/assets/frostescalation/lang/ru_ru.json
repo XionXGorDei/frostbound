@@ -240,5 +240,6 @@
   "gui.frostescalation.furnace.tip.thermometer": "Термометр помещения",
   "gui.frostescalation.furnace.tip.thermometer_hint": "Синее — ниже +10 °C, уже холодно. Метка — +20 °C: тут печь сбавляет огонь",
   "gui.frostescalation.furnace.tip.upgrade": "Улучшить до T%s. Нужно:",
-  "gui.frostescalation.furnace.tip.max_tier": "Эта печь уже на высшем тире"
+  "gui.frostescalation.furnace.tip.max_tier": "Эта печь уже на высшем тире",
+  "gui.frostescalation.furnace.too_weak": "мощности мало"
 }

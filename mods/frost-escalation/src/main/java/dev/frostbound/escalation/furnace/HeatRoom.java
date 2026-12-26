@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -14,8 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * The room a furnace heats: the air around it, found by a flood fill that stops at walls, at air under the open sky,
- * at the reach of the tier and at its most volume. Every face on the edge of that air loses heat:
+ * The room a furnace heats: the air around it, found by a flood fill that stops at walls, at outside air, at the reach
+ * of the tier and at its most volume. Outside air is air under the open sky that is not walled in: the column of air
+ * under a hole in the roof still belongs to the room (walls on all four sides), the hole itself is the opening.
+ * Every face on the edge of that air loses heat:
  * <ul>
  * <li>a face into air that is not the room (sky, past the reach, past the volume) is an opening;</li>
  * <li>a face into a leaky block (fence, bars, leaves) is a gap;</li>
@@ -66,7 +69,7 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
         List<BlockPos> structure = FurnacePattern.positions(heart, facing);
         LongOpenHashSet solid = new LongOpenHashSet();
         for (BlockPos p : structure) solid.add(p.asLong());
-        Sky sky = new Sky(level);
+        Sky sky = new Sky(level, Math.min(reach, 24));
         BlockPos centre = FurnacePattern.centre(heart, facing);
         double reach2 = (double) reach * reach;
 
@@ -80,7 +83,7 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
                 n.setWithOffset(p, d);
                 long key = n.asLong();
                 if (solid.contains(key) || cells.contains(key) || !level.isLoaded(n)) continue;
-                if (Insulation.blocks(level, n, level.getBlockState(n), d) || sky.open(n)) continue;
+                if (Insulation.blocks(level, n, level.getBlockState(n), d) || sky.outside(n)) continue;
                 cells.add(key);
                 queue.enqueue(key);
             }
@@ -93,7 +96,7 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
                 n.setWithOffset(c, d);
                 long key = n.asLong();
                 if (solid.contains(key) || cells.contains(key) || !level.isLoaded(n)) continue;
-                if (Insulation.blocks(level, n, level.getBlockState(n), d) || sky.open(n)) continue;
+                if (Insulation.blocks(level, n, level.getBlockState(n), d) || sky.outside(n)) continue;
                 if (n.distToCenterSqr(centre.getX() + 0.5, centre.getY() + 0.5, centre.getZ() + 0.5) > reach2) continue;
                 if (cells.size() >= maxVolume) {
                     capped = true;
@@ -181,13 +184,19 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
                 minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-    /** Open sky: at or above the top block that stops movement in the column (leaves and glass roof it over). */
+    /**
+     * Open sky: at or above the top block that stops movement in the column (leaves and glass roof it over).
+     * Outside: open sky and no wall within reach in at least one of the four directions.
+     */
     static final class Sky {
         private final Level level;
+        private final int reach;
         private final Long2IntOpenHashMap heights = new Long2IntOpenHashMap();
+        private final Long2ByteOpenHashMap enclosed = new Long2ByteOpenHashMap();
 
-        Sky(Level level) {
+        Sky(Level level, int reach) {
             this.level = level;
+            this.reach = reach;
             heights.defaultReturnValue(Integer.MIN_VALUE);
         }
 
@@ -199,6 +208,35 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
                 heights.put(column, h);
             }
             return pos.getY() >= h;
+        }
+
+        boolean outside(BlockPos pos) {
+            return open(pos) && !enclosed(pos);
+        }
+
+        private boolean enclosed(BlockPos pos) {
+            long key = pos.asLong();
+            byte known = enclosed.get(key);
+            if (known != 0) return known == 1;
+            boolean all = true;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                if (!wallWithin(pos, d)) {
+                    all = false;
+                    break;
+                }
+            }
+            enclosed.put(key, (byte) (all ? 1 : 2));
+            return all;
+        }
+
+        private boolean wallWithin(BlockPos pos, Direction d) {
+            BlockPos.MutableBlockPos m = pos.mutable();
+            for (int i = 1; i <= reach; i++) {
+                m.move(d);
+                if (!level.isLoaded(m)) return false;
+                if (Insulation.blocks(level, m, level.getBlockState(m), d)) return true;
+            }
+            return false;
         }
     }
 }

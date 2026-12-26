@@ -28,7 +28,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * Operator commands for testing the furnace: /frost furnace info, /frost furnace tier <1-3>,
- * /frost furnace build <pos> <facing> [tier] (places all the blocks, forms it and puts coal in).
+ * /frost furnace build <pos> <facing> [tier] [cold] (places all the blocks, forms it and puts coal in unless cold),
+ * /frost furnace click (what a click of the player on the nearest heart does: form it, show the ghosts or open it).
  */
 public final class FurnaceCommands {
     private FurnaceCommands() {}
@@ -36,14 +37,16 @@ public final class FurnaceCommands {
     static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("frost").then(Commands.literal("furnace").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("info").executes(FurnaceCommands::info))
+                .then(Commands.literal("click").executes(FurnaceCommands::click))
                 .then(Commands.literal("tier").then(Commands.argument("tier", IntegerArgumentType.integer(1, 3))
                         .executes(ctx -> tier(ctx, IntegerArgumentType.getInteger(ctx, "tier")))))
                 .then(Commands.literal("build").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("facing", StringArgumentType.word())
                                 .suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"north", "east", "south", "west"}, b))
-                                .executes(ctx -> build(ctx, 1))
+                                .executes(ctx -> build(ctx, 1, true))
                                 .then(Commands.argument("tier", IntegerArgumentType.integer(1, 3))
-                                        .executes(ctx -> build(ctx, IntegerArgumentType.getInteger(ctx, "tier")))))))));
+                                        .executes(ctx -> build(ctx, IntegerArgumentType.getInteger(ctx, "tier"), true))
+                                        .then(Commands.literal("cold").executes(ctx -> build(ctx, IntegerArgumentType.getInteger(ctx, "tier"), false)))))))));
     }
 
     @Nullable
@@ -93,6 +96,17 @@ public final class FurnaceCommands {
         return 1;
     }
 
+    private static int click(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = ctx.getSource().getPlayerOrException();
+        SettlementFurnaceBlockEntity f = nearest(ctx.getSource());
+        if (f == null) {
+            ctx.getSource().sendFailure(Component.literal("No furnace within 48 blocks"));
+            return 0;
+        }
+        FurnaceHeartBlock.click(ctx.getSource().getLevel(), f.getBlockPos(), f.getBlockState(), player);
+        return 1;
+    }
+
     private static int tier(CommandContext<CommandSourceStack> ctx, int tier) {
         SettlementFurnaceBlockEntity f = nearest(ctx.getSource());
         if (f == null) {
@@ -104,7 +118,7 @@ public final class FurnaceCommands {
         return 1;
     }
 
-    private static int build(CommandContext<CommandSourceStack> ctx, int tier) throws CommandSyntaxException {
+    private static int build(CommandContext<CommandSourceStack> ctx, int tier, boolean fuel) throws CommandSyntaxException {
         ServerLevel level = ctx.getSource().getLevel();
         BlockPos heart = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
         Direction facing = Direction.byName(StringArgumentType.getString(ctx, "facing"));
@@ -119,7 +133,7 @@ public final class FurnaceCommands {
         FurnacePattern.form(level, heart, facing);
         if (level.getBlockEntity(heart) instanceof SettlementFurnaceBlockEntity f) {
             f.setTier(tier);
-            for (int i = 0; i < 3; i++) f.fuelHandler().insertItem(i, new ItemStack(Items.COAL_BLOCK, 64), false);
+            if (fuel) for (int i = 0; i < 3; i++) f.fuelHandler().insertItem(i, new ItemStack(Items.COAL_BLOCK, 64), false);
             f.onFormed();
         }
         ctx.getSource().sendSuccess(() -> Component.literal("Built a tier " + tier + " furnace at " + heart.toShortString()), true);

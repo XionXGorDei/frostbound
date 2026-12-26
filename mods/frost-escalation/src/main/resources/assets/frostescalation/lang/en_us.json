@@ -240,5 +240,6 @@
   "gui.frostescalation.furnace.tip.thermometer": "Room thermometer",
   "gui.frostescalation.furnace.tip.thermometer_hint": "Blue is below +10 °C, already cold. The mark is +20 °C: there the furnace turns the fire down",
   "gui.frostescalation.furnace.tip.upgrade": "Upgrade to T%s. Needs:",
-  "gui.frostescalation.furnace.tip.max_tier": "This furnace is at the highest tier"
+  "gui.frostescalation.furnace.tip.max_tier": "This furnace is at the highest tier",
+  "gui.frostescalation.furnace.too_weak": "not enough power"
 }

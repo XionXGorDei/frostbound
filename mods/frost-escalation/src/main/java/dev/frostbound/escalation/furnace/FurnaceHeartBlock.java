@@ -122,12 +122,17 @@ public class FurnaceHeartBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (state.getValue(FORMED)) {
-            if (level.getBlockEntity(pos) instanceof SettlementFurnaceBlockEntity furnace) furnace.open((ServerPlayer) player);
-            return InteractionResult.CONSUME;
-        }
-        tryForm((ServerLevel) level, pos, state, (ServerPlayer) player);
+        click((ServerLevel) level, pos, state, (ServerPlayer) player);
         return InteractionResult.CONSUME;
+    }
+
+    /** A click with an empty hand: open the formed furnace, or try to form it. */
+    static void click(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        if (state.getValue(FORMED)) {
+            if (level.getBlockEntity(pos) instanceof SettlementFurnaceBlockEntity furnace) furnace.open(player);
+            return;
+        }
+        tryForm(level, pos, state, player);
     }
 
     private static void tryForm(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {

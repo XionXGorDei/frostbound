@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.furnace.FurnaceConfig;
 import dev.frostbound.escalation.furnace.SettlementFurnaceBlockEntity;
 import dev.frostbound.escalation.furnace.SettlementFurnaceMenu;
 import dev.frostbound.escalation.furnace.UpgradeCost;
@@ -129,6 +130,10 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
         } else if (data(14) < 0) {
             state = Component.literal("▼ ").append(Component.translatable("gui.frostescalation.furnace.cooling"));
             stateColour = RED;
+        } else if (flag(8) && data(6) >= 99 && data(0) / 10.0 < target() - 0.5) {
+            // full fire and still below the target: the walls lose more than the tier gives
+            state = Component.translatable("gui.frostescalation.furnace.too_weak");
+            stateColour = ORANGE;
         } else {
             state = Component.translatable(flag(8) ? "gui.frostescalation.furnace.holding" : "gui.frostescalation.furnace.out");
             stateColour = flag(8) ? TEXT : DIM;
@@ -161,6 +166,14 @@ public class SettlementFurnaceScreen extends AbstractContainerScreen<SettlementF
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private static double target() {
+        try {
+            return FurnaceConfig.TARGET.get();
+        } catch (IllegalStateException e) {
+            return 20.0;
+        }
     }
 
     private static boolean inside(int x, int y, int rx, int ry, int w, int h) {
