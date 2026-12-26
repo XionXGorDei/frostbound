@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.SnowyDirtBlock;
@@ -35,6 +37,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
@@ -126,13 +129,14 @@ public class SettlementStructure extends Structure {
     }
 
     /**
-     * Joins fences, panes and walls, turns the corners of stairs and whitens the ground under drifts: templates know nothing of
-     * their neighbours. Each chunk also looks one block into those made before it.
+     * Underpins the buildings, then joins fences, panes and walls, turns the corners of stairs and whitens the ground under
+     * drifts: templates know nothing of their neighbours. Each chunk also looks one block into those made before it.
      */
     @Override
     public void afterPlace(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                            BoundingBox box, ChunkPos chunk, PiecesContainer pieces) {
         for (StructurePiece piece : pieces.pieces()) {
+            underpin(level, random, box, piece);
             BoundingBox room = piece.getBoundingBox().inflatedBy(1);  // fences of two lots may meet where two chunks do
             if (!room.intersects(box)) continue;
             for (int y = room.maxY(); y >= room.minY(); y--) {  // downwards: a wall is tall if the one above has its arms already
@@ -146,6 +150,28 @@ public class SettlementStructure extends Structure {
                     // A fence in the next chunk may carry snow by now, and the region would clear what the snow mod stores with it.
                     if (state.hasBlockEntity()) level.getChunk(pos).setBlockState(pos, joined, false);
                     else level.setBlock(pos, joined, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+        }
+    }
+
+    /**
+     * Stone down to firm ground from everything a building would leave hanging over a cave mouth, a ravine or the edge of a
+     * lake: the terrain is raised to its lowest layer, but the caves are cut after that. Streets follow the ground and need none.
+     */
+    private static void underpin(WorldGenLevel level, RandomSource random, BoundingBox box, StructurePiece piece) {
+        if (!(piece instanceof PoolElementStructurePiece p) || p.getElement().getProjection() != StructureTemplatePool.Projection.RIGID) return;
+        BoundingBox room = piece.getBoundingBox();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int x = Math.max(room.minX(), box.minX()); x <= Math.min(room.maxX(), box.maxX()); x++) {
+            for (int z = Math.max(room.minZ(), box.minZ()); z <= Math.min(room.maxZ(), box.maxZ()); z++) {
+                BlockState above = level.getBlockState(pos.set(x, room.minY(), z));
+                if (above.canBeReplaced()) continue;
+                for (int y = room.minY() - 1; y > level.getMinBuildHeight() && level.getBlockState(pos.setY(y)).canBeReplaced(); y--) {
+                    int depth = room.minY() - y;
+                    level.setBlock(pos, (depth == 1 && above.is(BlockTags.DIRT) ? Blocks.DIRT
+                            : random.nextInt(4) >= depth ? Blocks.COBBLESTONE  // rough masonry that gives way to rock
+                            : y < 0 ? Blocks.DEEPSLATE : Blocks.STONE).defaultBlockState(), Block.UPDATE_CLIENTS);
                 }
             }
         }
