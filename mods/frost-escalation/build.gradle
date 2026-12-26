@@ -138,6 +138,10 @@ dependencies {
     // Cold Sweat 2.4.5 (version id LTu4f6QB, the jar of pack/mods/cold-sweat.pw.toml): its temperature API for the
     // settlement furnace. Compile only: the mod runs without it, furnace.compat.ColdSweatCompat loads when it is there.
     compileOnly "maven.modrinth:cold-sweat:LTu4f6QB"
+    // -PwithColdSweat puts Cold Sweat into the dev runs too (runServer, runClientTest), to test the furnace's modifiers.
+    if (project.hasProperty('withColdSweat')) {
+        localRuntime "maven.modrinth:cold-sweat:LTu4f6QB"
+    }
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

@@ -1,0 +1,110 @@
+#Settlement furnace (печь поселения): a multiblock that heats the closed room around it
+[tiers]
+	#Most air (blocks) the room may hold, per tier 1, 2, 3. Air past it counts as an opening.
+	maxVolume = [400, 1600, 6000]
+	#How far from the furnace the room may reach, in blocks, per tier
+	reach = [10, 16, 24]
+	#Heat output at full fire, per tier (units per second)
+	power = [3000, 9000, 24000]
+	#Fuel used at full fire, per tier, as times a vanilla furnace (1.0 = a coal lasts 80 s).
+	#Less heat needed, less fuel: a furnace holding a warm room burns slower.
+	burnRate = [1.0, 2.0, 4.0]
+
+[heat]
+	#Room temperature the furnace holds, in Celsius; above it the fire is turned down
+	# Default: 20.0
+	# Range: 0.0 ~ 40.0
+	targetCelsius = 20.0
+	#Heat capacity of one block of air (units per degree): bigger rooms warm up slower
+	# Default: 10.0
+	# Range: 0.1 ~ 1000.0
+	airCapacity = 10.0
+	#Heat capacity of each wall face of the room: the walls warm up too
+	# Default: 10.0
+	# Range: 0.0 ~ 1000.0
+	wallCapacity = 10.0
+	#Seconds a lit firebox needs to reach full fire
+	# Default: 20
+	# Range: 1 ~ 600
+	warmupSeconds = 20
+	#Seconds the firebox keeps giving heat after the last fuel burnt out
+	# Default: 30
+	# Range: 1 ~ 600
+	emberSeconds = 30
+	#Ticks between two looks at the room (walls, doors, holes)
+	# Default: 40
+	# Range: 10 ~ 1200
+	scanInterval = 40
+
+[insulation]
+	#Heat lost through one face of the room per degree of difference. Walls several blocks thick add up
+	#like resistances (two stone layers lose half). Block tags frostescalation:insulation/* choose the class.
+	#A face open to the outside air (a hole, an open door, the sky)
+	# Default: 30.0
+	# Range: 0.0 ~ 1000.0
+	open = 30.0
+	#Fences, bars, leaves, closed fence gates: air goes through
+	# Default: 8.0
+	# Range: 0.0 ~ 1000.0
+	leaky = 8.0
+	#Closed doors and trapdoors, glass panes
+	# Default: 1.5
+	# Range: 0.0 ~ 1000.0
+	thin = 1.5
+	#Glass, ice, metal blocks
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	poor = 1.0
+	#Stone, bricks, concrete and any other solid block
+	# Default: 0.4
+	# Range: 0.0 ~ 1000.0
+	stone = 0.4
+	#Planks and wooden blocks
+	# Default: 0.35
+	# Range: 0.0 ~ 1000.0
+	wood = 0.35
+	#Snow, earth, logs
+	# Default: 0.25
+	# Range: 0.0 ~ 1000.0
+	good = 0.25
+	#Wool, carpets, hay
+	# Default: 0.1
+	# Range: 0.0 ~ 1000.0
+	excellent = 0.1
+	#Extra resistance of solid ground behind three blocks of wall (a dugout keeps heat)
+	# Default: 9.0
+	# Range: 0.0 ~ 1000.0
+	groundResistance = 9.0
+	#Openings at the floor lose this many times the heat (warm air rises)
+	# Default: 0.7
+	# Range: 0.0 ~ 10.0
+	openingFactorFloor = 0.7
+	#Openings under the ceiling lose this many times the heat
+	# Default: 1.5
+	# Range: 0.0 ~ 10.0
+	openingFactorCeiling = 1.5
+
+[weather]
+	#Degrees Celsius added to the outside air during a blizzard (negative = colder)
+	# Default: -8.0
+	# Range: -100.0 ~ 100.0
+	blizzardCelsius = -8.0
+	#Degrees Celsius added to the outside air during a Frost Night
+	# Default: -10.0
+	# Range: -100.0 ~ 100.0
+	frostNightCelsius = -10.0
+	#Openings and gaps lose this many times the heat in a blizzard
+	# Default: 2.0
+	# Range: 1.0 ~ 20.0
+	blizzardOpeningFactor = 2.0
+	#... and this many times on the side the wind blows into
+	# Default: 3.0
+	# Range: 1.0 ~ 20.0
+	windwardOpeningFactor = 3.0
+	#Players under the open sky feel the blizzard and Frost Night cold too (needs Cold Sweat)
+	playerWeatherCold = true
+
+[upgrades]
+	#Items taken from the inventory for an upgrade: "id", "id*count" or "#tag*count"
+	tier2 = ["frostescalation:thermal_element", "frostescalation:frost_shard*4", "#c:ingots/brass*8"]
+	tier3 = ["frostescalation:frost_core*2", "minecraft:blaze_rod*4", "#c:plates/steel*8"]
