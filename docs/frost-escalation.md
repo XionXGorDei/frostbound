@@ -112,6 +112,9 @@
   - `/frost ruins view [угол] [зум] [высота]` — камера на ближайшую руину (для скриншотов);
   - `/frost ruins reset` — разбудить охрану и находки ближайшей руины заново;
   - `/frost ruins survey [радиус] [list]` — какие руины где встанут и почему места отсеиваются (без загрузки чанков).
+    Считает в фоне, сервер не замирает: команда сразу отвечает «started», итог через полминуты-минуту приходит в чат
+    тому, кто спросил, и построчно в лог сервера (`[ruin survey] ...`; при запуске через RCON или консоль — только туда).
+    Один обзор за раз.
 
 ### 1.8. Предметы
 | Предмет | Откуда | Для чего |
@@ -327,7 +330,7 @@ mods/frost-escalation/src/main/java/dev/frostbound/escalation/
   ruin/RuinStructure.java     тип структуры frostescalation:ruin: проверки места, затем jigsaw
   ruin/RuinDecayProcessor.java  разрушение по тиру, лут ящиков, число обломков
   ruin/Ruins.java             находки, охрана, глаз бури (раз в 2 с); ruin/RuinData.java — SavedData
-  ruin/RuinLocator.java       поиск руин без чтения диска вне колец тиров, обзор генерации
+  ruin/RuinLocator.java       поиск руин: диск читается только там, где сетка строит и руина проходит кольцо тира и плотность; обзор генерации
   ruin/RuinMapFunction.java   функция лута frostescalation:ruin_map (старые карты)
   ruin/RuinPlacer.java        /frost ruins place: подгонка земли и регистрация
   ruin/SettlementStructure.java  тип frostescalation:settlement: деревни, форт, усадьба; ровное место, стыки заборов

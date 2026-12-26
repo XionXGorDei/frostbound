@@ -3,6 +3,8 @@ package dev.frostbound.escalation.command;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -13,12 +15,14 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 
+import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.ruin.RuinData;
 import dev.frostbound.escalation.ruin.RuinLocator;
 import dev.frostbound.escalation.ruin.RuinPlacer;
 import dev.frostbound.escalation.ruin.RuinStructure;
 import dev.frostbound.escalation.ruin.Ruins;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -30,6 +34,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -52,6 +57,8 @@ final class RuinCommands {
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.ruin_not_found"));
     private static final SimpleCommandExceptionType FAILED =
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.ruin_failed"));
+    /** One survey at a time: each one keeps a world generation thread busy. */
+    private static final AtomicBoolean SURVEYING = new AtomicBoolean();
 
     private RuinCommands() {}
 
@@ -218,20 +225,53 @@ final class RuinCommands {
         return 1;
     }
 
-    /** Which ruins the grid puts down around here and why spots get turned down, from the generator alone. */
+    /**
+     * Which ruins the grid puts down around here and why spots get turned down, from the generator alone. That takes up
+     * to a minute, so it runs on a worker thread and the command returns at once. The answer goes to the player who asked
+     * and, line by line, to the server log: RCON only gets what a command says before it returns.
+     */
     private static int survey(CommandContext<CommandSourceStack> ctx, int radius, boolean list) {
         CommandSourceStack source = ctx.getSource();
-        RuinLocator.Survey s = RuinLocator.survey(source.getLevel(), BlockPos.containing(source.getPosition()), radius);
+        if (!SURVEYING.compareAndSet(false, true)) {
+            source.sendFailure(Component.literal("A ruin survey is already running"));
+            return 0;
+        }
+        ServerLevel level = source.getLevel();
+        BlockPos from = BlockPos.containing(source.getPosition());
+        MinecraftServer server = source.getServer();
+        ServerPlayer player = source.getPlayer();
+        source.sendSuccess(() -> Component.literal("Ruin survey within " + radius + " of " + from.toShortString()
+                + " started, the answer comes " + (player != null ? "in chat and " : "") + "in the server log"), false);
+        CompletableFuture.supplyAsync(() -> RuinLocator.survey(level, from, radius), Util.backgroundExecutor())
+                .whenComplete((s, error) -> {
+                    SURVEYING.set(false);
+                    List<String> lines;
+                    if (error == null) {
+                        lines = report(s, radius, list);
+                        lines.forEach(line -> FrostEscalation.LOGGER.info("[ruin survey] {}", line));
+                    } else {
+                        FrostEscalation.LOGGER.error("Ruin survey failed", error);
+                        lines = List.of("Ruin survey failed: " + error);
+                    }
+                    if (player != null) server.execute(() -> {
+                        if (!player.hasDisconnected()) lines.forEach(line -> player.sendSystemMessage(Component.literal(line)));
+                    });
+                });
+        return 1;
+    }
+
+    private static List<String> report(RuinLocator.Survey s, int radius, boolean list) {
+        List<String> lines = new ArrayList<>();
         int total = s.placed().values().stream().mapToInt(Integer::intValue).sum();
-        source.sendSuccess(() -> Component.literal("Ruins within " + radius + ": " + total + " of " + s.cells() + " cells (grid skipped "
-                + s.gridSkipped() + ", nothing fit " + s.empty() + ")"), false);
-        source.sendSuccess(() -> Component.literal("Placed: " + s.placed()), false);
-        source.sendSuccess(() -> Component.literal("Turned down: " + s.rejected()), false);
-        source.sendSuccess(() -> Component.literal("Nearest: " + String.join(", ", s.nearestByKind())), false);
-        s.byStructure().forEach((name, verdicts) -> source.sendSuccess(() -> Component.literal("  " + name + " " + verdicts), false));
-        source.sendSuccess(() -> Component.literal("Biomes tried (+ = placed): " + s.biomes()), false);
-        if (list) s.sites().forEach(site -> source.sendSuccess(() -> Component.literal("site " + site), false));
-        return total;
+        lines.add("Ruins within " + radius + ": " + total + " of " + s.cells() + " cells (grid skipped " + s.gridSkipped()
+                + ", nothing fit " + s.empty() + ")");
+        lines.add("Placed: " + s.placed());
+        lines.add("Turned down: " + s.rejected());
+        lines.add("Nearest: " + String.join(", ", s.nearestByKind()));
+        s.byStructure().forEach((name, verdicts) -> lines.add("  " + name + " " + verdicts));
+        lines.add("Biomes tried (+ = placed): " + s.biomes());
+        if (list) s.sites().forEach(site -> lines.add("site " + site));
+        return lines;
     }
 
     private static int reset(CommandContext<CommandSourceStack> ctx) {

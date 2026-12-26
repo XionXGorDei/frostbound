@@ -143,7 +143,7 @@ public class RuinStructure extends Structure {
         boolean forced = FORCE.get();
         if (!forced) {
             if (!RuinTiers.inBand(tier, x, z)) return Result.no(Verdict.BAND);
-            if (density < 1f && cellRoll(context.seed(), chunk) >= density) return Result.no(Verdict.DENSITY);
+            if (!passesDensity(context.seed(), chunk)) return Result.no(Verdict.DENSITY);
             if (chance < 1f && context.random().nextFloat() >= chance) return Result.no(Verdict.CHANCE);
             if (crowded(context, chunk, KEEP_AWAY_FROM, ROOM)) return Result.no(Verdict.CROWDED);
         }
@@ -160,6 +160,11 @@ public class RuinStructure extends Structure {
         Verdict site = site(context, box);
         if (site == Verdict.OK && taken(context, box)) site = Verdict.CROWDED;
         return new Result(site, site == Verdict.OK ? stub : Optional.empty(), biome);
+    }
+
+    /** Whether the cell's density roll lets this ruin stand there. Needs only the seed, so RuinLocator asks it first. */
+    boolean passesDensity(long seed, ChunkPos chunk) {
+        return density >= 1f || cellRoll(seed, chunk) < density;
     }
 
     /**

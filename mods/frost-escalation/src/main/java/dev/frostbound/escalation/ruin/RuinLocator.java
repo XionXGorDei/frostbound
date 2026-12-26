@@ -12,6 +12,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -29,7 +30,8 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 /**
  * Finding ruins without stalling the server. The vanilla search reads every grid cell of the search area from disk;
  * a ruin kind that only exists in one distance band would make it read thousands of cells for nothing (and trip the
- * watchdog). Here cells outside the bands of the wanted ruins are skipped before any disk or generator work.
+ * watchdog). Here a cell is dropped before any disk or generator work when the grid does not build in it or the
+ * distance band and density roll of every wanted ruin rule it out.
  */
 public final class RuinLocator {
     private RuinLocator() {}
@@ -61,7 +63,7 @@ public final class RuinLocator {
                 for (int dz = -ring; dz <= ring; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
                     ChunkPos chunk = placement.getPotentialStructureChunk(state.getLevelSeed(), cx + spacing * dx, cz + spacing * dz);
-                    Hit hit = check(level, manager, data, placement, targets, chunk, skipFound);
+                    Hit hit = check(level, state, manager, data, placement, targets, chunk, skipFound);
                     if (hit == null) continue;
                     double d = hit.centre().distSqr(from);
                     if (d < bestDist) {
@@ -78,11 +80,18 @@ public final class RuinLocator {
         return null;
     }
 
-    private static Hit check(ServerLevel level, StructureManager manager, RuinData data, StructurePlacement placement,
-                             HolderSet<Structure> targets, ChunkPos chunk, boolean skipFound) {
+    /**
+     * A wanted ruin that started in this cell's chunk. The cheap checks come first; the vanilla structure check after
+     * them reads the chunk's starts from disk, or runs the ruin's site check if the chunk was never generated, and
+     * remembers either answer.
+     */
+    private static Hit check(ServerLevel level, ChunkGeneratorStructureState state, StructureManager manager, RuinData data,
+                             StructurePlacement placement, HolderSet<Structure> targets, ChunkPos chunk, boolean skipFound) {
+        if (!placement.isStructureChunk(state, chunk.x, chunk.z)) return null;
         for (Holder<Structure> holder : targets) {
             if (!(holder.value() instanceof RuinStructure ruin)) continue;
             if (!RuinTiers.inBand(ruin.tier(), chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())) continue;
+            if (!ruin.passesDensity(state.getLevelSeed(), chunk)) continue;
             StructureCheckResult result = manager.checkStructurePresence(chunk, ruin, placement, skipFound);
             if (result == StructureCheckResult.START_NOT_PRESENT) continue;
             ChunkAccess access = level.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS);
@@ -112,6 +121,10 @@ public final class RuinLocator {
                          List<String> nearestByKind, Map<String, Map<RuinStructure.Verdict, Integer>> byStructure,
                          Map<String, Integer> biomes, List<String> sites) {}
 
+    /**
+     * Touches only the generator, never chunks, entities or the level itself, so it may run on a worker thread like
+     * world generation does. The ruins get a bare height range instead of the level, as they do from a chunk there.
+     */
     public static Survey survey(ServerLevel level, BlockPos from, int radius) {
         ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
         StructureSet set = null;
@@ -128,6 +141,7 @@ public final class RuinLocator {
             return new Survey(0, 0, 0, placed, rejected, List.of(), byStructure, Map.of(), List.of());
         }
         ChunkGenerator generator = level.getChunkSource().getGenerator();
+        LevelHeightAccessor height = LevelHeightAccessor.create(level.getMinBuildHeight(), level.getHeight());
         int spacing = placement.spacing();
         int rings = radius / (spacing * 16) + 1;
         int cx = SectionPos.blockToSectionCoord(from.getX());
@@ -161,7 +175,7 @@ public final class RuinLocator {
                     if (entry.structure().value() instanceof RuinStructure ruin) {
                         Structure.GenerationContext context = new Structure.GenerationContext(level.registryAccess(), generator,
                                 generator.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(),
-                                state.getLevelSeed(), chunk, level, ruin.biomes()::contains);
+                                state.getLevelSeed(), chunk, height, ruin.biomes()::contains);
                         RuinStructure.Result result = ruin.evaluate(context);
                         RuinStructure.Verdict verdict = result.verdict();
                         if (result.biome() != null && winner == null) {
