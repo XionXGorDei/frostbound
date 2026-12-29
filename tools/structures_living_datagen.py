@@ -246,6 +246,12 @@ def placement():
                       "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 10}}})
 
 
+def footing():
+    """Mobs take powder snow for firm ground, sink and freeze: a drift beside a village cost it three of its 22 people a day."""
+    dump(f"{VANILLA}/tags/entity_type/powder_snow_walkable_mobs.json", {"values": [f"minecraft:{m}" for m in (
+        "villager", "wandering_trader", "trader_llama", "iron_golem", "cat", "chicken")]})
+
+
 def table(path, *pools):
     dump(f"{DATA}/loot_table/living/{path}.json", {"type": "minecraft:chest", "pools": list(pools)})
 
@@ -284,6 +290,7 @@ def main():
         style(name, s)
     processors()
     placement()
+    footing()
     loot()
     lang()
 
