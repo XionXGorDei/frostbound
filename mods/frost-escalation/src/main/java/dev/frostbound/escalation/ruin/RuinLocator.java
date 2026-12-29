@@ -13,25 +13,20 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 
 /**
- * Finding ruins without stalling the server. The vanilla search reads every grid cell of the search area from disk;
- * a ruin kind that only exists in one distance band would make it read thousands of cells for nothing (and trip the
- * watchdog). Here a cell is dropped before any disk or generator work when the grid does not build in it or the
- * distance band and density roll of every wanted ruin rule it out.
+ * What the ruin searches share, and the survey. The searches themselves (locate, tp, old maps) are in RuinSearch: the
+ * vanilla one reads every grid cell of the search area from disk and runs site checks on the server thread, which
+ * stalled it for seconds on a rare ruin far away.
  */
 public final class RuinLocator {
     private RuinLocator() {}
@@ -42,72 +37,7 @@ public final class RuinLocator {
         }
     }
 
-    /**
-     * Nearest ruin among the targets, ring by ring of grid cells around the position (the nearest hit of the first ring
-     * that has one). With skipFound, ruins a player has already found or a map already points to are passed over, and
-     * the hit gets reserved for this map.
-     */
-    public static Hit find(ServerLevel level, HolderSet<Structure> targets, BlockPos from, int maxRings, boolean skipFound) {
-        ChunkGeneratorStructureState state = level.getChunkSource().getGeneratorState();
-        RandomSpreadStructurePlacement placement = placement(state, targets);
-        if (placement == null) return null;
-        StructureManager manager = level.structureManager();
-        RuinData data = RuinData.get(level);
-        int spacing = placement.spacing();
-        int cx = SectionPos.blockToSectionCoord(from.getX());
-        int cz = SectionPos.blockToSectionCoord(from.getZ());
-        for (int ring = 0; ring <= maxRings; ring++) {
-            Hit best = null;
-            double bestDist = Double.MAX_VALUE;
-            for (int dx = -ring; dx <= ring; dx++) {
-                for (int dz = -ring; dz <= ring; dz++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
-                    ChunkPos chunk = placement.getPotentialStructureChunk(state.getLevelSeed(), cx + spacing * dx, cz + spacing * dz);
-                    Hit hit = check(level, state, manager, data, placement, targets, chunk, skipFound);
-                    if (hit == null) continue;
-                    double d = hit.centre().distSqr(from);
-                    if (d < bestDist) {
-                        bestDist = d;
-                        best = hit;
-                    }
-                }
-            }
-            if (best != null) {
-                if (skipFound) manager.addReference(best.start());
-                return best;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * A wanted ruin that started in this cell's chunk. The cheap checks come first; the vanilla structure check after
-     * them reads the chunk's starts from disk, or runs the ruin's site check if the chunk was never generated, and
-     * remembers either answer.
-     */
-    private static Hit check(ServerLevel level, ChunkGeneratorStructureState state, StructureManager manager, RuinData data,
-                             StructurePlacement placement, HolderSet<Structure> targets, ChunkPos chunk, boolean skipFound) {
-        if (!placement.isStructureChunk(state, chunk.x, chunk.z)) return null;
-        for (Holder<Structure> holder : targets) {
-            if (!(holder.value() instanceof RuinStructure ruin)) continue;
-            if (!RuinTiers.inBand(ruin.tier(), chunk.getMiddleBlockX(), chunk.getMiddleBlockZ())) continue;
-            if (!ruin.passesDensity(state.getLevelSeed(), chunk)) continue;
-            StructureCheckResult result = manager.checkStructurePresence(chunk, ruin, placement, skipFound);
-            if (result == StructureCheckResult.START_NOT_PRESENT) continue;
-            ChunkAccess access = level.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS);
-            StructureStart start = manager.getStartForStructure(SectionPos.bottomOf(access), ruin, access);
-            if (start == null || !start.isValid()) continue;
-            if (skipFound) {
-                if (!start.canBeReferenced()) continue;
-                RuinData.Entry entry = data.peek(start.getChunkPos().toLong());
-                if (entry != null && !entry.found.isEmpty()) continue;
-            }
-            return new Hit(start, holder);
-        }
-        return null;
-    }
-
-    private static RandomSpreadStructurePlacement placement(ChunkGeneratorStructureState state, HolderSet<Structure> targets) {
+    static RandomSpreadStructurePlacement placement(ChunkGeneratorStructureState state, HolderSet<Structure> targets) {
         for (Holder<Structure> holder : targets) {
             for (StructurePlacement p : state.getPlacementsForStructure(holder)) {
                 if (p instanceof RandomSpreadStructurePlacement spread) return spread;
