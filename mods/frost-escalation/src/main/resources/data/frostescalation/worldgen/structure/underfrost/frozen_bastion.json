@@ -1,0 +1,31 @@
+{
+  "type": "frostescalation:underfrost_site",
+  "biomes": "#frostescalation:has_structure/underfrost_frozen_bastion",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "frostescalation:frost_skeleton",
+          "weight": 30,
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "type": "minecraft:stray",
+          "weight": 10,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  },
+  "start_pool": "frostescalation:underfrost/frozen_bastion",
+  "footprint": 11,
+  "max_slope": 9,
+  "min_y": 50,
+  "max_y": 170,
+  "sink": 1
+}

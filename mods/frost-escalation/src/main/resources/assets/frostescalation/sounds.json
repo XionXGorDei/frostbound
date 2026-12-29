@@ -2,7 +2,10 @@
   "blizzard_wind": {
     "subtitle": "subtitles.frostescalation.blizzard_wind",
     "sounds": [
-      {"name": "frostescalation:blizzard/wind_loop", "stream": true}
+      {
+        "name": "frostescalation:blizzard/wind_loop",
+        "stream": true
+      }
     ]
   },
   "blizzard_gust": {
@@ -11,6 +14,30 @@
       "frostescalation:blizzard/gust_1",
       "frostescalation:blizzard/gust_2",
       "frostescalation:blizzard/gust_3"
+    ]
+  },
+  "underfrost_portal_ambient": {
+    "subtitle": "subtitles.frostescalation.underfrost_portal_ambient",
+    "sounds": [
+      "frostescalation:underfrost/portal_ambient"
+    ]
+  },
+  "underfrost_portal_trigger": {
+    "subtitle": "subtitles.frostescalation.underfrost_portal_trigger",
+    "sounds": [
+      "frostescalation:underfrost/portal_trigger"
+    ]
+  },
+  "underfrost_portal_travel": {
+    "subtitle": "subtitles.frostescalation.underfrost_portal_travel",
+    "sounds": [
+      "frostescalation:underfrost/portal_travel"
+    ]
+  },
+  "underfrost_portal_ignite": {
+    "subtitle": "subtitles.frostescalation.underfrost_portal_ignite",
+    "sounds": [
+      "frostescalation:underfrost/portal_ignite"
     ]
   }
 }

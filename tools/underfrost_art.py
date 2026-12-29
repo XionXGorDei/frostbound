@@ -465,6 +465,37 @@ def frost_wraith_eyes():
 
 
 # ------------------------------------------------------------------ write
+ICICLE = {"w": "#f4fcff", "i": "#d3eefb", "c": "#a8d6f0", "b": "#79abd6", "n": "#5a86b8"}
+
+
+def icicle(widths):
+    """A hanging icicle as a cross texture: one width per row from the top, light from the left, a cold right edge
+    and a broken highlight down the lit side, like the ice textures of vanilla."""
+    rows = []
+    for y, w in enumerate(widths + [0] * (16 - len(widths))):
+        if w == 0:
+            rows.append("." * 16)
+            continue
+        x0 = 8 - (w + 1) // 2
+        px = []
+        for i in range(w):
+            if w == 1:
+                ch = "c" if y < len(widths) - 1 else "b"
+            elif i == 0:
+                ch = "i" if y % 4 == 3 else "w"
+            elif i == w - 1:
+                ch = "n" if w > 3 else "b"
+            elif i == 1 and w > 3:
+                ch = "w" if y % 5 in (0, 1) else "i"
+            elif i < w * 0.55:
+                ch = "i" if (y + i) % 6 else "c"
+            else:
+                ch = "c" if (y * 3 + i) % 7 else "b"
+            px.append(ch)
+        rows.append("." * x0 + "".join(px) + "." * (16 - x0 - w))
+    return from_map(rows, ICICLE)
+
+
 def textures():
     portal = portal_frames()
     strip = Image.new("RGBA", (16, 16 * len(portal)))
@@ -484,6 +515,10 @@ def textures():
         "block/cryo_geyser_top_active_overlay": geyser_top(True),
         "block/frostlight": frostlight(),
         "block/underfrost_portal": strip,
+        "block/icicle_base": icicle([10, 10, 10, 9, 9, 9, 8, 8, 8, 8, 7, 7, 7, 7, 6, 6]),
+        "block/icicle_middle": icicle([6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4]),
+        "block/icicle_tip": icicle([4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1]),
+        "item/icicle": icicle([6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1]),
         "item/cryo_igniter": CRYO_IGNITER,
         "item/insulated_bucket_band": BUCKET_BAND,
         "item/nitrogen_fill": NITROGEN_FILL,

@@ -4,23 +4,30 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
+import dev.frostbound.escalation.underfrost.block.IcicleBlock;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -70,6 +77,7 @@ public final class UnderfrostEvents {
     public static void onEntityTick(EntityTickEvent.Post event) {
         Entity entity = event.getEntity();
         if (entity.level().isClientSide || !(entity instanceof LivingEntity living)) return;
+        if (living instanceof ServerPlayer player && player.tickCount % 10 == 0 && Underfrost.is(player.level())) hazards(player);
         if (!living.isInFluidType(UnderfrostFluids.NITROGEN_TYPE.get())) return;
         living.clearFire();
         if (living instanceof Player player && (player.isCreative() || player.isSpectator())) return;
@@ -79,6 +87,31 @@ public final class UnderfrostEvents {
         if (living.tickCount % 10 == 0 && !living.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
             float damage = (float) (UnderfrostConfig.NITROGEN_DAMAGE.get() / 2.0);
             if (damage > 0f) living.hurt(living.damageSources().freeze(), damage);
+        }
+    }
+
+    // ------------------------------------------------------------------ icicles and the soul valley
+    private static void hazards(ServerPlayer player) {
+        if (player.isCreative() || player.isSpectator()) return;
+        ServerLevel level = player.serverLevel();
+        // An icicle up to 10 blocks over the head may crack loose; the crack gives a moment to step aside.
+        BlockPos.MutableBlockPos p = player.blockPosition().mutable().move(0, 2, 0);
+        for (int i = 0; i < 10; i++, p.move(0, 1, 0)) {
+            BlockState state = level.getBlockState(p);
+            if (state.isAir()) continue;
+            if (state.getBlock() instanceof IcicleBlock && level.random.nextFloat() < 0.3f) IcicleBlock.crack(level, p, 14);
+            break;
+        }
+        // Frozen souls drag at the feet in their valley; Soul Speed boots walk over them.
+        if (player.tickCount % 20 == 0) {
+            BlockPos below = player.getBlockPosBelowThatAffectsMyMovement();
+            if (level.getBlockState(below).is(BlockTags.SOUL_SPEED_BLOCKS) && level.getBiome(below).is(Underfrost.SOUL_VALLEY)) {
+                var soulSpeed = level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SOUL_SPEED);
+                if (EnchantmentHelper.getEnchantmentLevel(soulSpeed, player) == 0) {
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0, true, false, true));
+                    level.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 0.1, player.getZ(), 2, 0.3, 0.05, 0.3, 0.01);
+                }
+            }
         }
     }
 

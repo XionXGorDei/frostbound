@@ -4,6 +4,7 @@ import dev.frostbound.escalation.FrostEscalation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.neoforged.bus.api.IEventBus;
@@ -22,6 +23,8 @@ import net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInforma
 public final class Underfrost {
     public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, FrostEscalation.id("underfrost"));
     public static final ResourceKey<DimensionType> TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, FrostEscalation.id("underfrost"));
+    public static final ResourceKey<Biome> ICE_HUMMOCKS = ResourceKey.create(Registries.BIOME, FrostEscalation.id("ice_hummocks"));
+    public static final ResourceKey<Biome> SOUL_VALLEY = ResourceKey.create(Registries.BIOME, FrostEscalation.id("frozen_soul_valley"));
 
     private Underfrost() {}
 
@@ -35,6 +38,9 @@ public final class Underfrost {
         UnderfrostBlocks.BLOCK_ENTITIES.register(modBus);
         UnderfrostBlocks.POI_TYPES.register(modBus);
         UnderfrostEntities.TYPES.register(modBus);
+        UnderfrostFeatures.FEATURES.register(modBus);
+        UnderfrostFeatures.STRUCTURE_TYPES.register(modBus);
+        UnderfrostSounds.SOUNDS.register(modBus);
         modBus.addListener(UnderfrostEntities::attributes);
         modBus.addListener(UnderfrostEntities::spawnPlacements);
         modBus.addListener(Underfrost::setup);

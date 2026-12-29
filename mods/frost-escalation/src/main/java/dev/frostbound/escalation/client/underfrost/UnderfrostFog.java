@@ -16,7 +16,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /**
- * Fog of the Underfrost: thick and turquoise over the nitrogen, lighter in the crystal forest, thinnest on the peaks.
+ * Fog of the Underfrost: thick and turquoise over the nitrogen, lighter in the crystal forest, thinnest on the peaks,
+ * a white-out over the ice hummocks.
  * Distances ease towards the biome under the camera so walking between biomes does not pop.
  */
 final class UnderfrostFog {
@@ -24,6 +25,8 @@ final class UnderfrostFog {
     private static final ResourceKey<Biome> WASTES = key("nitrogen_wastes");
     private static final ResourceKey<Biome> FOREST = key("crystal_forest");
     private static final ResourceKey<Biome> PEAKS = key("dragon_peaks");
+    private static final ResourceKey<Biome> HUMMOCKS = key("ice_hummocks");
+    private static final ResourceKey<Biome> SOUL_VALLEY = key("frozen_soul_valley");
 
     private static float near = -1f;
     private static float far = -1f;
@@ -57,6 +60,13 @@ final class UnderfrostFog {
         } else if (biome.is(PEAKS)) {
             targetNear = 28f;
             targetFar = 190f;
+        } else if (biome.is(HUMMOCKS)) {
+            // White-out over the pack ice: the thickest fog, you see the next ridge and not much more.
+            targetNear = 6f;
+            targetFar = 90f;
+        } else if (biome.is(SOUL_VALLEY)) {
+            targetNear = 8f;
+            targetFar = 110f;
         } else {
             targetNear = 12f;
             targetFar = 100f;

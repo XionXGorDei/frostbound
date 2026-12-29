@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "frostescalation:underfrost/ice_fortress",
+      "weight": 3
+    },
+    {
+      "structure": "frostescalation:underfrost/frozen_bastion",
+      "weight": 2
+    },
+    {
+      "structure": "frostescalation:underfrost/cryo_station",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 4,
+    "salt": 1408117731
+  }
+}

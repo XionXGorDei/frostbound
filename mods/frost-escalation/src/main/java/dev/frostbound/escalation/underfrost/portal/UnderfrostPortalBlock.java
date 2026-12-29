@@ -9,16 +9,15 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import dev.frostbound.escalation.underfrost.Underfrost;
+import dev.frostbound.escalation.underfrost.UnderfrostSounds;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -130,10 +129,8 @@ public class UnderfrostPortalBlock extends Block implements Portal {
 
     private static void playTravelSound(Entity entity) {
         if (entity instanceof ServerPlayer player) {
-            player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PORTAL_TRAVEL), SoundSource.AMBIENT,
-                    player.getX(), player.getY(), player.getZ(), 0.35f, 1.45f, player.getRandom().nextLong()));
-            player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_RESONATE), SoundSource.AMBIENT,
-                    player.getX(), player.getY(), player.getZ(), 1.0f, 0.6f, player.getRandom().nextLong()));
+            player.connection.send(new ClientboundSoundPacket(UnderfrostSounds.PORTAL_TRAVEL, SoundSource.AMBIENT,
+                    player.getX(), player.getY(), player.getZ(), 0.9f, 1.0f, player.getRandom().nextLong()));
         }
     }
 
@@ -174,12 +171,8 @@ public class UnderfrostPortalBlock extends Block implements Portal {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(100) == 0) {
-            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.PORTAL_AMBIENT, SoundSource.BLOCKS,
-                    0.35f, random.nextFloat() * 0.3f + 1.5f, false);
-        }
-        if (random.nextInt(140) == 0) {
-            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
-                    0.6f, random.nextFloat() * 0.4f + 0.8f, false);
+            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, UnderfrostSounds.PORTAL_AMBIENT.get(), SoundSource.BLOCKS,
+                    0.5f, random.nextFloat() * 0.2f + 0.9f, false);
         }
         for (int i = 0; i < 2; i++) {
             double x = pos.getX() + random.nextDouble();

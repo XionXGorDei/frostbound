@@ -319,5 +319,15 @@
   "gui.frostescalation.furnace.tip.thermometer_hint": "Синее — ниже +10 °C, уже холодно. Метка — +20 °C: тут печь сбавляет огонь",
   "gui.frostescalation.furnace.tip.upgrade": "Улучшить до T%s. Нужно:",
   "gui.frostescalation.furnace.tip.max_tier": "Эта печь уже на высшем тире",
-  "gui.frostescalation.furnace.too_weak": "мощности мало"
+  "gui.frostescalation.furnace.too_weak": "мощности мало",
+  "biome.frostescalation.ice_hummocks": "Ледяные торосы",
+  "biome.frostescalation.frozen_soul_valley": "Долина замёрзших душ",
+  "block.frostescalation.icicle": "Сосулька",
+  "block.frostescalation.thin_ice": "Тонкий лёд",
+  "death.attack.frostescalation.falling_icicle": "%1$s пронзила падающая сосулька",
+  "death.attack.frostescalation.falling_icicle.player": "%1$s пронзила падающая сосулька в бою с %2$s",
+  "subtitles.frostescalation.underfrost_portal_ambient": "Гудит криопортал",
+  "subtitles.frostescalation.underfrost_portal_trigger": "Криопортал нарастает",
+  "subtitles.frostescalation.underfrost_portal_travel": "Переход через криопортал",
+  "subtitles.frostescalation.underfrost_portal_ignite": "Зажглась криорамка"
 }

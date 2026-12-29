@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=tip": {
+      "model": "frostescalation:block/icicle_tip"
+    },
+    "part=middle": {
+      "model": "frostescalation:block/icicle_middle"
+    },
+    "part=base": {
+      "model": "frostescalation:block/icicle_base"
+    }
+  }
+}

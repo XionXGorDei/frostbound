@@ -42,6 +42,8 @@ public final class UnderfrostItems {
     public static final DeferredItem<?> CRYO_FRAME = ITEMS.registerSimpleBlockItem(UnderfrostBlocks.CRYO_FRAME,
             new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<?> CRYO_GEYSER = ITEMS.registerSimpleBlockItem(UnderfrostBlocks.CRYO_GEYSER);
+    public static final DeferredItem<?> ICICLE = ITEMS.registerSimpleBlockItem(UnderfrostBlocks.ICICLE);
+    public static final DeferredItem<?> THIN_ICE = ITEMS.registerSimpleBlockItem(UnderfrostBlocks.THIN_ICE);
 
     public static final DeferredItem<DeferredSpawnEggItem> FROST_SKELETON_EGG = ITEMS.registerItem("frost_skeleton_spawn_egg",
             p -> new DeferredSpawnEggItem(UnderfrostEntities.FROST_SKELETON, 0xC9DCEC, 0x4FB8E8, p));
@@ -65,6 +67,8 @@ public final class UnderfrostItems {
                 out.accept(FROST_CRYSTAL_CLUSTER);
                 out.accept(FROZEN_BLAZE);
                 out.accept(CRYO_GEYSER);
+                out.accept(ICICLE);
+                out.accept(THIN_ICE);
                 out.accept(FROST_SKELETON_EGG);
                 out.accept(FROST_WRAITH_EGG);
             })

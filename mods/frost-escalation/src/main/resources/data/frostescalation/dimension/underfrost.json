@@ -10,8 +10,35 @@
           "biome": "frostescalation:nitrogen_sea",
           "parameters": {
             "temperature": [
+              -0.15,
+              2.0
+            ],
+            "humidity": [
               -2.0,
               2.0
+            ],
+            "continentalness": [
+              -2.0,
+              -0.1
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "frostescalation:ice_hummocks",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              -0.15
             ],
             "humidity": [
               -2.0,
@@ -68,8 +95,35 @@
               2.0
             ],
             "humidity": [
+              -0.03,
+              2.0
+            ],
+            "continentalness": [
+              0.03,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              -0.45
+            ],
+            "weirdness": [
               -2.0,
               2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "frostescalation:frozen_soul_valley",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              -0.03
             ],
             "continentalness": [
               0.03,

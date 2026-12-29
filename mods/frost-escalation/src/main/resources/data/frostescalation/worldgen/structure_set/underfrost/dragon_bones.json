@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "frostescalation:underfrost/dragon_bones",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 3,
+    "salt": 1408117734,
+    "exclusion_zone": {
+      "other_set": "frostescalation:underfrost/buildings",
+      "chunk_count": 3
+    }
+  }
+}

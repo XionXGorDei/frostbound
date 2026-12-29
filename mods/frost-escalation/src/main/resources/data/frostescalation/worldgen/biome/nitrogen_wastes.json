@@ -89,7 +89,9 @@
       "frostescalation:underfrost/soul_sand_disks",
       "frostescalation:underfrost/gravel_disks"
     ],
-    [],
+    [
+      "frostescalation:underfrost/icicles"
+    ],
     [
       "frostescalation:underfrost/nitrogen_springs"
     ],

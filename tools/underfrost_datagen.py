@@ -67,20 +67,24 @@ DIMENSION_TYPE = {
     "monster_spawn_light_level": uniform(0, 7), "monster_spawn_block_light_limit": 0,
 }
 
-BIOMES = ["nitrogen_sea", "nitrogen_wastes", "crystal_forest", "dragon_peaks"]
+BIOMES = ["nitrogen_sea", "ice_hummocks", "nitrogen_wastes", "crystal_forest", "frozen_soul_valley", "dragon_peaks"]
 
 
-def climate(continentalness, erosion=(-2.0, 2.0)):
-    return {"temperature": [-2.0, 2.0], "humidity": [-2.0, 2.0], "continentalness": list(continentalness),
+def climate(continentalness, erosion=(-2.0, 2.0), temperature=(-2.0, 2.0), humidity=(-2.0, 2.0)):
+    return {"temperature": list(temperature), "humidity": list(humidity), "continentalness": list(continentalness),
             "erosion": list(erosion), "weirdness": [-2.0, 2.0], "depth": 0.0, "offset": 0.0}
 
 
 # Continentalness = the island noise (same function the terrain uses); erosion = how mountainous a spot is (-1 flat,
-# 1 on a ridge). Coast and sea thresholds match the land spline in the height function below.
+# 1 on a ridge). Coast and sea thresholds match the land spline in the height function below. The large-scale
+# temperature noise freezes part of the sea into the ice hummocks; the vegetation (humidity) noise turns part of the
+# lowlands into the frozen soul valley.
 BIOME_SOURCE = {"type": "minecraft:multi_noise", "biomes": [
-    {"biome": F("nitrogen_sea"), "parameters": climate((-2.0, -0.10))},
+    {"biome": F("nitrogen_sea"), "parameters": climate((-2.0, -0.10), temperature=(-0.15, 2.0))},
+    {"biome": F("ice_hummocks"), "parameters": climate((-2.0, -0.10), temperature=(-2.0, -0.15))},
     {"biome": F("nitrogen_wastes"), "parameters": climate((-0.10, 0.03))},
-    {"biome": F("crystal_forest"), "parameters": climate((0.03, 2.0), (-2.0, -0.45))},
+    {"biome": F("crystal_forest"), "parameters": climate((0.03, 2.0), (-2.0, -0.45), humidity=(-0.03, 2.0))},
+    {"biome": F("frozen_soul_valley"), "parameters": climate((0.03, 2.0), (-2.0, -0.45), humidity=(-2.0, -0.03))},
     {"biome": F("dragon_peaks"), "parameters": climate((0.03, 2.0), (-0.45, 2.0))},
 ]}
 
@@ -205,7 +209,18 @@ SURFACE_RULE = seq(
                 block("minecraft:snow_block"))),
             block("minecraft:gravel"))),
         cond(UNDER_FLOOR, cond(DRY, block("minecraft:snow_block"))))),
-    cond(biome_is("nitrogen_wastes", "nitrogen_sea"), seq(
+    # Soul soil and soul sand where the frozen souls lie, a few snowdrifts, permafrost on the slopes. No snow layers on
+    # top (no freeze_top_layer here): the souls keep the ground bare.
+    cond(biome_is("frozen_soul_valley"), seq(
+        cond(ON_FLOOR, seq(
+            cond(DRY, seq(
+                cond(STEEP, block(PERMA)),
+                cond(threshold("minecraft:surface", 0.6, 99.0), block("minecraft:snow_block")),
+                cond(threshold("minecraft:soul_sand_layer", -0.25, 0.25), block("minecraft:soul_sand")),
+                block("minecraft:soul_soil"))),
+            block("minecraft:soul_soil"))),
+        cond(UNDER_FLOOR, block("minecraft:soul_soil")))),
+    cond(biome_is("nitrogen_wastes", "nitrogen_sea", "ice_hummocks"), seq(
         cond(ON_FLOOR, seq(
             cond(DRY, seq(
                 cond(threshold("minecraft:gravel", 0.35, 99.0), block("minecraft:gravel")),
@@ -314,6 +329,10 @@ CONFIGURED = {
         "placements_require_layer0_alternate": True,
         "outer_wall_distance": uniform(4, 6), "distribution_points": uniform(3, 4), "point_offset": uniform(1, 2),
         "min_gen_offset": -16, "max_gen_offset": 16, "noise_multiplier": 0.05, "invalid_blocks_threshold": 1}},
+    "underfrost/icicles": {"type": F("icicles"), "config": {}},
+    "underfrost/ice_sheet": {"type": F("ice_sheet"), "config": {}},
+    "underfrost/soul_fire_patch": patch(simple(state("minecraft:soul_fire")), 20, 5,
+                                        [on_ground(["minecraft:soul_soil", "minecraft:soul_sand"])]),
     "underfrost/nitrogen_spring": {"type": "minecraft:spring_feature", "config": {
         "state": state(F("liquid_nitrogen"), falling=True), "requires_block_below": True, "rock_count": 4, "hole_count": 1,
         "valid_blocks": [PERMA, SLATE, "minecraft:packed_ice", "minecraft:snow_block"]}},
@@ -341,12 +360,24 @@ def height(lo, hi):
                                                           "max_inclusive": {"absolute": hi}}}
 
 
+def scan_up_to_ceiling(steps=12):
+    """Climbs through air to the first solid block above, then steps back down into the air right under it."""
+    return [{"type": "minecraft:environment_scan", "direction_of_search": "up", "max_steps": steps,
+             "target_condition": {"type": "minecraft:solid"},
+             "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+            {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": -1}]
+
+
 def heightmap(kind="MOTION_BLOCKING"):
     return {"type": "minecraft:heightmap", "heightmap": kind}
 
 
 # One global order per decoration step; each biome uses an in-order subset (the feature sorter refuses cycles).
 PLACED = {
+    "lakes": [
+        # Once per chunk at the chunk corner; the feature checks the biome of every column itself.
+        ("underfrost/ice_sheet", F("underfrost/ice_sheet"), []),
+    ],
     "local_modifications": [
         ("underfrost/ice_boulders", F("underfrost/ice_boulder"), [rarity(3), SQUARE, heightmap(), BIOME]),
     ],
@@ -367,6 +398,9 @@ PLACED = {
         ("underfrost/soul_sand_disks", F("underfrost/soul_sand_disk"), [count(2), SQUARE, heightmap("OCEAN_FLOOR_WG"), BIOME]),
         ("underfrost/gravel_disks", F("underfrost/gravel_disk"), [count(2), SQUARE, heightmap("OCEAN_FLOOR_WG"), BIOME]),
     ],
+    "underground_decoration": [
+        ("underfrost/icicles", F("underfrost/icicles"), [count(70), SQUARE, height(8, 200)] + scan_up_to_ceiling() + [BIOME]),
+    ],
     "fluid_springs": [
         ("underfrost/nitrogen_springs", F("underfrost/nitrogen_spring"), [count(8), SQUARE, height(56, 200), BIOME]),
     ],
@@ -375,6 +409,7 @@ PLACED = {
          [count(7), SQUARE, heightmap(), on_ground([PERMA, "minecraft:snow_block", "minecraft:packed_ice"]), BIOME]),
         ("underfrost/crystal_clusters", F("underfrost/crystal_clusters"), [count(2), SQUARE, heightmap(), BIOME]),
         ("underfrost/nether_wart", F("underfrost/nether_wart_patch"), [rarity(2), SQUARE, heightmap(), BIOME]),
+        ("underfrost/soul_fire", F("underfrost/soul_fire_patch"), [rarity(3), SQUARE, heightmap(), BIOME]),
     ],
     "top_layer_modification": [
         ("underfrost/freeze_top_layer", "minecraft:freeze_top_layer", [BIOME]),
@@ -394,9 +429,17 @@ BIOME_DEFS = {
         "music": "minecraft:music.overworld.deep_dark",
         "monsters": [("frostescalation:frost_wraith", 20, 1, 1)],
     },
+    "ice_hummocks": {
+        "fog": 0x8BA3B8, "features": ["underfrost/ice_sheet"] + COMMON + ["underfrost/gravel_disks", "underfrost/freeze_top_layer"],
+        "particle": ("minecraft:snowflake", 0.02), "sound": "blizzard",
+        "music": "minecraft:music.overworld.snowy_slopes",
+        "monsters": [("minecraft:stray", 30, 1, 3), ("frostescalation:frost_wraith", 15, 1, 1),
+                     ("frostescalation:frost_skeleton", 10, 1, 2)],
+    },
     "nitrogen_wastes": {
         "fog": 0x1D4D59, "features": ["underfrost/ice_boulders", "underfrost/geyser_fields"] + COMMON
-        + ["underfrost/soul_sand_disks", "underfrost/gravel_disks", "underfrost/nitrogen_springs", "underfrost/nether_wart"],
+        + ["underfrost/soul_sand_disks", "underfrost/gravel_disks", "underfrost/icicles", "underfrost/nitrogen_springs",
+           "underfrost/nether_wart"],
         "particle": ("minecraft:white_ash", 0.012), "sound": "soul_sand_valley",
         "music": "minecraft:music.overworld.deep_dark",
         "monsters": [("frostescalation:frost_skeleton", 40, 1, 3), ("frostescalation:frost_wraith", 12, 1, 1),
@@ -404,14 +447,24 @@ BIOME_DEFS = {
     },
     "crystal_forest": {
         "fog": 0x2A2558, "features": ["underfrost/crystal_geodes"] + COMMON
-        + ["underfrost/nitrogen_springs", "underfrost/crystal_pillars", "underfrost/crystal_clusters", "underfrost/freeze_top_layer"],
+        + ["underfrost/icicles", "underfrost/nitrogen_springs", "underfrost/crystal_pillars", "underfrost/crystal_clusters",
+           "underfrost/freeze_top_layer"],
         "particle": ("minecraft:end_rod", 0.0015), "sound": "warped_forest",
         "music": "minecraft:music.overworld.lush_caves",
         "monsters": [("frostescalation:frost_skeleton", 60, 1, 3), ("minecraft:stray", 25, 1, 3), ("minecraft:enderman", 6, 1, 2)],
     },
+    "frozen_soul_valley": {
+        "fog": 0x1E3A55, "features": ["underfrost/ice_boulders"] + COMMON
+        + ["underfrost/soul_sand_disks", "underfrost/icicles", "underfrost/nitrogen_springs", "underfrost/nether_wart",
+           "underfrost/soul_fire"],
+        "particle": ("minecraft:soul", 0.0015), "sound": "soul_sand_valley",
+        "music": "minecraft:music.nether.soul_sand_valley",
+        "monsters": [("frostescalation:frost_skeleton", 50, 1, 3), ("frostescalation:frost_wraith", 20, 1, 1),
+                     ("minecraft:stray", 20, 1, 3)],
+    },
     "dragon_peaks": {
         "fog": 0x4A5B78, "features": ["underfrost/ice_spikes"] + COMMON
-        + ["underfrost/nitrogen_springs", "underfrost/crystal_clusters", "underfrost/freeze_top_layer"],
+        + ["underfrost/icicles", "underfrost/nitrogen_springs", "underfrost/crystal_clusters", "underfrost/freeze_top_layer"],
         "particle": ("minecraft:snowflake", 0.012), "sound": "blizzard",
         "music": "minecraft:music.overworld.frozen_peaks",
         "monsters": [("frostescalation:frost_skeleton", 50, 1, 2), ("minecraft:stray", 20, 1, 3)],
@@ -556,6 +609,13 @@ BLOCK_MODELS = {
                                  "east": {"uv": [0, 0, 16, 16], "texture": "#portal"},
                                  "west": {"uv": [0, 0, 16, 16], "texture": "#portal"}}}]},
     "liquid_nitrogen": {"textures": {"particle": V + "water_still"}},
+    "icicle_tip": {"parent": "minecraft:block/pointed_dripstone", "render_type": "minecraft:cutout", "textures": {"cross": O + "icicle_tip"}},
+    "icicle_middle": {"parent": "minecraft:block/pointed_dripstone", "render_type": "minecraft:cutout",
+                      "textures": {"cross": O + "icicle_middle"}},
+    "icicle_base": {"parent": "minecraft:block/pointed_dripstone", "render_type": "minecraft:cutout", "textures": {"cross": O + "icicle_base"}},
+    # Vanilla frosted ice is exactly a thin crust that cracks in four stages.
+    **{f"thin_ice_{i}": {"parent": "minecraft:block/cube_all", "render_type": "minecraft:translucent",
+                         "textures": {"all": V + f"frosted_ice_{i}"}} for i in range(4)},
 }
 
 SIMPLE_STATES = ["permafrost", "frost_slate", "cryo_quartz_ore", "relic_ice", "frostlight", "frost_crystal", "frozen_blaze",
@@ -578,6 +638,8 @@ def blockstates():
     out["cryo_geyser"] = {"variants": {"phase=idle": {"model": F("block/cryo_geyser")},
                                        "phase=rumbling": {"model": F("block/cryo_geyser")},
                                        "phase=erupting": {"model": F("block/cryo_geyser_active")}}}
+    out["icicle"] = {"variants": {f"part={p}": {"model": F(f"block/icicle_{p}")} for p in ("tip", "middle", "base")}}
+    out["thin_ice"] = {"variants": {f"age={i}": {"model": F(f"block/thin_ice_{i}")} for i in range(4)}}
     return out
 
 
@@ -589,6 +651,8 @@ def item_models():
     out["insulated_bucket"] = {"parent": gen, "textures": {"layer0": "minecraft:item/bucket", "layer1": F("item/insulated_bucket_band")}}
     out["liquid_nitrogen_bucket"] = {"parent": gen, "textures": {"layer0": "minecraft:item/bucket", "layer1": F("item/nitrogen_fill"),
                                                                  "layer2": F("item/insulated_bucket_band")}}
+    out["icicle"] = {"parent": gen, "textures": {"layer0": F("item/icicle")}}
+    out["thin_ice"] = {"parent": F("block/thin_ice_0")}
     out["ice_charge"] = {"parent": gen, "textures": {"layer0": "minecraft:item/snowball"}}
     out["frost_skeleton_spawn_egg"] = {"parent": "minecraft:item/template_spawn_egg"}
     out["frost_wraith_spawn_egg"] = {"parent": "minecraft:item/template_spawn_egg"}
@@ -634,6 +698,8 @@ BLOCK_LOOT = {
         {"function": "minecraft:explosion_decay"}]}),
     "frozen_blaze": loot_silk_or("frozen_blaze", None),
     "cryo_geyser": loot_silk_or("cryo_geyser", {"type": "minecraft:item", "name": F("permafrost")}),
+    "icicle": loot_silk_or("icicle", None),
+    "thin_ice": loot_silk_or("thin_ice", None),
 }
 
 
@@ -693,9 +759,15 @@ TAGS = {
     data("minecraft", "tags", "entity_type", "freeze_immune_entity_types.json"): {"values": [F("frost_skeleton"), F("frost_wraith")]},
     data("minecraft", "tags", "entity_type", "skeletons.json"): {"values": [F("frost_skeleton")]},
     data("minecraft", "tags", "entity_type", "undead.json"): {"values": [F("frost_skeleton")]},
+    data("minecraft", "tags", "damage_type", "damages_helmet.json"): {"values": [F("falling_icicle")]},
+    # Bone fossils of the Nether stand in the soul valley instead (the vanilla structure, our biome added to its list).
+    data("minecraft", "tags", "worldgen", "biome", "has_structure", "nether_fossil.json"): {"values": [F("frozen_soul_valley")]},
+}
+DAMAGE_TYPES = {
+    "falling_icicle": {"message_id": "frostescalation.falling_icicle", "scaling": "when_caused_by_living_non_player", "exhaustion": 0.1},
 }
 PICKAXE = [F(n) for n in ["permafrost", "frost_slate", "cryo_quartz_ore", "relic_ice", "frost_crystal", "frost_crystal_cluster",
-                          "frozen_blaze", "cryo_frame", "cryo_geyser"]]
+                          "frozen_blaze", "cryo_frame", "cryo_geyser", "icicle", "thin_ice"]]
 
 # Ice and Fire: biome tags decide where its structures and creatures appear. Ours replace its lists.
 IAF_TAGS = {
@@ -765,6 +837,17 @@ LANG = {
     "biome.frostescalation.nitrogen_wastes": ("Nitrogen Wastes", "Азотные пустоши"),
     "biome.frostescalation.crystal_forest": ("Crystal Forest", "Хрустальный лес"),
     "biome.frostescalation.dragon_peaks": ("Dragon Peaks", "Драконьи пики"),
+    "biome.frostescalation.ice_hummocks": ("Ice Hummocks", "Ледяные торосы"),
+    "biome.frostescalation.frozen_soul_valley": ("Valley of Frozen Souls", "Долина замёрзших душ"),
+    "block.frostescalation.icicle": ("Icicle", "Сосулька"),
+    "subtitles.frostescalation.underfrost_portal_ambient": ("Cryo portal hums", "Гудит криопортал"),
+    "subtitles.frostescalation.underfrost_portal_trigger": ("Cryo portal swells", "Криопортал нарастает"),
+    "subtitles.frostescalation.underfrost_portal_travel": ("Passed through the cryo portal", "Переход через криопортал"),
+    "subtitles.frostescalation.underfrost_portal_ignite": ("Cryo frame lights up", "Зажглась криорамка"),
+    "block.frostescalation.thin_ice": ("Thin Ice", "Тонкий лёд"),
+    "death.attack.frostescalation.falling_icicle": ("%1$s was impaled by a falling icicle", "%1$s пронзила падающая сосулька"),
+    "death.attack.frostescalation.falling_icicle.player": ("%1$s was impaled by a falling icicle while fighting %2$s",
+                                                           "%1$s пронзила падающая сосулька в бою с %2$s"),
     "itemGroup.frostescalation.underfrost": ("The Underfrost", "Нижняя Стужа"),
     "message.frostescalation.nether_sealed": ("The way to the Nether is sealed by ice. The way down lies through the Underfrost.",
                                               "Путь в Незер скован льдом. Вниз теперь ведёт Нижняя Стужа."),
@@ -877,6 +960,8 @@ def main():
         write(data("minecraft", "recipe", name + ".json"), r)
     for path, t in TAGS.items():
         write(path, t)
+    for name, d in DAMAGE_TYPES.items():
+        write(data(NS, "damage_type", name + ".json"), d)
     pick = data("minecraft", "tags", "block", "mineable", "pickaxe.json")
     current = json.load(open(pick, encoding="utf-8"))["values"] if os.path.exists(pick) else []
     write(pick, {"values": current + [b for b in PICKAXE if b not in current]})

@@ -16,6 +16,8 @@
     "frostescalation:furnace_casing",
     "frostescalation:furnace_grate",
     "frostescalation:furnace_flue",
-    "frostescalation:furnace_part"
+    "frostescalation:furnace_part",
+    "frostescalation:icicle",
+    "frostescalation:thin_ice"
   ]
 }

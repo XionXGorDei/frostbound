@@ -36,3 +36,12 @@ config="frostescalation.mixins.json"
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+# Optional: when Cataclysm is installed, load after it, so the Underfrost's spacing of its Nether arenas (moved into the
+# dragon peaks) wins over its own structure sets.
+[[dependencies.${mod_id}]]
+    modId="cataclysm"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

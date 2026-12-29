@@ -1,0 +1,13 @@
+{
+  "type": "frostescalation:underfrost_site",
+  "biomes": "#frostescalation:has_structure/underfrost_cryo_station",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "start_pool": "frostescalation:underfrost/cryo_station",
+  "footprint": 8,
+  "max_slope": 5,
+  "min_y": 50,
+  "max_y": 140,
+  "sink": 1
+}

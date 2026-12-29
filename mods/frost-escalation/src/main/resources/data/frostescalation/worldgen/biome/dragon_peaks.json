@@ -75,7 +75,9 @@
       "frostescalation:underfrost/frozen_blazes",
       "frostescalation:underfrost/packed_ice_veins"
     ],
-    [],
+    [
+      "frostescalation:underfrost/icicles"
+    ],
     [
       "frostescalation:underfrost/nitrogen_springs"
     ],

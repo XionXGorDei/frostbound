@@ -6,13 +6,16 @@ import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.underfrost.block.CryoGeyserBlock;
 import dev.frostbound.escalation.underfrost.block.CryoGeyserBlockEntity;
 import dev.frostbound.escalation.underfrost.block.FrozenBlazeBlock;
+import dev.frostbound.escalation.underfrost.block.IcicleBlock;
 import dev.frostbound.escalation.underfrost.block.NitrogenBlock;
+import dev.frostbound.escalation.underfrost.block.ThinIceBlock;
 import dev.frostbound.escalation.underfrost.portal.UnderfrostPortalBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -82,6 +85,14 @@ public final class UnderfrostBlocks {
             p -> new NitrogenBlock(UnderfrostFluids.SOURCE.get(), p),
             BlockBehaviour.Properties.of().mapColor(MapColor.ICE).replaceable().noCollission().strength(100.0f)
                     .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY).lightLevel(s -> 10));
+
+    /** Hangs under ceilings and overhangs; falls on whoever walks below (hazard, see IcicleBlock). */
+    public static final DeferredBlock<IcicleBlock> ICICLE = BLOCKS.registerBlock("icicle", IcicleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.ICE).noOcclusion().strength(0.4f).sound(SoundType.GLASS)
+                    .pushReaction(PushReaction.DESTROY).isRedstoneConductor((s, l, p) -> false));
+    /** Thin ice over the nitrogen of the hummocks; cracks under weight (hazard, see ThinIceBlock). */
+    public static final DeferredBlock<ThinIceBlock> THIN_ICE = BLOCKS.registerBlock("thin_ice", ThinIceBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.ICE).strength(0.3f).lightLevel(s -> 0));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CryoGeyserBlockEntity>> GEYSER_ENTITY =

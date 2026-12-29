@@ -1,0 +1,13 @@
+{
+  "type": "frostescalation:underfrost_site",
+  "biomes": "#frostescalation:has_structure/underfrost_dragon_bones",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "start_pool": "frostescalation:underfrost/dragon_bones",
+  "footprint": 12,
+  "max_slope": 6,
+  "min_y": 50,
+  "max_y": 130,
+  "sink": 2
+}

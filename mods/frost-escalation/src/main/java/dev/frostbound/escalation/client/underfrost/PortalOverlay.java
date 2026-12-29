@@ -3,6 +3,7 @@ package dev.frostbound.escalation.client.underfrost;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import dev.frostbound.escalation.underfrost.UnderfrostBlocks;
+import dev.frostbound.escalation.underfrost.UnderfrostSounds;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,7 +11,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -40,7 +40,7 @@ final class PortalOverlay {
         boolean inside = touchingPortal(mc.level, player);
         if (inside) {
             if (!wasInside) {
-                mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.PORTAL_TRIGGER, 1.6f, 0.25f));
+                mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(UnderfrostSounds.PORTAL_TRIGGER.get(), 1.0f, 0.5f));
             }
             intensity = Math.min(1f, intensity + 1f / 70f);
         } else {

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import dev.frostbound.escalation.underfrost.UnderfrostBlocks;
+import dev.frostbound.escalation.underfrost.UnderfrostSounds;
 import dev.frostbound.escalation.underfrost.portal.CryoPortalShape;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -53,8 +54,7 @@ public class CryoIgniterItem extends Item {
             CryoPortalShape portal = shape.get();
             portal.createPortalBlocks();
             BlockPos center = portal.center();
-            level.playSound(null, center, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1.2f, 0.6f);
-            level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.6f);
+            level.playSound(null, center, UnderfrostSounds.PORTAL_IGNITE.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
             if (level instanceof ServerLevel server) {
                 server.sendParticles(ParticleTypes.SNOWFLAKE, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
                         40 + portal.area() * 4, 1.0, 1.5, 1.0, 0.08);

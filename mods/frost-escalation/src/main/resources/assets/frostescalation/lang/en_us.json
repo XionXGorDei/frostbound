@@ -319,5 +319,15 @@
   "gui.frostescalation.furnace.tip.thermometer_hint": "Blue is below +10 °C, already cold. The mark is +20 °C: there the furnace turns the fire down",
   "gui.frostescalation.furnace.tip.upgrade": "Upgrade to T%s. Needs:",
   "gui.frostescalation.furnace.tip.max_tier": "This furnace is at the highest tier",
-  "gui.frostescalation.furnace.too_weak": "not enough power"
+  "gui.frostescalation.furnace.too_weak": "not enough power",
+  "biome.frostescalation.ice_hummocks": "Ice Hummocks",
+  "biome.frostescalation.frozen_soul_valley": "Valley of Frozen Souls",
+  "block.frostescalation.icicle": "Icicle",
+  "block.frostescalation.thin_ice": "Thin Ice",
+  "death.attack.frostescalation.falling_icicle": "%1$s was impaled by a falling icicle",
+  "death.attack.frostescalation.falling_icicle.player": "%1$s was impaled by a falling icicle while fighting %2$s",
+  "subtitles.frostescalation.underfrost_portal_ambient": "Cryo portal hums",
+  "subtitles.frostescalation.underfrost_portal_trigger": "Cryo portal swells",
+  "subtitles.frostescalation.underfrost_portal_travel": "Passed through the cryo portal",
+  "subtitles.frostescalation.underfrost_portal_ignite": "Cryo frame lights up"
 }
