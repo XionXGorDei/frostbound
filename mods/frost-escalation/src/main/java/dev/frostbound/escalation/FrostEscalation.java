@@ -54,6 +54,7 @@ public final class FrostEscalation {
         modBus.addListener(FrostEscalation::registerPayloads);
         Underfrost.register(modBus, container);
         dev.frostbound.escalation.furnace.Furnaces.register(modBus, container);
+        dev.frostbound.escalation.heating.Heating.register(modBus, container);
 
         NeoForge.EVENT_BUS.register(DayTicker.class);
         NeoForge.EVENT_BUS.register(MobScaling.class);
@@ -68,6 +69,7 @@ public final class FrostEscalation {
             dev.frostbound.escalation.client.ClientSetup.init(modBus, container);
             dev.frostbound.escalation.client.underfrost.UnderfrostClient.init(modBus);
             dev.frostbound.escalation.client.furnace.FurnaceClient.init(modBus);
+            dev.frostbound.escalation.client.heating.HeatingClient.init(modBus);
         }
     }
 

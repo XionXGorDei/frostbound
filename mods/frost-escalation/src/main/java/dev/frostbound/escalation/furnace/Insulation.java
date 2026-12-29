@@ -63,6 +63,8 @@ public final class Insulation {
      */
     public static boolean blocks(BlockGetter level, BlockPos pos, BlockState state, Direction dir) {
         if (state.isAir()) return false;
+        // a heat pipe through a wall is sealed in it: no hole around the pipe
+        if (state.getBlock() instanceof dev.frostbound.escalation.heating.HeatPipeBlock) return true;
         // an open fence gate is a hole; a closed one, a fence or bars let air through like a gap
         if (state.is(LEAKY)) return !(state.hasProperty(BlockStateProperties.OPEN) && state.getValue(BlockStateProperties.OPEN));
         Byte known = COVER.get(state);

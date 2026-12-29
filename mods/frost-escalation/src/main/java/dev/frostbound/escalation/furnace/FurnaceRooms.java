@@ -26,7 +26,7 @@ public final class FurnaceRooms {
 
     private FurnaceRooms() {}
 
-    static void put(Level level, BlockPos heart, HeatRoom room, double celsius) {
+    public static void put(Level level, BlockPos heart, HeatRoom room, double celsius) {
         if (!room.exists()) {
             Map<BlockPos, Entry> map = ROOMS.get(level.dimension());
             if (map != null) map.remove(heart);
@@ -36,7 +36,7 @@ public final class FurnaceRooms {
     }
 
     /** {@code celsius} at the casing, fading to nothing at {@code radius} blocks from it; 0 removes the heater. */
-    static void heat(Level level, BlockPos heart, AABB body, double celsius, double radius) {
+    public static void heat(Level level, BlockPos heart, AABB body, double celsius, double radius) {
         if (celsius <= 0) {
             Map<BlockPos, Heater> map = HEATERS.get(level.dimension());
             if (map != null) map.remove(heart);
@@ -45,7 +45,7 @@ public final class FurnaceRooms {
         HEATERS.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(heart.immutable(), new Heater(body, celsius, radius));
     }
 
-    static void remove(Level level, BlockPos heart) {
+    public static void remove(Level level, BlockPos heart) {
         Map<BlockPos, Entry> rooms = ROOMS.get(level.dimension());
         if (rooms != null) rooms.remove(heart);
         Map<BlockPos, Heater> heaters = HEATERS.get(level.dimension());

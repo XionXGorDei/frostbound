@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:reactor_plate",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "plate"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:reactor_casing",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "casing"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:cryo_glass",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "glass"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:superconducting_coil",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "coil"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:reactor_core",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "core"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:reactor_energy_port",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "energy"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:reactor_nitrogen_port",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "nitrogen"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:heat_outlet",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:reactor_part",
+                  "properties": {
+                    "kind": "outlet"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

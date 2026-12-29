@@ -116,4 +116,4 @@
 [upgrades]
 	#Items taken from the inventory for an upgrade: "id", "id*count" or "#tag*count"
 	tier2 = ["frostescalation:thermal_element", "frostescalation:frost_shard*4", "#c:ingots/brass*8"]
-	tier3 = ["frostescalation:frost_core*2", "minecraft:blaze_rod*4", "#c:plates/steel*8"]
+	tier3 = ["#c:plates/steel*8", "frostbound:heating_coil*2", "frostbound:restored_mechanism", "frostescalation:frost_shard*4"]

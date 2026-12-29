@@ -21,8 +21,13 @@ public record UpgradeCost(@Nullable Item item, @Nullable TagKey<Item> tag, int c
     /** Cost of going from {@code tier} to the next one; empty list = no further tier. */
     public static List<UpgradeCost> forTier(int tier) {
         if (tier >= 3) return List.of();
+        return of((tier == 1 ? FurnaceConfig.UPGRADE_T2 : FurnaceConfig.UPGRADE_T3).get());
+    }
+
+    /** Costs written in a config list; entries that do not parse are left out. */
+    public static List<UpgradeCost> of(List<? extends String> entries) {
         List<UpgradeCost> list = new ArrayList<>();
-        for (String s : (tier == 1 ? FurnaceConfig.UPGRADE_T2 : FurnaceConfig.UPGRADE_T3).get()) {
+        for (String s : entries) {
             UpgradeCost cost = parse(s);
             if (cost != null) list.add(cost);
         }

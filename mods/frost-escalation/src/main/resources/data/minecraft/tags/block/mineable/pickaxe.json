@@ -16,6 +16,23 @@
     "frostescalation:furnace_casing",
     "frostescalation:furnace_grate",
     "frostescalation:furnace_flue",
-    "frostescalation:furnace_part"
+    "frostescalation:furnace_part",
+    "frostescalation:boiler_plate",
+    "frostescalation:heat_outlet",
+    "frostescalation:reactor_core",
+    "frostescalation:reactor_plate",
+    "frostescalation:reactor_casing",
+    "frostescalation:cryo_glass",
+    "frostescalation:superconducting_coil",
+    "frostescalation:reactor_energy_port",
+    "frostescalation:reactor_nitrogen_port",
+    "frostescalation:boiler_heart",
+    "frostescalation:reactor_controller",
+    "frostescalation:heat_pipe",
+    "frostescalation:insulated_heat_pipe",
+    "frostescalation:radiator",
+    "frostescalation:cryo_condenser",
+    "frostescalation:boiler_part",
+    "frostescalation:reactor_part"
   ]
 }

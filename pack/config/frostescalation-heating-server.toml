@@ -1,0 +1,99 @@
+#Heat pipes and radiators: how furnace II and III heat rooms
+[network]
+	#Most heat one radiator gives its room (units per second). Big rooms need several.
+	# Default: 6000.0
+	# Range: 1.0 ~ 1000000.0
+	radiatorPower = 6000.0
+	#Most air (blocks) of the room around one radiator
+	# Default: 3000
+	# Range: 1 ~ 100000
+	radiatorRoomVolume = 3000
+	#How far from the radiator its room may reach
+	# Default: 16
+	# Range: 1 ~ 64
+	radiatorReach = 16
+	#Share of the heat a bare copper heat pipe loses per block
+	# Default: 0.01
+	# Range: 0.0 ~ 1.0
+	bareLoss = 0.01
+	#... and an insulated (felt) one
+	# Default: 0.001
+	# Range: 0.0 ~ 1.0
+	insulatedLoss = 0.001
+
+[boiler]
+	#Furnace II, the boiler house: heat at full fire per tier (units per second)
+	power = [20000, 40000, 80000]
+	#Heat out of one coal per tier (the settlement furnace T1 gets 240000)
+	heatPerCoal = [600000, 720000, 900000]
+	#Radiators one boiler can feed, per tier (its own room comes on top)
+	radiators = [2, 4, 7]
+	#Longest heat main, in pipe blocks, per tier
+	pipeLength = [32, 64, 128]
+	#Most air of the boiler's own room, per tier
+	roomVolume = [1600, 3200, 6000]
+	#Degrees the burning boiler adds right at its casing, per tier (fades to nothing at 7 blocks)
+	radiantCelsius = [45.0, 55.0, 65.0]
+	#Liquid fuels: "fluid id=burn ticks per bucket" (a coal is 1600)
+	liquidFuels = ["immersiveengineering:creosote=800", "immersiveengineering:plantoil=1600", "immersiveengineering:ethanol=3200", "immersiveengineering:biodiesel=6400", "minecraft:lava=20000"]
+	#Liquid fuel tank, mB
+	# Default: 8000
+	# Range: 1000 ~ 1000000
+	tank = 8000
+	#Upgrade costs: "id", "id*count" or "#tag*count"
+	upgradeTier2 = ["#c:ingots/brass*8", "create:precision_mechanism*2", "frostescalation:frost_shard*4", "frostbound:felt*16"]
+	upgradeTier3 = ["frostescalation:frost_core", "frostbound:frost_steel*4", "#c:plates/steel*8", "frostbound:control_unit*2"]
+
+[reactor]
+	#Furnace III, the thaw reactor: heat at full power per tier (units per second)
+	power = [60000, 100000, 150000]
+	#Energy (FE) per unit of heat
+	# Default: 1.0
+	# Range: 0.0 ~ 1000.0
+	fePerHeat = 1.0
+	#Energy buffer, FE
+	# Default: 2000000
+	# Range: > 1000
+	energyCapacity = 2000000
+	#Liquid nitrogen cooling the coils at full power, mB per second, per tier
+	nitrogenPerSecond = [2, 4, 8]
+	#Share of the power left without nitrogen
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	dryFactor = 0.5
+	#Nitrogen tank, mB
+	# Default: 16000
+	# Range: 1000 ~ 1000000
+	tank = 16000
+	#Radiators one reactor can feed, per tier
+	radiators = [10, 16, 24]
+	#Longest heat main, in pipe blocks, per tier
+	pipeLength = [64, 128, 256]
+	#Seconds the core needs to reach full power
+	# Default: 60
+	# Range: 1 ~ 3600
+	warmupSeconds = 60
+	upgradeTier2 = ["frostescalation:relic_ice*4", "mekanism:elite_control_circuit*2", "frostescalation:frostlight*8"]
+	upgradeTier3 = ["frostescalation:frost_core", "mekanism:ultimate_control_circuit*2", "frostbound:ice_lens*4", "frostbound:frost_steel*8"]
+
+[condenser]
+	#Cryo condenser: liquid nitrogen out of the air at full cold, mB per second
+	# Default: 20
+	# Range: 1 ~ 10000
+	rate = 20
+	#Energy it takes while working, FE per tick
+	# Default: 400
+	# Range: 0 ~ 1000000
+	energyPerTick = 400
+	#It starts to work below this outside temperature, Celsius
+	# Default: -5.0
+	# Range: -100.0 ~ 50.0
+	startCelsius = -5.0
+	#... and works at full speed at or below this one
+	# Default: -40.0
+	# Range: -200.0 ~ 50.0
+	fullCelsius = -40.0
+	#Its tank, mB
+	# Default: 8000
+	# Range: 1000 ~ 1000000
+	tank = 8000

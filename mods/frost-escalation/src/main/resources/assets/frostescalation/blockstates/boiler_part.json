@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "kind=firebrick": {
+      "model": "frostescalation:block/boiler_part_firebrick"
+    },
+    "kind=plate": {
+      "model": "frostescalation:block/boiler_part_plate"
+    },
+    "kind=outlet": {
+      "model": "frostescalation:block/boiler_part_outlet"
+    },
+    "kind=flue": {
+      "model": "frostescalation:block/boiler_part_flue"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "kind=plate": {
+      "model": "frostescalation:block/reactor_part_plate"
+    },
+    "kind=casing": {
+      "model": "frostescalation:block/reactor_part_casing"
+    },
+    "kind=glass": {
+      "model": "frostescalation:block/reactor_part_glass"
+    },
+    "kind=coil": {
+      "model": "frostescalation:block/reactor_part_coil"
+    },
+    "kind=core": {
+      "model": "frostescalation:block/reactor_part_core"
+    },
+    "kind=energy": {
+      "model": "frostescalation:block/reactor_part_energy"
+    },
+    "kind=nitrogen": {
+      "model": "frostescalation:block/reactor_part_nitrogen"
+    },
+    "kind=outlet": {
+      "model": "frostescalation:block/reactor_part_outlet"
+    }
+  }
+}

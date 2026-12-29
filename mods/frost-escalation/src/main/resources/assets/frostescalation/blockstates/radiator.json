@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "frostescalation:block/radiator"
+    },
+    "facing=east": {
+      "model": "frostescalation:block/radiator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "frostescalation:block/radiator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "frostescalation:block/radiator",
+      "y": 270
+    }
+  }
+}

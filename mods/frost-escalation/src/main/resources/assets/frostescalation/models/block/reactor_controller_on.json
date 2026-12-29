@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "frostescalation:block/heating/reactor_controller_front_lit",
+    "side": "frostescalation:block/heating/reactor_casing",
+    "top": "frostescalation:block/heating/frost_panel_dark"
+  }
+}

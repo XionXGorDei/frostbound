@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "frostescalation:block/heating/cryo_glass_block"
+  },
+  "render_type": "minecraft:cutout"
+}

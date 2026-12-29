@@ -88,7 +88,7 @@ INSULATION = {
     "wood": ["#minecraft:planks", "#minecraft:wooden_slabs", "#minecraft:wooden_stairs", "minecraft:bookshelf",
              "minecraft:chiseled_bookshelf", "minecraft:barrel", "minecraft:crafting_table", "minecraft:note_block",
              "minecraft:jukebox", "minecraft:composter"],
-    "poor": ["#c:glass_blocks", "#minecraft:ice", "#c:storage_blocks/iron", "#c:storage_blocks/gold",
+    "poor": ["#c:glass_blocks", "frostescalation:cryo_glass", "#minecraft:ice", "#c:storage_blocks/iron", "#c:storage_blocks/gold",
              "#c:storage_blocks/copper", "minecraft:cut_copper", "minecraft:exposed_copper", "minecraft:weathered_copper",
              "minecraft:oxidized_copper", "minecraft:waxed_copper_block", "minecraft:iron_trapdoor"],
     "thin": ["#minecraft:doors", "#minecraft:trapdoors", "#c:glass_panes"],

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "frostescalation:block/cryo_condenser"
+    },
+    "lit=true": {
+      "model": "frostescalation:block/cryo_condenser_on"
+    }
+  }
+}

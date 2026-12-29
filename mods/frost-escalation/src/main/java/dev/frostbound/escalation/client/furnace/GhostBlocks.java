@@ -46,6 +46,17 @@ public final class GhostBlocks {
         until = level == null ? 0 : level.getGameTime() + payload.ticks();
     }
 
+    /** Ghosts of any machine: block state ids from the server. */
+    public static void show(dev.frostbound.escalation.net.MachineGhostsPayload payload) {
+        GHOSTS.clear();
+        for (int i = 0; i < payload.positions().size() && i < payload.states().size(); i++) {
+            BlockState state = net.minecraft.world.level.block.Block.stateById(payload.states().get(i));
+            if (!state.isAir()) GHOSTS.add(new Ghost(payload.positions().get(i), state));
+        }
+        var level = Minecraft.getInstance().level;
+        until = level == null ? 0 : level.getGameTime() + payload.ticks();
+    }
+
     public static void clear() {
         GHOSTS.clear();
     }

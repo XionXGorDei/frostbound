@@ -108,20 +108,20 @@ public final class FurnaceConfig {
         b.comment("Items taken from the inventory for an upgrade: \"id\", \"id*count\" or \"#tag*count\"");
         UPGRADE_T2 = b.defineList("tier2", List.of("frostescalation:thermal_element", "frostescalation:frost_shard*4",
                 "#c:ingots/brass*8"), o -> o instanceof String);
-        UPGRADE_T3 = b.defineList("tier3", List.of("frostescalation:frost_core*2", "minecraft:blaze_rod*4",
-                "#c:plates/steel*8"), o -> o instanceof String);
+        UPGRADE_T3 = b.defineList("tier3", List.of("#c:plates/steel*8", "frostbound:heating_coil*2",
+                "frostbound:restored_mechanism", "frostescalation:frost_shard*4"), o -> o instanceof String);
         b.pop();
         SPEC = b.build();
     }
 
     private FurnaceConfig() {}
 
-    static int tierValue(ModConfigSpec.ConfigValue<List<? extends Integer>> value, int tier) {
+    public static int tierValue(ModConfigSpec.ConfigValue<List<? extends Integer>> value, int tier) {
         List<? extends Integer> list = value.get();
         return list.get(Math.min(Math.max(tier, 1), list.size()) - 1);
     }
 
-    static double tierDouble(ModConfigSpec.ConfigValue<List<? extends Double>> value, int tier) {
+    public static double tierDouble(ModConfigSpec.ConfigValue<List<? extends Double>> value, int tier) {
         List<? extends Double> list = value.get();
         return list.get(Math.min(Math.max(tier, 1), list.size()) - 1);
     }

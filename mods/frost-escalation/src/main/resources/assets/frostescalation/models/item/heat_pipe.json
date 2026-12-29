@@ -1,0 +1,17 @@
+{
+  "parent": "frostescalation:block/heat_pipe_item",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

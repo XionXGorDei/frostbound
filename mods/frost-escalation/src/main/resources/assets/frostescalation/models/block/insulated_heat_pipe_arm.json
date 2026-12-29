@@ -1,0 +1,64 @@
+{
+  "textures": {
+    "pipe": "frostescalation:block/heating/felt_pipe",
+    "particle": "frostescalation:block/heating/felt_pipe"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pipe",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#pipe",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#pipe",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ],
+          "rotation": 90
+        },
+        "up": {
+          "texture": "#pipe",
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#pipe",
+          "uv": [
+            4,
+            0,
+            12,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -66,19 +66,26 @@ public record HeatRoom(LongOpenHashSet cells, int volume, int faces, double wall
 
     /** Looks at the room around a formed furnace. Runs on the server thread; reads only loaded chunks. */
     public static HeatRoom scan(Level level, BlockPos heart, Direction facing, int maxVolume, int reach) {
-        List<BlockPos> structure = FurnacePattern.positions(heart, facing);
+        // the flue goes up through the roof, its sides are outside: seeds only around the lower three layers
+        return scan(level, FurnacePattern.positions(heart, facing), heart.getY() + 1, FurnacePattern.centre(heart, facing),
+                maxVolume, reach);
+    }
+
+    /**
+     * Looks at the room around any heat giver: {@code structure} is solid and part of no wall, the air next to its
+     * blocks up to {@code seedMaxY} starts the flood fill, {@code reach} is measured from {@code centre}.
+     */
+    public static HeatRoom scan(Level level, List<BlockPos> structure, int seedMaxY, BlockPos centre, int maxVolume, int reach) {
         LongOpenHashSet solid = new LongOpenHashSet();
         for (BlockPos p : structure) solid.add(p.asLong());
         Sky sky = new Sky(level, Math.min(reach, 24));
-        BlockPos centre = FurnacePattern.centre(heart, facing);
         double reach2 = (double) reach * reach;
 
         LongOpenHashSet cells = new LongOpenHashSet();
         LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
         BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos();
-        // seeds: the air around the lower three layers (the flue goes up through the roof, its sides are outside)
         for (BlockPos p : structure) {
-            if (p.getY() > heart.getY() + 1) continue;
+            if (p.getY() > seedMaxY) continue;
             for (Direction d : Direction.values()) {
                 n.setWithOffset(p, d);
                 long key = n.asLong();
