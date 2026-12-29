@@ -22,6 +22,7 @@ import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.stat.ModStats;
 import dev.frostbound.escalation.underfrost.Underfrost;
+import dev.frostbound.escalation.villager.WinterVillagers;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import net.minecraft.resources.ResourceLocation;
@@ -55,6 +56,7 @@ public final class FrostEscalation {
         modBus.addListener(FrostEscalation::registerPayloads);
         Underfrost.register(modBus, container);
         dev.frostbound.escalation.furnace.Furnaces.register(modBus, container);
+        WinterVillagers.register(modBus, container);
 
         NeoForge.EVENT_BUS.register(DayTicker.class);
         NeoForge.EVENT_BUS.register(MobScaling.class);

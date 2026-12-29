@@ -8,7 +8,9 @@
     "JigsawPlacerMixin",
     "SakuraTreeFeatureMixin",
     "StructureCheckAccessor",
-    "StructureManagerAccessor"
+    "StructureManagerAccessor",
+    "villager.VillagerBreedMixin",
+    "villager.VillagerTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
