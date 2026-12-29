@@ -21,6 +21,9 @@ public final class FurnaceConfig {
     public static final ModConfigSpec.IntValue WARMUP_SECONDS;
     public static final ModConfigSpec.IntValue EMBER_SECONDS;
     public static final ModConfigSpec.IntValue SCAN_INTERVAL;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RADIANT;
+    public static final ModConfigSpec.ConfigValue<List<? extends Double>> RADIANT_RADIUS;
+    public static final ModConfigSpec.DoubleValue RADIANT_CAP;
 
     public static final ModConfigSpec.DoubleValue U_OPEN;
     public static final ModConfigSpec.DoubleValue U_LEAKY;
@@ -66,6 +69,13 @@ public final class FurnaceConfig {
         EMBER_SECONDS = b.comment("Seconds the firebox keeps giving heat after the last fuel burnt out")
                 .defineInRange("emberSeconds", 30, 1, 600);
         SCAN_INTERVAL = b.comment("Ticks between two looks at the room (walls, doors, holes)").defineInRange("scanInterval", 40, 10, 1200);
+        RADIANT = b.comment("Degrees Celsius the burning body adds right at the casing, per tier, room or no room (needs",
+                        "Cold Sweat). Scales with the fire and fades to nothing at radiantRadius: in hard frost it only helps.")
+                .defineList("radiantCelsius", List.of(35.0, 45.0, 55.0), o -> o instanceof Double d && d >= 0);
+        RADIANT_RADIUS = b.comment("Blocks from the casing where the body's heat is gone, per tier")
+                .defineList("radiantRadius", List.of(5.0, 6.0, 8.0), o -> o instanceof Double d && d > 0);
+        RADIANT_CAP = b.comment("The body's heat alone never warms a player above this, in Celsius")
+                .defineInRange("radiantCapCelsius", 25.0, 0.0, 100.0);
         b.pop().push("insulation");
         b.comment("Heat lost through one face of the room per degree of difference. Walls several blocks thick add up",
                 "like resistances (two stone layers lose half). Block tags frostescalation:insulation/* choose the class.");
