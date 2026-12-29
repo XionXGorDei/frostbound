@@ -1,0 +1,13 @@
+{
+  "values": {
+    "#frostescalation:villager_type/taiga": {
+      "villager_type": "frostescalation:taiga"
+    },
+    "#frostescalation:villager_type/tundra": {
+      "villager_type": "frostescalation:tundra"
+    },
+    "#frostescalation:villager_type/settler": {
+      "villager_type": "frostescalation:settler"
+    }
+  }
+}

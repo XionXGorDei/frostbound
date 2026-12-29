@@ -15,12 +15,14 @@ import dev.frostbound.escalation.net.SyncPayload;
 import dev.frostbound.escalation.particle.ModParticles;
 import dev.frostbound.escalation.ruin.ModLoot;
 import dev.frostbound.escalation.ruin.ModStructures;
+import dev.frostbound.escalation.ruin.OldMaps;
 import dev.frostbound.escalation.ruin.Ruins;
 import dev.frostbound.escalation.siege.FrostNight;
 import dev.frostbound.escalation.skill.SkillAbilities;
 import dev.frostbound.escalation.sound.ModSounds;
 import dev.frostbound.escalation.stat.ModStats;
 import dev.frostbound.escalation.underfrost.Underfrost;
+import dev.frostbound.escalation.villager.WinterVillagers;
 import dev.frostbound.escalation.weather.Blizzard;
 import dev.frostbound.escalation.world.DayTicker;
 import net.minecraft.resources.ResourceLocation;
@@ -55,6 +57,7 @@ public final class FrostEscalation {
         Underfrost.register(modBus, container);
         dev.frostbound.escalation.furnace.Furnaces.register(modBus, container);
         dev.frostbound.escalation.heating.Heating.register(modBus, container);
+        WinterVillagers.register(modBus, container);
 
         NeoForge.EVENT_BUS.register(DayTicker.class);
         NeoForge.EVENT_BUS.register(MobScaling.class);
@@ -64,6 +67,7 @@ public final class FrostEscalation {
         NeoForge.EVENT_BUS.register(FrostNight.class);
         NeoForge.EVENT_BUS.register(SkillAbilities.class);
         NeoForge.EVENT_BUS.register(Ruins.class);
+        NeoForge.EVENT_BUS.register(OldMaps.class);
 
         if (FMLEnvironment.dist.isClient()) {
             dev.frostbound.escalation.client.ClientSetup.init(modBus, container);

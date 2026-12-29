@@ -37,6 +37,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** /frost info | day [set n] | blizzard start [s]|stop | night start|stop | elite [entity] [traits] | ruins ... */
 public final class FrostCommand {
@@ -44,6 +46,17 @@ public final class FrostCommand {
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.not_a_mob"));
 
     private FrostCommand() {}
+
+    /** /frost ruins tp waits for its ruin to be generated. */
+    @SubscribeEvent
+    public static void tick(ServerTickEvent.Post event) {
+        RuinCommands.tick();
+    }
+
+    @SubscribeEvent
+    public static void stopping(ServerStoppingEvent event) {
+        RuinCommands.stop();
+    }
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {

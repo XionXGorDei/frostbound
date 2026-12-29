@@ -2,9 +2,12 @@ package dev.frostbound.escalation.command;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.TreeSet;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BiConsumer;
 
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -19,6 +22,7 @@ import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.ruin.RuinData;
 import dev.frostbound.escalation.ruin.RuinLocator;
 import dev.frostbound.escalation.ruin.RuinPlacer;
+import dev.frostbound.escalation.ruin.RuinSearch;
 import dev.frostbound.escalation.ruin.RuinStructure;
 import dev.frostbound.escalation.ruin.Ruins;
 import net.minecraft.ChatFormatting;
@@ -35,13 +39,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * /frost ruins info | locate &lt;kind&gt; [tier] | tp &lt;kind&gt; &lt;tier&gt; [angle] | view [angle] [zoom] [elevation] |
@@ -49,6 +57,9 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
  * <p>
  * place builds a ruin right here (ignoring distance and terrain checks) and registers it like a generated one, so
  * guards, discovery and the eye of the storm work. Handy for worlds that were explored before ruins existed.
+ * <p>
+ * locate and tp search in the background (a rare ruin far away takes seconds): they answer at once and the result comes
+ * to the player who asked and to the server log.
  */
 final class RuinCommands {
     private static final DynamicCommandExceptionType UNKNOWN =
@@ -59,6 +70,12 @@ final class RuinCommands {
             new SimpleCommandExceptionType(Component.translatable("command.frostescalation.ruin_failed"));
     /** One survey at a time: each one keeps a world generation thread busy. */
     private static final AtomicBoolean SURVEYING = new AtomicBoolean();
+    /** One locate or tp search at a time, for the same reason. */
+    private static final AtomicBoolean SEARCHING = new AtomicBoolean();
+    /** Keeps a ruin's chunks generating while tp waits for them (one per player, like vanilla's post_teleport); lapses after two minutes. */
+    private static final TicketType<Integer> ARRIVAL = TicketType.create("frostescalation_ruin_tp", Integer::compareTo, 2400);
+    /** Teleports waiting for their ruin to be generated. Server thread only. */
+    private static final List<Arrival> ARRIVALS = new ArrayList<>();
 
     private RuinCommands() {}
 
@@ -121,10 +138,47 @@ final class RuinCommands {
         return out;
     }
 
-    private static RuinLocator.Hit nearest(CommandSourceStack source, List<Holder<Structure>> structures) throws CommandSyntaxException {
-        RuinLocator.Hit hit = RuinLocator.find(source.getLevel(), HolderSet.direct(structures), BlockPos.containing(source.getPosition()), 32, false);
-        if (hit == null) throw NOT_FOUND.create();
-        return hit;
+    /** Who asked for a search and what, for the answer that comes later. */
+    private record Asked(ServerPlayer player, String what, long started) {
+        /** To the player who asked, if still online, and to the server log: RCON only gets what a command says before it returns. */
+        void answer(Component message) {
+            FrostEscalation.LOGGER.info("[ruin search] {} ({} s): {}", what, String.format(Locale.ROOT, "%.1f", (Util.getNanos() - started) / 1e9),
+                    message.getString());
+            if (player != null && !player.hasDisconnected()) player.sendSystemMessage(message);
+        }
+    }
+
+    /**
+     * Looks for the nearest of these ruins in the background and answers at once. onHit runs on the server thread with
+     * the hit; a miss or a failure is answered here.
+     */
+    private static int search(CommandSourceStack source, List<Holder<Structure>> structures, String what, BiConsumer<RuinLocator.Hit, Asked> onHit) {
+        if (!SEARCHING.compareAndSet(false, true)) {
+            source.sendFailure(Component.translatable("command.frostescalation.ruin_busy"));
+            return 0;
+        }
+        BlockPos from = BlockPos.containing(source.getPosition());
+        Asked asked = new Asked(source.getPlayer(), what + " from " + from.toShortString(), Util.getNanos());
+        RuinStructure first = (RuinStructure) structures.get(0).value();
+        source.sendSuccess(() -> Component.translatable("command.frostescalation.ruin_searching", Ruins.kindName(first),
+                structures.size() == 1 ? Ruins.tierName(first.tier()) : Component.translatable("command.frostescalation.ruin_any_tier")), false);
+        RuinSearch.find(source.getLevel(), HolderSet.direct(structures), from, 32).whenComplete((hit, error) -> {
+            SEARCHING.set(false);
+            if (error instanceof CancellationException) return;
+            try {
+                if (error != null) {
+                    FrostEscalation.LOGGER.error("Ruin search failed: {}", what, error);
+                    asked.answer(Component.literal("Ruin search failed: " + error));
+                } else if (hit == null) {
+                    asked.answer(Component.translatable("command.frostescalation.ruin_not_found"));
+                } else {
+                    onHit.accept(hit, asked);
+                }
+            } catch (RuntimeException e) {
+                FrostEscalation.LOGGER.error("Ruin search answer failed: {}", what, e);
+            }
+        });
+        return 1;
     }
 
     private static int info(CommandContext<CommandSourceStack> ctx) {
@@ -151,34 +205,81 @@ final class RuinCommands {
     private static int locate(CommandContext<CommandSourceStack> ctx, int tier) throws CommandSyntaxException {
         CommandSourceStack source = ctx.getSource();
         String kind = StringArgumentType.getString(ctx, "kind");
-        RuinLocator.Hit found = nearest(source, matching(source, kind, tier));
-        RuinStructure ruin = (RuinStructure) found.structure().value();
-        BlockPos pos = found.centre();
-        int dist = Mth.floor(Math.sqrt(pos.distToLowCornerSqr(source.getPosition().x, pos.getY(), source.getPosition().z)));
-        source.sendSuccess(() -> Component.translatable("command.frostescalation.ruin_located",
-                Ruins.kindName(ruin).copy().withStyle(ChatFormatting.GOLD), Ruins.tierName(ruin.tier()), coords(pos), dist), false);
-        return dist;
+        Vec3 at = source.getPosition();
+        return search(source, matching(source, kind, tier), "locate " + kind + (tier > 0 ? " " + tier : ""), (found, asked) -> {
+            RuinStructure ruin = (RuinStructure) found.structure().value();
+            BlockPos pos = found.centre();
+            int dist = Mth.floor(Math.sqrt(pos.distToLowCornerSqr(at.x, pos.getY(), at.z)));
+            asked.answer(Component.translatable("command.frostescalation.ruin_located",
+                    Ruins.kindName(ruin).copy().withStyle(ChatFormatting.GOLD), Ruins.tierName(ruin.tier()), coords(pos), dist));
+        });
     }
 
-    /** Teleports to a viewpoint over the nearest ruin of this kind and tier, looking at it. Generates it first. */
+    /**
+     * Teleports to a viewpoint over the nearest ruin of this kind and tier, looking at it. Every chunk the ruin covers is
+     * generated first, in the background, so it is really there when we arrive.
+     */
     private static int tp(CommandContext<CommandSourceStack> ctx, int angle) throws CommandSyntaxException {
         CommandSourceStack source = ctx.getSource();
         ServerPlayer player = source.getPlayerOrException();
         ServerLevel level = source.getLevel();
         String kind = StringArgumentType.getString(ctx, "kind");
         int tier = IntegerArgumentType.getInteger(ctx, "tier");
-        RuinLocator.Hit found = nearest(source, matching(source, kind, tier));
-        BoundingBox box = Ruins.footprint(found.start());
-        // Generate every chunk the ruin covers so it is really there when we arrive.
-        for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
-            for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) level.getChunk(x, z);
+        return search(source, matching(source, kind, tier), "tp " + player.getScoreboardName() + " to " + kind + " " + tier, (found, asked) -> {
+            if (player.hasDisconnected()) {
+                asked.answer(Component.literal(player.getScoreboardName() + " left before the ruin was found"));
+                return;
+            }
+            BoundingBox box = Ruins.footprint(found.start());
+            List<ChunkPos> chunks = new ArrayList<>();
+            for (int x = box.minX() >> 4; x <= box.maxX() >> 4; x++) {
+                for (int z = box.minZ() >> 4; z <= box.maxZ() >> 4; z++) {
+                    ChunkPos pos = new ChunkPos(x, z);
+                    level.getChunkSource().addRegionTicket(ARRIVAL, pos, 0, player.getId());
+                    chunks.add(pos);
+                }
+            }
+            ARRIVALS.add(new Arrival(player, level, found, box, angle, chunks, asked, level.getServer().getTickCount() + 1200));
+        });
+    }
+
+    /** deadline: the tick after which tp goes ahead even if the chunks are not all there yet. */
+    private record Arrival(ServerPlayer player, ServerLevel level, RuinLocator.Hit found, BoundingBox box, int angle, List<ChunkPos> chunks,
+                           Asked asked, int deadline) {
+        /** Whether this teleport is over: the player left, or the ruin's chunks are all generated (or a minute went by). */
+        boolean arrive() {
+            ServerChunkCache cache = level.getChunkSource();
+            boolean ready = chunks.stream().allMatch(pos -> cache.getChunkNow(pos.x, pos.z) != null);
+            if (!ready && !player.hasDisconnected() && level.getServer().getTickCount() < deadline) return false;
+            chunks.forEach(pos -> cache.removeRegionTicket(ARRIVAL, pos, 0, player.getId()));
+            if (player.hasDisconnected()) {
+                asked.answer(Component.literal(player.getScoreboardName() + " left before the ruin was generated"));
+                return true;
+            }
+            lookAt(player, level, box, angle, 1f, 0.8f);
+            RuinStructure ruin = (RuinStructure) found.structure().value();
+            asked.answer(Component.translatable("command.frostescalation.ruin_tp", Ruins.kindName(ruin), Ruins.tierName(ruin.tier()),
+                    coords(box.getCenter()), box.getXSpan() + "×" + box.getZSpan() + "×" + box.getYSpan()));
+            return true;
         }
-        lookAt(player, level, box, angle, 1f, 0.8f);
-        RuinStructure ruin = (RuinStructure) found.structure().value();
-        source.sendSuccess(() -> Component.translatable("command.frostescalation.ruin_tp",
-                Ruins.kindName(ruin), Ruins.tierName(ruin.tier()), coords(box.getCenter()),
-                box.getXSpan() + "×" + box.getZSpan() + "×" + box.getYSpan()), false);
-        return 1;
+    }
+
+    /** Every server tick: teleports whose ruin is ready. */
+    static void tick() {
+        if (ARRIVALS.isEmpty()) return;
+        ARRIVALS.removeIf(arrival -> {
+            try {
+                return arrival.arrive();
+            } catch (RuntimeException e) {
+                FrostEscalation.LOGGER.error("Ruin tp failed: {}", arrival.asked().what(), e);
+                return true;
+            }
+        });
+    }
+
+    /** Server stopping: teleports still waiting are dropped (their tickets go with the level). */
+    static void stop() {
+        ARRIVALS.clear();
     }
 
     /** Viewpoint over the nearest loaded ruin: from this compass angle, zoom 1 = the whole ruin in frame. */

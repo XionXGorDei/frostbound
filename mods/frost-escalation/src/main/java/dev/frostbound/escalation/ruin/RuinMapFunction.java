@@ -8,17 +8,14 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
-import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
@@ -28,8 +25,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Turns an empty map into a map to the nearest ruin from the destination tag that nobody has found yet and no other
- * map points to. Like minecraft:exploration_map, but with the band-aware search of RuinLocator, so a chest never
- * stalls the server looking for a ruin that is not there. Without a result the empty map stays as it is.
+ * map points to. Like minecraft:exploration_map, but the search runs in the background (OldMaps): the chest gets an unread
+ * map at once, and the finished one takes its place a moment later. Without a result it becomes the empty map again.
  */
 public class RuinMapFunction extends LootItemConditionalFunction {
     public static final MapCodec<RuinMapFunction> CODEC = RecordCodecBuilder.mapCodec(i -> commonFields(i).and(i.group(
@@ -64,14 +61,7 @@ public class RuinMapFunction extends LootItemConditionalFunction {
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         if (origin == null) return stack;
         ServerLevel level = context.getLevel();
-        HolderSet<Structure> targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(destination).orElse(null);
-        if (targets == null) return stack;
-        RuinLocator.Hit hit = RuinLocator.find(level, targets, BlockPos.containing(origin), searchRadius, true);
-        if (hit == null) return stack;
-        BlockPos target = hit.centre();
-        ItemStack map = MapItem.create(level, target.getX(), target.getZ(), zoom, true, true);
-        MapItem.renderBiomePreviewMap(level, map);
-        MapItemSavedData.addTargetDecoration(map, target, "+", decoration);
-        return map;
+        if (level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(destination).isEmpty()) return stack;
+        return OldMaps.unread(level, BlockPos.containing(origin), destination, decoration, zoom, searchRadius).copyWithCount(stack.getCount());
     }
 }
