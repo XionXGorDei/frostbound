@@ -1,7 +1,6 @@
 package dev.frostbound.escalation.underfrost;
 
 import dev.frostbound.escalation.FrostEscalation;
-import dev.frostbound.escalation.underfrost.proto.ProtoMobs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -39,8 +38,6 @@ public final class Underfrost {
         UnderfrostBlocks.BLOCK_ENTITIES.register(modBus);
         UnderfrostBlocks.POI_TYPES.register(modBus);
         UnderfrostEntities.TYPES.register(modBus);
-        ProtoMobs.TYPES.register(modBus);
-        modBus.addListener(ProtoMobs::attributes);
         UnderfrostFeatures.FEATURES.register(modBus);
         UnderfrostFeatures.STRUCTURE_TYPES.register(modBus);
         UnderfrostSounds.SOUNDS.register(modBus);
