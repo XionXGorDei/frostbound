@@ -288,11 +288,12 @@ def crystal(p, c, light="ice_l", base="ice", dark="ice_d", white="ice_w", glow=T
 
 
 def facet(p, c, light="ice_l", mid="ice", dark="ice_d", deep="ice_dd", white="ice_w", glow=True):
-    """Faceted crystal: every side split into a lit and a shaded facet, the four sides in four tones so the prism reads
-    from any angle, a white highlight on the lit edge, a frosty white tip on top and a glowing streak inside."""
+    """Faceted crystal: every side split into a lit and a shaded facet, the four sides in different tones so the prism
+    reads from any angle, a white highlight on the lit edge, a frosty white tip on top and a glowing streak inside
+    (glow="tip": the whole crystal glows faintly, for small tips and shards)."""
     f = p.faces(c)
     L, M, D, Dd, W = (p.c(k) for k in (light, mid, dark, deep, white))
-    tones = {"north": (L, M), "east": (M, L), "south": (D, Dd), "west": (M, D)}
+    tones = {"north": (L, M), "east": (M, L), "south": (M, D), "west": (L, D)}
     for k, rect in f.items():
         def px(x, y, w, h, k=k):
             if k == "up":
@@ -307,7 +308,9 @@ def facet(p, c, light="ice_l", mid="ice", dark="ice_d", deep="ice_dd", white="ic
             if y == 0:
                 col = mix(col, W, 0.4)
             col = p.jit(col, 2)
-            if glow and w >= 3 and x == w // 2 and h * 0.25 <= y <= h * 0.8:
+            if glow == "tip":
+                return (col, mix(D, L, 0.5))
+            if glow and w >= 3 and abs(x - (w - 1) / 2) <= 0.5 and h * 0.2 <= y <= h * 0.85:
                 g = mix(L, W, 0.5)
                 return (mix(col, g, 0.6), g)
             return col

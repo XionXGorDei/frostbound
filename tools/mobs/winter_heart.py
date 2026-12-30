@@ -41,16 +41,13 @@ heart.cube("aorta_branch_b", [1, 29.5, -1], [3, 32.5, 1], "vessel_end", rot=[0, 
 heart.cube("pulmonary", [-6, 20, -4.5], [-2, 26, -0.5], "vessel", rot=[-12, 0, 18], piv=[-3, 20, -2])
 heart.cube("vena", [-6.5, 21, 0.5], [-3, 27, 4], "vessel", rot=[8, 0, -8], piv=[-4, 21, 2])
 
-# ice crystals grown through the heart, big ones with smaller ones at their feet: (base, width, length, rotation)
+# ice crystals grown through the heart: (base point, width, length, rotation about the base)
 CRYSTALS = (
     ((3, 25, 1), 3.5, 10, [10, 0, -25]),
-    ((4.5, 24, -1), 2.0, 5, [-10, 0, -48]),
     ((-4, 22, 2), 3.0, 8, [15, 0, 35]),
-    ((6, 13, 1), 3.5, 9, [0, 0, -72]),
-    ((6, 16, -1), 2.0, 5, [-20, 0, -50]),
-    ((-6, 11, 1), 3.0, 7, [5, 0, 78]),
-    ((0, 18, 4), 3.5, 9, [58, 0, 8]),
-    ((2, 15, 4.5), 2.0, 5, [70, 0, -20]),
+    ((7, 13, 1), 3.5, 9, [0, 0, -72]),
+    ((-7, 11, 1), 3.0, 7, [5, 0, 78]),
+    ((0, 18, 5), 3.5, 9, [58, 0, 8]),
     ((0, 5, 0), 3.0, 6, [0, 0, 168]),
 )
 crystals = m.bone("crystals", "heart", [0, 15, 0])
@@ -125,7 +122,7 @@ PAL = {
     "flesh": "#5a6cc2", "flesh_d": "#2e3a82", "flesh_l": "#9babf0", "rime": "#e4f2ff", "rime_d": "#b4cdee",
     "vein": "#86f4ff", "vein_d": "#2a9fd6",
     "vessel": "#3c4a92", "vessel_d": "#1f275c", "vessel_l": "#7584cc", "vessel_in": "#10152f",
-    "ice_l": "#d2f3ff", "ice": "#8cd1f4", "ice_d": "#4c92cf", "ice_dd": "#2a5ea5", "ice_w": "#f4fdff",
+    "ice_l": "#c4f1ff", "ice": "#7ed4fb", "ice_d": "#3f9de0", "ice_dd": "#2a6cc0", "ice_w": "#f4fdff",
 }
 
 
@@ -181,7 +178,7 @@ MATS = {
     "vessel": lambda p, c: vessel(p, c),
     "vessel_end": lambda p, c: vessel(p, c, end=True),
     "crystal": lambda p, c: mk.facet(p, c),
-    "crystal_tip": lambda p, c: mk.facet(p, c, glow=False),
+    "crystal_tip": lambda p, c: mk.facet(p, c, glow="tip"),
     "icicle": lambda p, c: mk.facet(p, c, glow=False),
     "gem": lambda p, c: mk.facet(p, c),
 }
