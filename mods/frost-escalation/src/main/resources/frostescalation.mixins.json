@@ -6,7 +6,11 @@
     "BeehiveDecoratorMixin",
     "ConfiguredFeatureMixin",
     "JigsawPlacerMixin",
-    "SakuraTreeFeatureMixin"
+    "SakuraTreeFeatureMixin",
+    "StructureCheckAccessor",
+    "StructureManagerAccessor",
+    "villager.VillagerBreedMixin",
+    "villager.VillagerTypeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

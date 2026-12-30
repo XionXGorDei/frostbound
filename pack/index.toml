@@ -10,11 +10,11 @@ hash = "c72f6a760217fabfaeac1f4817df0955e594786a8b718b8f1aa604172615ac54"
 
 [[files]]
 file = "config/coldsweat/world.toml"
-hash = "926b3da7249ab2811bc994adf2afeb6127e4ca238eaf40eb0c19ee04d6304d6c"
+hash = "7debd0f5dd700773bfe79373d67bda6fec4ae2055c0f9cde360899b6bfce6002"
 
 [[files]]
 file = "config/frostescalation-furnace-server.toml"
-hash = "e45d119615eacc59430a936f311e874abc500235cf795bdcd1f76281b9839a44"
+hash = "2f26de2e4e19063e92d9cebe033f9f472736786d8cab701065140405fa98ede6"
 
 [[files]]
 file = "config/frostescalation-server.toml"
@@ -47,6 +47,150 @@ hash = "b30e2cc166e569b5f542bbb1f32465a8066d2628797c5e8e6405521ce1124d06"
 [[files]]
 file = "config/hordes-common.toml"
 hash = "38e33ec941fa70b200ad01dacf0eac09649ab82a2ae486211a5df30dbff31cfe"
+
+[[files]]
+file = "config/hordes/assets/hordes/attributes.json"
+hash = "10af8d01627f71e8a222e34c08a2356e4c0903d53c5d248e393dd3f8a678331a"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/en_us.json"
+hash = "12b5934c56015e2c0f2d720f1a1e3b9c228dab12a6c6ce63b39401fcc33240bf"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/ru_ru.json"
+hash = "c3959593d1441437d29f12d683e11467ca2796c2b1bc1beb32af7319ff0105d8"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/zh_cn.json"
+hash = "9a4497d886071632ecd68651bc023cc3dfd0638b81566cd398df402ef359cedd"
+
+[[files]]
+file = "config/hordes/assets/hordes/sounds.json"
+hash = "5ff3a16bccaf4896516d86823369e688ae0f9eaa5d7c108e2570aef0e1e086f5"
+
+[[files]]
+file = "config/hordes/assets/hordes/sounds/horde_spawn.ogg"
+hash = "9c76756888dd0441e5d03f673468639d4b161155ff35a6465e7e0883015ed74c"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/attribute/infection_resistance.png"
+hash = "79fe8d7288d50d5be689865d45957e14a356fe39de519312275271a29f402bd5"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/attribute/infectivity.png"
+hash = "c87519975c55acd3f24aa543e0ab81f8abadf9bc7b827cbd8fbfa5319ebc3f51"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/drowned_player_outer_layer.png"
+hash = "059aaa31daa4e67c9e6b9ab3f2997ae8465ac93eff14efd0ed678a6a778f3edb"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/husk_player_outer_layer.png"
+hash = "a43fd9be157f35b077ff3e45c09bc663f8ddb0f78ccd2bae074628bed4f49e79"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/zombie_player_outer_layer.png"
+hash = "432dcdd517f91da848ddeb88641fea42feefd20539a6c711d588d88aee20933d"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_evoker.png"
+hash = "31e5a51b7469e685b0b5e79042eef558a5f8cf1e95680ef753970ddf665d6b04"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_illusioner.png"
+hash = "a8521bca09e8209c952b07d26654941f6a0c8f306e7af2f943b85765460dbef2"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_pillager.png"
+hash = "698f9ce96407747b72f11ef043401e2fec33fb5c6b943d2627e4868add3c2cbc"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_vindicator.png"
+hash = "07e98c04cbcc39989e5926a7cb425c5308bb86afee16256e0c5bbe59508a752a"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_wandering_trader.png"
+hash = "930e2e12bcec9e0e749511b1efb880ff47843ce152dfb3947c72a9def97711aa"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_witch.png"
+hash = "c6378c6fddb0cf0ccac4b28b5e35526295fda299eb78afbb03301ba01c80e3df"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombified_piglin_brute.png"
+hash = "c7eff73dd3dd65fba69fb6dcf4fedef0b4de6a0695dcb68fb5c5ab19c98de7dd"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/gui/jei/cure_list.png"
+hash = "6daa2b8c4581da13bfbf8502b85266086e33f0822b868946b943682e94b3f9bc"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/mob_effect/immunity.png"
+hash = "74c14e6b10d7b694b5c1ff010ab97df27d1fb04837f09c7817c99801539beb38"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/mob_effect/infected.png"
+hash = "a5811c52731ed46f878fba41834b2b58237745e93a416285906180a524d0d8bb"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/mob_effect/infected.png.mcmeta"
+hash = "a1d4171d971c3a7b3202d9aa67062f643f579443a71cc92efe38f1acd8990f03"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/scripts/default.json"
+hash = "6d868f97dd5e9f5094033cb67888f30fa0651f75da8139f8f9df00d597b67c07"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/default.json"
+hash = "6869537b0afd0819be1de90986a28b5a4c59b1c295645174571d6f430df27fec"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/drowned.json"
+hash = "c1b7b8a9162bdcdf01238844090d28d205bca4dc48ada51972fb10bd81da9255"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/illagers.json"
+hash = "10fc04c86f7d6906e581c6c7e029af1bdd9e5584c3cf62c996c53efdd17a2c53"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/mixed_mobs.json"
+hash = "f00e1b02d638f61b0bcdd68f241f5f03b2eca505f2d78a1e5658066ec6a74004"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/skeletons.json"
+hash = "679db5bce8a0c4cc3663aeac60947bd2d8d9f98642d8c98f352b3d54d766c8c9"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/immunity_items.json"
+hash = "a6df65cf17a3a14dae7132076cb3bea414bcc3b5479ec467087688c8da330b63"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/infection_conversions.json"
+hash = "bcef569f2bb2b70c5bef0ff821951fc5be1020053b2e8ade9b5b552221a88adb"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/infection_entities.json"
+hash = "d03134ef7ab8065e080116710ac6db552e1c3e93daa5358b2cf2453370cad1cd"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/wearables_protection.json"
+hash = "628900a8a7de6c04298ce72103673200666380f437b67737432398b580bfcd5e"
+
+[[files]]
+file = "config/hordes/data/hordes/tags/item/infection_cures.json"
+hash = "874de03788aedcad18f814c44d2ee8414e366727bfe884adc87f4d09f6ee0e50"
+
+[[files]]
+file = "config/hordes/data/hordes/tags/worldgen/biome/husk_player_spawn_biomes.json"
+hash = "8c303ee7d3a2e3bd91dd32d6260026650d545da38131d64a3704fc3b78880d80"
+
+[[files]]
+file = "config/hordes/hordes-info.json"
+hash = "e6c12cd95aa51efe19d11ddfccb636549cc41c26474a9584fef084493a89fde1"
+
+[[files]]
+file = "config/hordes/pack.mcmeta"
+hash = "cfa7a06e701a443f6510640be3ac413bbedec09cc958d8de2bd248132f9b9132"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
@@ -506,8 +650,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.11.0.jar"
-hash = "5cc5951a61efe70363310a555331d26a8a6ac899449b2f022b0b50651b29c4f9"
+file = "mods/frostescalation-0.12.0.jar"
+hash = "5b449b6c2e2fc9bae18b8987318afa5bcc4dc86dc630e09800ad75493685eecb"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"

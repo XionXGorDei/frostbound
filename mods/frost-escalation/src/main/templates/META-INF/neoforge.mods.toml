@@ -37,6 +37,22 @@ config="frostescalation.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# Optional: load after Immersive Engineering and AE2, so the winter clothes of their villager professions
+# (assets/<mod>/textures/entity/villager/profession) win over their own textures.
+[[dependencies.${mod_id}]]
+    modId="immersiveengineering"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
 # Optional: when Cataclysm is installed, load after it, so the Underfrost's spacing of its Nether arenas (moved into the
 # dragon peaks) wins over its own structure sets.
 [[dependencies.${mod_id}]]

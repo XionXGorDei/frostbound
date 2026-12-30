@@ -17,6 +17,7 @@ import com.momosoftworks.coldsweat.util.entity.DummyPlayer;
 import com.momosoftworks.coldsweat.util.world.WorldHelper;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.furnace.FurnaceConfig;
 import dev.frostbound.escalation.furnace.FurnaceRooms;
 import dev.frostbound.escalation.furnace.FurnaceWeather;
 import dev.frostbound.escalation.furnace.OutsideTemperature;
@@ -31,7 +32,8 @@ import net.neoforged.neoforge.common.NeoForge;
  * <li>frostescalation:frost_weather, right after the biome: under the open sky a blizzard (and a Frost Night) makes
  *     the air colder;</li>
  * <li>frostescalation:settlement_room, before the block temperatures: inside a heated room the air is the room's air
- *     (never colder than the world would be). Fires, lava and hearths still add on top.</li>
+ *     (never colder than the world would be), and next to a burning furnace its body warms. Fires, lava and hearths
+ *     still add on top.</li>
  * </ul>
  * Cold Sweat counts in its own units: 1 = 25 C, 0 = 0 C. Loaded only when Cold Sweat is installed.
  */
@@ -63,15 +65,23 @@ public final class ColdSweatCompat {
                         .noDuplicates(Matcher.SAME_CLASS).orElse(Placement.LAST.noDuplicates(Matcher.SAME_CLASS)));
     }
 
-    /** Inside a heated room: the air of the room, if it is warmer than the world around. */
+    /**
+     * Inside a heated room: the air of the room, if it is warmer than the world around. Close to a burning furnace,
+     * room or no room, its body adds heat on top (up to a cap): in a hard frost it only takes the edge off.
+     */
     public static class RoomTempModifier extends TempModifier {
         @Override
         protected Function<Double, Double> calculate(LivingEntity entity, Temperature.Trait trait) {
             if (entity.level().isClientSide) return t -> t;
             OptionalDouble room = FurnaceRooms.celsiusAt(entity.level(), entity.blockPosition());
-            if (room.isEmpty()) return t -> t;
-            double units = room.getAsDouble() / C_PER_UNIT;
-            return t -> Math.max(t, units);
+            double radiant = FurnaceRooms.radiantAt(entity.level(), entity.position().add(0, 1, 0)) / C_PER_UNIT;
+            if (room.isEmpty() && radiant <= 0) return t -> t;
+            double air = room.isPresent() ? room.getAsDouble() / C_PER_UNIT : Double.NEGATIVE_INFINITY;
+            double cap = FurnaceConfig.RADIANT_CAP.get() / C_PER_UNIT;
+            return t -> {
+                double v = Math.max(t, air);
+                return radiant > 0 ? Math.min(v + radiant, Math.max(v, cap)) : v;
+            };
         }
     }
 
