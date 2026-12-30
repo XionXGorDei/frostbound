@@ -1,6 +1,13 @@
 {
   "values": [
     "frostescalation:frost_skeleton",
-    "frostescalation:frost_wraith"
+    "frostescalation:frost_wraith",
+    "frostescalation:nitrogen_slime",
+    "frostescalation:frost_spirit",
+    "frostescalation:nitrogen_strider",
+    "frostescalation:lurker",
+    "frostescalation:cryo_mite",
+    "frostescalation:winter_heart",
+    "frostescalation:heart_golem"
   ]
 }

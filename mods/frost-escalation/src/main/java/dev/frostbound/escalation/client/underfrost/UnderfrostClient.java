@@ -1,5 +1,7 @@
 package dev.frostbound.escalation.client.underfrost;
 
+import dev.frostbound.escalation.client.underfrost.proto.ProtoRenderers;
+import dev.frostbound.escalation.client.underfrost.proto.RecolorTextures;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.shaders.FogShape;
@@ -16,9 +18,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -45,6 +49,8 @@ public final class UnderfrostClient {
         modBus.addListener(UnderfrostClient::registerItemColors);
         modBus.addListener(UnderfrostClient::registerExtensions);
         modBus.addListener(UnderfrostClient::registerLayers);
+        modBus.addListener(ProtoRenderers::register);
+        modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) RecolorTextures::reload));
         NeoForge.EVENT_BUS.addListener(PortalOverlay::onClientTick);
         NeoForge.EVENT_BUS.addListener(UnderfrostFog::onClientTick);
         NeoForge.EVENT_BUS.addListener(UnderfrostFog::onRenderFog);

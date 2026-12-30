@@ -1,9 +1,12 @@
 package dev.frostbound.escalation.underfrost;
 
+import java.util.List;
+
 import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.underfrost.item.CryoIgniterItem;
 import dev.frostbound.escalation.underfrost.item.InsulatedBucketItem;
 import dev.frostbound.escalation.underfrost.item.NitrogenBucketItem;
+import dev.frostbound.escalation.underfrost.proto.ProtoMobs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -50,6 +53,19 @@ public final class UnderfrostItems {
     public static final DeferredItem<DeferredSpawnEggItem> FROST_WRAITH_EGG = ITEMS.registerItem("frost_wraith_spawn_egg",
             p -> new DeferredSpawnEggItem(UnderfrostEntities.FROST_WRAITH, 0xE6F2FA, 0x7FD8FF, p));
 
+    /** Spawn eggs of the PROTOTYPE mobs (ProtoMobs): looked at in game, not spawning on their own. */
+    public static final List<DeferredItem<DeferredSpawnEggItem>> PROTO_EGGS = List.of(
+            ITEMS.registerItem("nitrogen_slime_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.NITROGEN_SLIME, 0x4FC3E8, 0xE8FBFF, p)),
+            ITEMS.registerItem("frost_spirit_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.FROST_SPIRIT, 0xCFE6FF, 0x7FA8F8, p)),
+            ITEMS.registerItem("exile_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.EXILE, 0xE9A59C, 0xE9E3D6, p)),
+            ITEMS.registerItem("nitrogen_strider_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.NITROGEN_STRIDER, 0x6FA9CF, 0x2C5A86, p)),
+            ITEMS.registerItem("lurker_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.LURKER, 0x1D3149, 0x7FF6FF, p)),
+            ITEMS.registerItem("cryo_mite_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.CRYO_MITE, 0x8E7FDA, 0xD9CFFF, p)),
+            ITEMS.registerItem("chained_blaze_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.CHAINED_BLAZE, 0xBFE9FF, 0xF2C14E, p)),
+            ITEMS.registerItem("old_keeper_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.OLD_KEEPER, 0xB87333, 0x4F9A80, p)),
+            ITEMS.registerItem("winter_heart_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.WINTER_HEART, 0xBFEFFF, 0x3F86C8, p)),
+            ITEMS.registerItem("heart_golem_spawn_egg", p -> new DeferredSpawnEggItem(ProtoMobs.HEART_GOLEM, 0x8DB4E2, 0xF4FBFF, p)));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("underfrost", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.frostescalation.underfrost"))
             .icon(() -> new ItemStack(CRYO_FRAME.get()))
@@ -71,6 +87,7 @@ public final class UnderfrostItems {
                 out.accept(THIN_ICE);
                 out.accept(FROST_SKELETON_EGG);
                 out.accept(FROST_WRAITH_EGG);
+                PROTO_EGGS.forEach(out::accept);
             })
             .build());
 
