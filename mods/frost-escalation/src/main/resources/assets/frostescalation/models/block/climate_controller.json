@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "front": "frostescalation:block/heating/climate_controller",
+    "side": "frostescalation:block/heating/brass_band",
+    "particle": "frostescalation:block/heating/brass_band"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        12
+      ],
+      "to": [
+        14,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front"
+        }
+      }
+    }
+  ]
+}

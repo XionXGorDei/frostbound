@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "frostescalation:block/sprinkler"
+    },
+    "active=true": {
+      "model": "frostescalation:block/sprinkler"
+    }
+  }
+}

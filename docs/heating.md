@@ -10,6 +10,7 @@
 - Модели машин и текстуры: `tools/heating_model.py` (с `--preview <папка>` рисует ряды тиров, это не игра),
   ресурсы блоков — `tools/heating_resources.py`, фоны окон — `tools/heating_gui.py`, общий код — `tools/heating_lib.py`.
 - Рецепты: `pack/kubejs/server_scripts/chain_heating.js`.
+- Батарея греет и теплицу: климат-контроллер берёт температуру её комнаты ([greenhouse.md](greenhouse.md)).
 
 ---
 

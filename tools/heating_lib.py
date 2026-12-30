@@ -313,24 +313,26 @@ def tex_radiator(name, ramp_name="steel", base=4):
 
 
 def tex_controller(name, frame="brass", face="soot"):
-    """Front of the greenhouse climate controller: two dials (heat, water) and a little screen."""
-    b, s, e = RAMP[frame], RAMP[face], RAMP["enamel"]
+    """Front of the greenhouse climate controller: a screen with a growth curve, three lamps (heat, light, water)."""
+    b, s = RAMP[frame], RAMP[face]
     c = Canvas(16, 16)
     c.fill(0, 0, 15, 15, b[4])
     c.fill(0, 0, 15, 0, b[6])
     c.fill(0, 15, 15, 15, b[2])
     c.fill(1, 1, 14, 14, s[2])
-    for cx, col in ((4, RAMP["fire"][4]), (11, RAMP["cryo"][5])):
-        for y in range(2, 9):
-            for x in range(cx - 3, cx + 4):
-                if math.hypot(x - cx, y - 5) <= 3.2:
-                    c.px(x, y, e[5])
-        c.px(cx, 5, s[1])
-        c.px(cx + 1, 4, col)
-        c.px(cx + 2, 3, col)
-    c.fill(3, 10, 12, 13, RAMP["cryo"][1])
-    c.fill(4, 11, 7, 11, RAMP["cryo"][5])
-    c.fill(4, 12, 10, 12, RAMP["cryo"][4])
+    # screen: bevel, dark glass, a green curve going up
+    c.fill(2, 2, 13, 8, s[1])
+    c.fill(3, 3, 12, 7, RAMP["cryo"][0])
+    g = RAMP["green_copper"]
+    for x, y in ((3, 7), (4, 7), (5, 6), (6, 6), (7, 5), (8, 5), (9, 4), (10, 4), (11, 3), (12, 3)):
+        c.px(x, y, g[6])
+        if y < 7:
+            c.fill(x, y + 1, x, 7, g[1])
+    # three lamps under the screen
+    for x, ramp, k in ((3, RAMP["fire"], 2), (7, RAMP["amber"], 5), (11, RAMP["cryo"], 4)):
+        c.fill(x - 1, 10, x + 2, 13, s[1])
+        c.fill(x, 11, x + 1, 12, ramp[k])
+        c.px(x, 11, ramp[k + 2])
     return put(name, c)
 
 

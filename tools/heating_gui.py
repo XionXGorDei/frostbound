@@ -140,12 +140,31 @@ def reactor():
     return w.img
 
 
+HOUSE = ["....x....", "...xxx...", "..xxxxx..", ".xxxxxxx.", "xxxxxxxxx", ".x.....x.", ".x.xx..x.", ".x.xx..x.", ".xxxxxxx."]
+SUN = ["x..x..x", ".x.x.x.", "..xxx..", "xxxxxxx", "..xxx..", ".x.x.x.", "x..x..x"]
+SPROUT = ["..xx.xx", ".xxx.x.", "..x.x..", "...x...", "...x...", "..xxx..", ".xxxxx."]
+
+
+def greenhouse():
+    """Climate controller window, 176x114: the air big, four bars (closure, light, humidity, growth), a map of the beds."""
+    w = Win(176, 114, (6, 16, 169, 109))
+    for k, (spr, col) in enumerate(((HOUSE, "#C9B9A0"), (SUN, "#F2D04A"), (DROP, "#5AA6E8"), (SPROUT, "#9CD67A"))):
+        y = 44 + k * 12
+        w.sprite(10, y, spr, {"x": col})
+        w.trough(22, y + 3, 62, 4)
+    w.bevel(90, 20, 139, 96, "#1B1714", P_LIGHT, P_DARK, inset=True)
+    w.thermometer(152, 21, 105)
+    w.buttons(52)
+    return w.img
+
+
 def main():
     repo = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     os.makedirs(out, exist_ok=True)
     boiler().save(os.path.join(out, "boiler.png"))
     reactor().save(os.path.join(out, "reactor.png"))
+    greenhouse().save(os.path.join(out, "greenhouse.png"))
 
 
 if __name__ == "__main__":

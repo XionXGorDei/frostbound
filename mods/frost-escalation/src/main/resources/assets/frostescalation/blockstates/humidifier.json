@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,drying=false": {
+      "model": "frostescalation:block/humidifier"
+    },
+    "active=true,drying=false": {
+      "model": "frostescalation:block/humidifier"
+    },
+    "active=false,drying=true": {
+      "model": "frostescalation:block/humidifier_drying"
+    },
+    "active=true,drying=true": {
+      "model": "frostescalation:block/humidifier_drying"
+    }
+  }
+}

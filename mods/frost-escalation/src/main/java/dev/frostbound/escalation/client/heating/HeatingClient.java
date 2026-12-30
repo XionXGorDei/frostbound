@@ -30,5 +30,6 @@ public final class HeatingClient {
     private static void screens(RegisterMenuScreensEvent event) {
         event.register(Heating.BOILER_MENU.get(), BoilerScreen::new);
         event.register(Heating.REACTOR_MENU.get(), ReactorScreen::new);
+        event.register(dev.frostbound.escalation.greenhouse.Greenhouses.MENU.get(), ClimateScreen::new);
     }
 }

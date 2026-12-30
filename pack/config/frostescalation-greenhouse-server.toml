@@ -1,0 +1,95 @@
+#Greenhouse: a climate controller in a closed room
+[controller]
+	#Most air (blocks) of the greenhouse room, per tier 1, 2, 3
+	volume = [400, 1600, 6000]
+	#How far from the controller the room may reach, per tier
+	reach = [8, 12, 16]
+	#Growth against an ordinary summer field when everything is right, per tier
+	speed = [0.5, 1.0, 1.5]
+	#Crops grow only in greenhouses (and bone meal works only there)
+	onlyInGreenhouses = true
+
+[climate]
+	#Below this air temperature (Celsius) nothing grows
+	# Default: 10.0
+	# Range: -50.0 ~ 50.0
+	growFrom = 10.0
+	#Full speed from ...
+	# Default: 18.0
+	# Range: -50.0 ~ 60.0
+	bestFrom = 18.0
+	#... to this temperature
+	# Default: 26.0
+	# Range: -50.0 ~ 60.0
+	bestTo = 26.0
+	#At this temperature and above growth drops to a third
+	# Default: 34.0
+	# Range: -50.0 ~ 80.0
+	hot = 34.0
+	#Below this the crops freeze and lose growth
+	# Default: -5.0
+	# Range: -60.0 ~ 20.0
+	frost = -5.0
+	#Humidity (%) of a room with no water: winter air is dry
+	# Default: 30.0
+	# Range: 0.0 ~ 100.0
+	baseHumidity = 30.0
+	#Humidity added by enough open water in the room
+	# Default: 45.0
+	# Range: 0.0 ~ 100.0
+	waterHumidity = 45.0
+	#Blocks of air one block of open water keeps humid
+	# Default: 40.0
+	# Range: 1.0 ~ 10000.0
+	airPerWater = 40.0
+	#Humidity lost per degree of air above +15 C: heating dries the air
+	# Default: 2.0
+	# Range: 0.0 ~ 50.0
+	heatDrying = 2.0
+	#Humidity one humidifier adds (or takes away) in a room of humidifierAir blocks or less
+	# Default: 30.0
+	# Range: 0.0 ~ 100.0
+	humidifierStrength = 30.0
+	#Air one humidifier fully serves; in bigger rooms it does less
+	# Default: 800.0
+	# Range: 1.0 ~ 100000.0
+	humidifierAir = 800.0
+	#Humidity a working sprinkler adds
+	# Default: 4.0
+	# Range: 0.0 ~ 100.0
+	sprinklerHumidity = 4.0
+	#Below this humidity crops grow slower
+	# Default: 45.0
+	# Range: 0.0 ~ 100.0
+	dryFrom = 45.0
+	#Above this humidity crops grow slower too
+	# Default: 85.0
+	# Range: 0.0 ~ 100.0
+	wetFrom = 85.0
+
+[devices]
+	#Sprinkler: waters farmland this many blocks around (5 = an 11x11 square)
+	# Default: 4
+	# Range: 1 ~ 16
+	sprinklerRadius = 4
+	#... down to this many blocks below it
+	# Default: 6
+	# Range: 1 ~ 32
+	sprinklerDepth = 6
+	#Sprinkler water tank, mB
+	# Default: 4000
+	# Range: 100 ~ 100000
+	sprinklerTank = 4000
+	#Humidifier water tank, mB
+	# Default: 8000
+	# Range: 100 ~ 100000
+	humidifierTank = 8000
+	#Water a humidifier uses, and a dehumidifier collects, mB per second
+	# Default: 2
+	# Range: 0 ~ 1000
+	humidifierWater = 2
+
+[upgrades]
+	#Items for the controller's upgrade: "id", "id*count" or "#tag*count"
+	tier2 = ["#c:ingots/copper*8", "frostescalation:grow_lamp*4", "frostbound:restored_mechanism", "create:mechanical_pump"]
+	tier3 = ["frostbound:frost_steel*4", "frostbound:ice_lens*2", "frostbound:control_unit", "frostescalation:frostlight*8"]

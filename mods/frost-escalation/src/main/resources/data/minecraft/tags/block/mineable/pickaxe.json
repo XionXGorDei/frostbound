@@ -33,6 +33,10 @@
     "frostescalation:radiator",
     "frostescalation:cryo_condenser",
     "frostescalation:boiler_part",
-    "frostescalation:reactor_part"
+    "frostescalation:reactor_part",
+    "frostescalation:climate_controller",
+    "frostescalation:grow_lamp",
+    "frostescalation:sprinkler",
+    "frostescalation:humidifier"
   ]
 }
