@@ -55,7 +55,7 @@ public class ClimateScreen extends AbstractContainerScreen<ClimateMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
         g.blit(TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
-        int[] bars = {data(D_CLOSURE), data(D_LIGHT), data(D_HUMID), Math.min(100, data(D_GROWTH) * 100 / 150)};
+        int[] bars = {data(D_CLOSURE), data(D_LIGHT), data(D_HUMID), data(ClimateControllerBlockEntity.D_CONDITIONS)};
         int[] colours = {0xFFD9B26A, 0xFFF2D04A, 0xFF8FD0F2, 0xFF9CD67A};
         for (int k = 0; k < 4; k++) {
             int w = Math.round(62 * Mth.clamp(bars[k], 0, 100) / 100f);

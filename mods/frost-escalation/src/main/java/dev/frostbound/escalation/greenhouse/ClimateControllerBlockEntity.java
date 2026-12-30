@@ -52,7 +52,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  */
 public class ClimateControllerBlockEntity extends BlockEntity implements MenuProvider {
     public static final int MAP = 54;
-    public static final int DATA_COUNT = 10 + MAP / 4 + 1;
+    /** Last data slot: how good the conditions are (%), growth against the tier's best; the growth bar shows it. */
+    public static final int D_CONDITIONS = 10 + MAP / 4 + 1;
+    public static final int DATA_COUNT = D_CONDITIONS + 1;
     public static final int NO_ROOM = Short.MIN_VALUE;
     public static final int FLAG_ROOM = 1, FLAG_COLD = 2, FLAG_FROST = 4, FLAG_DARK = 8, FLAG_DRY = 16, FLAG_WET = 32;
     /** Bed states on the map: 0 none, 1 growing, 2 ripe, 3 empty farmland, 4 dry, 5 freezing. */
@@ -92,6 +94,10 @@ public class ClimateControllerBlockEntity extends BlockEntity implements MenuPro
                 case 7 -> (int) Math.round(growth * 100);
                 case 8 -> crops.size();
                 case 9 -> (int) Math.round(outC * 10);
+                case D_CONDITIONS -> {
+                    double best = GreenhouseConfig.tierD(GreenhouseConfig.SPEED, tier);
+                    yield best > 0 ? (int) Math.round(Math.min(1, growth / best) * 100) : 0;
+                }
                 default -> 0;
             };
         }
