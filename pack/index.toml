@@ -58,7 +58,7 @@ hash = "5a880a1698d747cd9c59a7fe218d7a704a8b35e06d8f08bd112e11805686d4dd"
 
 [[files]]
 file = "config/mowziesmobs-common.toml"
-hash = "b7ec75dbe96d3f5d3306a295f0ae78e37416bc2673ca95cc1c0fe401a6ddaf4f"
+hash = "dd7711597cfada390e5858d8defff99c33f65ca22c7bf058ff98f34e2989988e"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"
