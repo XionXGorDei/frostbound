@@ -1,6 +1,38 @@
 {
   "values": [
     "frostescalation:frost_skeleton",
-    "frostescalation:frost_wraith"
+    "frostescalation:frost_wraith",
+    {
+      "id": "frostescalation:lurker",
+      "required": false
+    },
+    {
+      "id": "frostescalation:nitrogen_slime",
+      "required": false
+    },
+    {
+      "id": "frostescalation:frost_spirit",
+      "required": false
+    },
+    {
+      "id": "frostescalation:nitrogen_strider",
+      "required": false
+    },
+    {
+      "id": "frostescalation:cryo_mite",
+      "required": false
+    },
+    {
+      "id": "frostescalation:old_keeper",
+      "required": false
+    },
+    {
+      "id": "frostescalation:winter_heart",
+      "required": false
+    },
+    {
+      "id": "frostescalation:heart_golem",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,179 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.nitrogen_strider.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 0.4",
+            0
+          ],
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 90.0) * 2)",
+            0,
+            "math.sin(query.anim_time * 60.0000 + 0.0) * 2"
+          ]
+        },
+        "eye_stalk_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 180.0000 + 0.0) * 8)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 6"
+          ]
+        },
+        "eye_stalk_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 180.0000 + 120.0) * 8)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 60.0) * -6"
+          ]
+        },
+        "thigh_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * 2)",
+            0,
+            0
+          ]
+        },
+        "thigh_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * -2)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.nitrogen_strider.move": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "thigh_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 300.0000 + 0.0) * 32)",
+            0,
+            0
+          ]
+        },
+        "thigh_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 300.0000 + 0.0) * -32)",
+            0,
+            0
+          ]
+        },
+        "shin_l": {
+          "rotation": [
+            "-(18 + math.sin(query.anim_time * 300.0000 + 90.0) * 22)",
+            0,
+            0
+          ]
+        },
+        "shin_r": {
+          "rotation": [
+            "-(18 + math.sin(query.anim_time * 300.0000 + 90.0) * -22)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 600.0000 + 90.0) * 1.0",
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 300.0000 + 0.0) * 5"
+          ]
+        },
+        "eye_stalk_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 600.0000 + 0.0) * 10)",
+            0,
+            0
+          ]
+        },
+        "eye_stalk_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 600.0000 + 60.0) * 10)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.nitrogen_strider.attack": {
+      "loop": false,
+      "animation_length": 0.6,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              15,
+              0,
+              0
+            ],
+            "0.35": [
+              -18,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "eye_stalk_l": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              25,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "eye_stalk_r": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              25,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

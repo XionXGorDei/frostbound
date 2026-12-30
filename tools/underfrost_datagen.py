@@ -643,6 +643,21 @@ def blockstates():
     return out
 
 
+# Beasts with their own GeckoLib models (tools/mobs/*.py, Java in underfrost/beast): names and spawn eggs.
+BEASTS = [
+    ("lurker", "Underice Lurker", "Подлёдник"),
+    ("nitrogen_slime", "Nitrogen Slime", "Азотный слизень"),
+    ("frost_spirit", "Frost Spirit", "Морозный дух"),
+    ("exile", "Exile", "Изгнанник"),
+    ("nitrogen_strider", "Nitrogen Strider", "Азотный бродяга"),
+    ("cryo_mite", "Cryo Mite", "Криоклещ"),
+    ("chained_blaze", "Chained Blaze", "Скованный ифрит"),
+    ("old_keeper", "Old Keeper", "Старый смотритель"),
+    ("winter_heart", "Heart of Winter", "Сердце Зимы"),
+    ("heart_golem", "Body of the Heart of Winter", "Тело Сердца Зимы"),
+]
+
+
 def item_models():
     out = {n: {"parent": F("block/" + n)} for n in BLOCK_ITEMS}
     gen = "minecraft:item/generated"
@@ -656,6 +671,8 @@ def item_models():
     out["ice_charge"] = {"parent": gen, "textures": {"layer0": "minecraft:item/snowball"}}
     out["frost_skeleton_spawn_egg"] = {"parent": "minecraft:item/template_spawn_egg"}
     out["frost_wraith_spawn_egg"] = {"parent": "minecraft:item/template_spawn_egg"}
+    for name, _, _ in BEASTS:
+        out[name + "_spawn_egg"] = {"parent": "minecraft:item/template_spawn_egg"}
     return out
 
 
@@ -756,7 +773,9 @@ TAGS = {
     data("minecraft", "tags", "block", "base_stone_overworld.json"): {"values": STONES},
     data("minecraft", "tags", "block", "stone_ore_replaceables.json"): {"values": STONES},
     data("minecraft", "tags", "block", "needs_diamond_tool.json"): {"values": [F("relic_ice"), F("cryo_frame")]},
-    data("minecraft", "tags", "entity_type", "freeze_immune_entity_types.json"): {"values": [F("frost_skeleton"), F("frost_wraith")]},
+    data("minecraft", "tags", "entity_type", "freeze_immune_entity_types.json"): {"values": [F("frost_skeleton"), F("frost_wraith")] + [
+        {"id": F(n), "required": False} for n in ("lurker", "nitrogen_slime", "frost_spirit", "nitrogen_strider", "cryo_mite",
+                                                   "old_keeper", "winter_heart", "heart_golem")]},
     data("minecraft", "tags", "entity_type", "skeletons.json"): {"values": [F("frost_skeleton")]},
     data("minecraft", "tags", "entity_type", "undead.json"): {"values": [F("frost_skeleton")]},
     data("minecraft", "tags", "damage_type", "damages_helmet.json"): {"values": [F("falling_icicle")]},
@@ -867,6 +886,9 @@ LANG = {
 
 
 def merge_lang():
+    for name, en, ru in BEASTS:
+        LANG[f"entity.{NS}.{name}"] = (en, ru)
+        LANG[f"item.{NS}.{name}_spawn_egg"] = (en + " Spawn Egg", f"Яйцо призыва: {ru}")
     for idx, code in ((0, "en_us"), (1, "ru_ru")):
         path = os.path.join(ASSETS, "lang", code + ".json")
         current = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}

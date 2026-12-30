@@ -38,6 +38,16 @@ repositories {
         }
         filter { includeGroup "maven.modrinth" }
     }
+    // GeckoLib (animated mob models of the Underfrost); the pack already ships it for Cataclysm and Mowzie's Mobs.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "GeckoLib"
+                url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+            }
+        }
+        filter { includeGroup "software.bernie.geckolib" }
+    }
 }
 
 base {
@@ -142,6 +152,10 @@ dependencies {
     if (project.hasProperty('withColdSweat')) {
         localRuntime "maven.modrinth:cold-sweat:LTu4f6QB"
     }
+
+    // GeckoLib 4.9.6, the same version as pack/mods: compile only, the dev runs take its jar from run/mods and
+    // run-server/mods (where Cataclysm and Mowzie's Mobs need it too).
+    compileOnly "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

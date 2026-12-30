@@ -1,6 +1,7 @@
 package dev.frostbound.escalation.underfrost;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.underfrost.beast.Beasts;
 import dev.frostbound.escalation.underfrost.item.CryoIgniterItem;
 import dev.frostbound.escalation.underfrost.item.InsulatedBucketItem;
 import dev.frostbound.escalation.underfrost.item.NitrogenBucketItem;
@@ -50,6 +51,27 @@ public final class UnderfrostItems {
     public static final DeferredItem<DeferredSpawnEggItem> FROST_WRAITH_EGG = ITEMS.registerItem("frost_wraith_spawn_egg",
             p -> new DeferredSpawnEggItem(UnderfrostEntities.FROST_WRAITH, 0xE6F2FA, 0x7FD8FF, p));
 
+    public static final DeferredItem<DeferredSpawnEggItem> LURKER_EGG = ITEMS.registerItem("lurker_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.LURKER, 0x28405A, 0x6FF4FF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> NITROGEN_SLIME_EGG = ITEMS.registerItem("nitrogen_slime_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.NITROGEN_SLIME, 0x5FC9EC, 0x0D1C2B, p));
+    public static final DeferredItem<DeferredSpawnEggItem> FROST_SPIRIT_EGG = ITEMS.registerItem("frost_spirit_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.FROST_SPIRIT, 0x8FB0DC, 0x59F0FF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> EXILE_EGG = ITEMS.registerItem("exile_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.EXILE, 0xD9D3C6, 0xC08A84, p));
+    public static final DeferredItem<DeferredSpawnEggItem> NITROGEN_STRIDER_EGG = ITEMS.registerItem("nitrogen_strider_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.NITROGEN_STRIDER, 0x9FB4C8, 0x59ECFF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> CRYO_MITE_EGG = ITEMS.registerItem("cryo_mite_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.CRYO_MITE, 0x6A5CC0, 0xB6A4FF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> CHAINED_BLAZE_EGG = ITEMS.registerItem("chained_blaze_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.CHAINED_BLAZE, 0xA9DCF5, 0xFF9A2E, p));
+    public static final DeferredItem<DeferredSpawnEggItem> OLD_KEEPER_EGG = ITEMS.registerItem("old_keeper_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.OLD_KEEPER, 0xB87333, 0x5FF0FF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> WINTER_HEART_EGG = ITEMS.registerItem("winter_heart_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.WINTER_HEART, 0x5FB7E8, 0xFFFFFF, p));
+    public static final DeferredItem<DeferredSpawnEggItem> HEART_GOLEM_EGG = ITEMS.registerItem("heart_golem_spawn_egg",
+            p -> new DeferredSpawnEggItem(Beasts.HEART_GOLEM, 0x8DB4E2, 0xD7FBFF, p));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("underfrost", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.frostescalation.underfrost"))
             .icon(() -> new ItemStack(CRYO_FRAME.get()))
@@ -71,6 +93,16 @@ public final class UnderfrostItems {
                 out.accept(THIN_ICE);
                 out.accept(FROST_SKELETON_EGG);
                 out.accept(FROST_WRAITH_EGG);
+                out.accept(LURKER_EGG);
+                out.accept(NITROGEN_SLIME_EGG);
+                out.accept(FROST_SPIRIT_EGG);
+                out.accept(EXILE_EGG);
+                out.accept(NITROGEN_STRIDER_EGG);
+                out.accept(CRYO_MITE_EGG);
+                out.accept(CHAINED_BLAZE_EGG);
+                out.accept(OLD_KEEPER_EGG);
+                out.accept(WINTER_HEART_EGG);
+                out.accept(HEART_GOLEM_EGG);
             })
             .build());
 

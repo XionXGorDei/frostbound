@@ -61,3 +61,11 @@ config="frostescalation.mixins.json"
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
+
+# GeckoLib draws the animated mobs of the Underfrost. Required: the pack ships it anyway (Cataclysm, Mowzie's Mobs).
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.9,)"
+    ordering="NONE"
+    side="BOTH"

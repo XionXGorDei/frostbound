@@ -1,0 +1,244 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.heart_golem.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 0.4",
+            0
+          ],
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 90.0) * 1.5)",
+            0,
+            0
+          ]
+        },
+        "heart": {
+          "scale": [
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1",
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1",
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * 3)",
+            "-(math.sin(query.anim_time * 60.0000 + 0.0) * 12)",
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * 4)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 2"
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 60.0) * 4)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * -2"
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 120.0) * 5)",
+            0,
+            0
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 180.0) * 5)",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.heart_golem.move": {
+      "loop": true,
+      "animation_length": 1.6,
+      "bones": {
+        "leg_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * 20)",
+            0,
+            0
+          ]
+        },
+        "leg_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * -20)",
+            0,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * -18)",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * 18)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 450.0000 + 90.0) * 1.2",
+            0
+          ],
+          "rotation": [
+            -6,
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * 5)",
+            "math.sin(query.anim_time * 225.0000 + 0.0) * 3"
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "-(math.sin(query.anim_time * 225.0000 + 0.0) * -5)",
+            0
+          ]
+        },
+        "heart": {
+          "scale": [
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1",
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1",
+            "1 + math.abs(math.sin(query.anim_time * 120)) * 0.1"
+          ]
+        }
+      }
+    },
+    "animation.heart_golem.attack": {
+      "loop": false,
+      "animation_length": 1.2,
+      "bones": {
+        "arm_l": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              160,
+              0,
+              -15
+            ],
+            "0.7": [
+              -15,
+              0,
+              -5
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              160,
+              0,
+              15
+            ],
+            "0.7": [
+              -15,
+              0,
+              5
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              12,
+              0,
+              0
+            ],
+            "0.7": [
+              -25,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          },
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              2,
+              0
+            ],
+            "0.7": [
+              0,
+              -2,
+              -2
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "heart": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.7": [
+              1.4,
+              1.4,
+              1.4
+            ],
+            "1.2": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

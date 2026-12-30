@@ -1,0 +1,217 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.chained_blaze.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "ring_top": {
+          "rotation": [
+            0,
+            "-(query.anim_time * 60)",
+            0
+          ]
+        },
+        "ring_low": {
+          "rotation": [
+            0,
+            "-(query.anim_time * -45)",
+            0
+          ]
+        },
+        "core": {
+          "position": [
+            "-(math.sin(query.anim_time * 514.2857 + 0.0) * 0.3)",
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 0.5",
+            0
+          ],
+          "rotation": [
+            "-(math.sin(query.anim_time * 240.0000 + 0.0) * 3)",
+            0,
+            "math.sin(query.anim_time * 400.0000 + 0.0) * 4"
+          ]
+        },
+        "crown": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 360.0000 + 0.0) * 6)",
+            0,
+            "math.sin(query.anim_time * 276.9231 + 0.0) * 6"
+          ]
+        },
+        "chains": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 514.2857 + 0.0) * 1.5)",
+            0,
+            "math.sin(query.anim_time * 400.0000 + 0.0) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.chained_blaze.move": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "ring_top": {
+          "rotation": [
+            0,
+            "-(query.anim_time * 240)",
+            0
+          ]
+        },
+        "ring_low": {
+          "rotation": [
+            0,
+            "-(query.anim_time * -200)",
+            0
+          ]
+        },
+        "core": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 360.0000 + 0.0) * 1.0",
+            0
+          ],
+          "rotation": [
+            -10,
+            0,
+            "math.sin(query.anim_time * 360.0000 + 0.0) * 5"
+          ]
+        },
+        "crown": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 720.0000 + 0.0) * 10)",
+            0,
+            "math.sin(query.anim_time * 514.2857 + 0.0) * 8"
+          ]
+        }
+      }
+    },
+    "animation.chained_blaze.attack": {
+      "loop": false,
+      "animation_length": 0.8,
+      "bones": {
+        "ring_top": {
+          "rotation": [
+            0,
+            "-(query.anim_time * 360)",
+            0
+          ],
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.3": [
+              1.6,
+              1,
+              1.6
+            ],
+            "0.8": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "ring_low": {
+          "rotation": [
+            0,
+            "-(query.anim_time * -360)",
+            0
+          ],
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.3": [
+              1.6,
+              1,
+              1.6
+            ],
+            "0.8": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "core": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.25": [
+              1.2,
+              1.2,
+              1.2
+            ],
+            "0.8": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "animation.chained_blaze.break_free": {
+      "loop": false,
+      "animation_length": 1.0,
+      "bones": {
+        "ice": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.4": [
+              1.08,
+              1.05,
+              1.08
+            ],
+            "0.6": [
+              1.2,
+              1.15,
+              1.2
+            ],
+            "1": [
+              0.01,
+              0.01,
+              0.01
+            ]
+          }
+        },
+        "core": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "0.5": [
+              0.9,
+              0.9,
+              0.9
+            ],
+            "0.7": [
+              1.3,
+              1.3,
+              1.3
+            ],
+            "1": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

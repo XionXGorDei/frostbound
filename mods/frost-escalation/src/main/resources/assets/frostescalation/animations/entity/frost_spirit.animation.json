@@ -1,0 +1,241 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.frost_spirit.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 120.0000 + 0.0) * 1.2",
+            0
+          ],
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 90.0) * 3)",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 45.0) * 4)",
+            "-(math.sin(query.anim_time * 90.0000 + 0.0) * 6)",
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * 10)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 90.0) * 5"
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * -10)",
+            0,
+            "math.sin(query.anim_time * 120.0000 + 90.0) * -5"
+          ]
+        },
+        "forearm_l": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 60.0) * 12)",
+            0,
+            0
+          ]
+        },
+        "forearm_r": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 120.0000 + 60.0) * -12)",
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 240.0000 + 0.0) * 8)",
+            "-(math.sin(query.anim_time * 120.0000 + 0.0) * 10)",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 240.0000 + 60.0) * 12)",
+            "-(math.sin(query.anim_time * 120.0000 + 60.0) * 14)",
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            "-(math.sin(query.anim_time * 240.0000 + 120.0) * 16)",
+            "-(math.sin(query.anim_time * 120.0000 + 120.0) * 18)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.frost_spirit.move": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "body": {
+          "rotation": [
+            -20,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(query.anim_time * 360.0000 + 0.0) * 0.6",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            15,
+            0,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            -35,
+            0,
+            -15
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            -35,
+            0,
+            15
+          ]
+        },
+        "tail1": {
+          "rotation": [
+            -25,
+            "-(math.sin(query.anim_time * 360.0000 + 0.0) * 12)",
+            0
+          ]
+        },
+        "tail2": {
+          "rotation": [
+            -20,
+            "-(math.sin(query.anim_time * 360.0000 + 70.0) * 18)",
+            0
+          ]
+        },
+        "tail3": {
+          "rotation": [
+            -15,
+            "-(math.sin(query.anim_time * 360.0000 + 140.0) * 24)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.frost_spirit.attack": {
+      "loop": false,
+      "animation_length": 0.6,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              15,
+              0,
+              0
+            ],
+            "0.35": [
+              -25,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_l": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              140,
+              0,
+              -20
+            ],
+            "0.35": [
+              40,
+              0,
+              -5
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              140,
+              0,
+              20
+            ],
+            "0.35": [
+              40,
+              0,
+              5
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              10,
+              0,
+              0
+            ],
+            "0.35": [
+              -10,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

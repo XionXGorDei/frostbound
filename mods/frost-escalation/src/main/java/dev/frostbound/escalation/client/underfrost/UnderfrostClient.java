@@ -6,6 +6,7 @@ import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.client.underfrost.beast.BeastRenderers;
 import dev.frostbound.escalation.underfrost.UnderfrostBlocks;
 import dev.frostbound.escalation.underfrost.UnderfrostEntities;
 import dev.frostbound.escalation.underfrost.UnderfrostFluids;
@@ -58,6 +59,7 @@ public final class UnderfrostClient {
         event.registerEntityRenderer(UnderfrostEntities.FROST_SKELETON.get(), FrostSkeletonRenderer::new);
         event.registerEntityRenderer(UnderfrostEntities.FROST_WRAITH.get(), FrostWraithRenderer::new);
         event.registerEntityRenderer(UnderfrostEntities.ICE_CHARGE.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.6f, true));
+        BeastRenderers.register(event);
     }
 
     private static void registerLayers(RegisterGuiLayersEvent event) {
