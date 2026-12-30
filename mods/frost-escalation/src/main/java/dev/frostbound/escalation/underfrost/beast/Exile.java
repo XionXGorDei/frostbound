@@ -1,7 +1,10 @@
 package dev.frostbound.escalation.underfrost.beast;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -45,6 +48,27 @@ public class Exile extends PathfinderMob implements GeoEntity {
     public boolean doHurtTarget(Entity target) {
         triggerAnim(BeastAnims.ACTION, "attack");
         return super.doHurtTarget(target);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get("exile.ambient");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return BeastSounds.get("exile.hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return BeastSounds.get("exile.death");
+    }
+
+    @Override
+    public void setTarget(LivingEntity target) {
+        if (target != null && getTarget() == null && !level().isClientSide) playSound(BeastSounds.get("exile.angry"), 1.0f, getVoicePitch());
+        super.setTarget(target);
     }
 
     @Override

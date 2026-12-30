@@ -3,11 +3,13 @@ package dev.frostbound.escalation.underfrost.beast;
 import java.util.EnumSet;
 
 import dev.frostbound.escalation.underfrost.entity.IceCharge;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -29,13 +31,20 @@ import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * Сердце Зимы, phase 1 (prototype): the crystal heart in its shell. Hovers around its foe at a distance and fires fans
- * of ice charges; when its shell breaks (death) it raises the body of ice, phase 2 (HeartGolem).
+ * Сердце Зимы, phase 1 (prototype): the frozen heart in its shell. Hovers around its foe at a distance and fires fans
+ * of ice charges. When it dies its shell breaks (a two-second death animation), and where it fell the body of ice
+ * rises: phase 2 (HeartGolem).
  */
 public class WinterHeart extends Monster implements GeoEntity {
+    /** Length of the death animation; the body rises when it ends. */
+    static final int DEATH_TICKS = 40;
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.winter_heart.idle");
+    private static final RawAnimation MOVE = RawAnimation.begin().thenLoop("animation.winter_heart.move");
+    private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("animation.winter_heart.death");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bossBar = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
 
@@ -71,15 +80,43 @@ public class WinterHeart extends Monster implements GeoEntity {
     public void die(DamageSource source) {
         super.die(source);
         if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BeastSounds.get("winter_heart.death"), SoundSource.HOSTILE, 3.0f, 1.0f);
+            server.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY() + 1, getZ(), 120, 1.2, 1.2, 1.2, 0.2);
+        }
+    }
+
+    /** The shell breaks for two seconds; then the body of ice rises on the ground under the heart. */
+    @Override
+    protected void tickDeath() {
+        ++deathTime;
+        if (!(level() instanceof ServerLevel server) || isRemoved()) return;
+        if (deathTime % 4 == 0) {
+            server.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY(0.5), getZ(), 12, 0.8, 0.8, 0.8, 0.08);
+        }
+        if (deathTime >= DEATH_TICKS) {
             HeartGolem golem = Beasts.HEART_GOLEM.get().create(server);
             if (golem != null) {
-                golem.moveTo(getX(), getY() - 1.0, getZ(), getYRot(), 0.0f);
-                golem.finalizeSpawn(server, server.getCurrentDifficultyAt(blockPosition()), MobSpawnType.TRIGGERED, null);
+                BlockPos ground = groundBelow(blockPosition());
+                golem.moveTo(getX(), ground.getY(), getZ(), getYRot(), 0.0f);
+                golem.finalizeSpawn(server, server.getCurrentDifficultyAt(ground), MobSpawnType.TRIGGERED, null);
+                golem.startRising();
                 server.addFreshEntity(golem);
             }
-            server.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 3.0f, 0.4f);
             server.sendParticles(ParticleTypes.SNOWFLAKE, getX(), getY() + 1, getZ(), 200, 1.5, 1.5, 1.5, 0.15);
+            level().broadcastEntityEvent(this, (byte) 60);
+            remove(RemovalReason.KILLED);
         }
+    }
+
+    /** First standing place at or below pos (up to 32 blocks down), else pos itself. */
+    private BlockPos groundBelow(BlockPos pos) {
+        BlockPos.MutableBlockPos p = pos.mutable();
+        for (int i = 0; i < 32 && p.getY() > level().getMinBuildHeight(); i++) {
+            BlockPos below = p.below();
+            if (!level().getBlockState(below).getCollisionShape(level(), below).isEmpty()) return p.immutable();
+            p.move(Direction.DOWN);
+        }
+        return pos;
     }
 
     @Override
@@ -108,6 +145,33 @@ public class WinterHeart extends Monster implements GeoEntity {
         bossBar.removePlayer(player);
     }
 
+    /** Its beat: every two seconds or so. */
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get("winter_heart.ambient");
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 40;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return BeastSounds.get("winter_heart.hurt");
+    }
+
+    /** The shattering plays in die(), loud and from the start of the death. */
+    @Override
+    protected SoundEvent getDeathSound() {
+        return null;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 2.0f;
+    }
+
     @Override
     public boolean canFreeze() {
         return false;
@@ -125,7 +189,8 @@ public class WinterHeart extends Monster implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        BeastAnims.standard(this, "winter_heart", controllers);
+        BeastAnims.custom(this, state -> state.setAndContinue(isDeadOrDying() ? DEATH : state.isMoving() ? MOVE : IDLE), controllers,
+                "winter_heart", "attack");
     }
 
     @Override
@@ -175,7 +240,7 @@ public class WinterHeart extends Monster implements GeoEntity {
                 charge.setPos(heart.getX() + dir.x, heart.getY(0.5), heart.getZ() + dir.z);
                 heart.level().addFreshEntity(charge);
             }
-            heart.level().playSound(null, heart.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2.0f, 0.5f);
+            heart.level().playSound(null, heart.blockPosition(), BeastSounds.get("winter_heart.shoot"), SoundSource.HOSTILE, 2.0f, 1.0f);
         }
     }
 }

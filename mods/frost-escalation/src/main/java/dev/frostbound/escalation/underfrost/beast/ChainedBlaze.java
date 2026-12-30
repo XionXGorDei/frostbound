@@ -9,7 +9,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -81,7 +81,7 @@ public class ChainedBlaze extends Monster implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && !isFreed()) {
-            level().playSound(null, blockPosition(), SoundEvents.GLASS_HIT, SoundSource.HOSTILE, 1.0f, 0.7f);
+            level().playSound(null, blockPosition(), BeastSounds.get("chained_blaze.hurt_ice"), SoundSource.HOSTILE, 1.0f, 1.0f);
             if (getHealth() <= getMaxHealth() * 0.5f) breakFree();
         }
         return hurt;
@@ -91,8 +91,7 @@ public class ChainedBlaze extends Monster implements GeoEntity {
         entityData.set(FREED, true);
         triggerAnim(BeastAnims.ACTION, "break_free");
         if (level() instanceof ServerLevel server) {
-            server.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 2.0f, 0.6f);
-            server.playSound(null, blockPosition(), SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 2.0f, 0.7f);
+            server.playSound(null, blockPosition(), BeastSounds.get("chained_blaze.break_free"), SoundSource.HOSTILE, 2.0f, 1.0f);
             server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ICE.defaultBlockState()), getX(), getY() + 0.9, getZ(),
                     120, 0.6, 0.8, 0.6, 0.2);
             server.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.0, getZ(), 40, 0.4, 0.5, 0.4, 0.05);
@@ -129,6 +128,22 @@ public class ChainedBlaze extends Monster implements GeoEntity {
         super.readAdditionalSaveData(tag);
         entityData.set(FREED, tag.getBoolean("Freed"));
         if (isFreed()) freedTicks = 100;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get(isFreed() ? "chained_blaze.ambient_free" : "chained_blaze.ambient");
+    }
+
+    /** While chained the hits land on the ice (hurt() plays the cracking); the blaze itself cries out only once free. */
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return isFreed() ? BeastSounds.get("chained_blaze.hurt") : null;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return BeastSounds.get("chained_blaze.death");
     }
 
     @Override
@@ -178,7 +193,7 @@ public class ChainedBlaze extends Monster implements GeoEntity {
                     blaze.random.nextGaussian() * 0.05));
             ball.setPos(blaze.getX(), blaze.getY(0.6), blaze.getZ());
             blaze.level().addFreshEntity(ball);
-            blaze.level().playSound(null, blaze.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0f, 1.0f);
+            blaze.level().playSound(null, blaze.blockPosition(), BeastSounds.get("chained_blaze.shoot"), SoundSource.HOSTILE, 1.0f, 1.0f);
             shots--;
             cooldown = shots > 0 ? 6 : 60;
         }

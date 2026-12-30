@@ -1,5 +1,8 @@
 package dev.frostbound.escalation.underfrost.beast;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,6 +18,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -52,6 +56,7 @@ public class Lurker extends Monster implements GeoEntity {
     @Override
     public boolean doHurtTarget(Entity target) {
         triggerAnim(BeastAnims.ACTION, "attack");
+        playSound(BeastSounds.get("lurker.bite"), 1.0f, 0.9f + random.nextFloat() * 0.2f);
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living && living.canFreeze()) {
             living.setTicksFrozen(Math.min(living.getTicksRequiredToFreeze() + 60, living.getTicksFrozen() + 80));
@@ -62,6 +67,26 @@ public class Lurker extends Monster implements GeoEntity {
     @Override
     public boolean canFreeze() {
         return false;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get("lurker.ambient");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return BeastSounds.get("lurker.hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return BeastSounds.get("lurker.death");
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        playSound(BeastSounds.get("lurker.step"), 0.4f, 1.0f);
     }
 
     @Override

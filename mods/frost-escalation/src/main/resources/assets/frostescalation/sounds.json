@@ -39,5 +39,1555 @@
     "sounds": [
       "frostescalation:underfrost/portal_ignite"
     ]
+  },
+  "beast.lurker.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.lurker.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/guardian/land_idle1",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_idle2",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_idle3",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_idle4",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/drowned/water/idle1",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/drowned/water/idle2",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/drowned/water/idle3",
+        "pitch": 0.6,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/drowned/water/idle4",
+        "pitch": 0.6,
+        "volume": 0.7
+      }
+    ]
+  },
+  "beast.lurker.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.lurker.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/guardian/land_hit1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_hit2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_hit3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/guardian/land_hit4",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.lurker.death": {
+    "subtitle": "subtitles.frostescalation.beast.lurker.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/guardian/land_death",
+        "pitch": 0.55,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.lurker.bite": {
+    "subtitle": "subtitles.frostescalation.beast.lurker.bite",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/bite1",
+        "pitch": 1.25,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/bite2",
+        "pitch": 1.25,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:mob/ravager/bite3",
+        "pitch": 1.25,
+        "volume": 0.9
+      }
+    ]
+  },
+  "beast.lurker.step": {
+    "subtitle": "subtitles.frostescalation.beast.lurker.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/guardian/flop1",
+        "pitch": 0.7,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/guardian/flop2",
+        "pitch": 0.7,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/guardian/flop3",
+        "pitch": 0.7,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:mob/guardian/flop4",
+        "pitch": 0.7,
+        "volume": 0.4
+      }
+    ]
+  },
+  "beast.nitrogen_slime.squish": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_slime.squish",
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/big1",
+        "pitch": 1.2,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big2",
+        "pitch": 1.2,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big3",
+        "pitch": 1.2,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big4",
+        "pitch": 1.2,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/step1",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/step2",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/step3",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/powder_snow/step4",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  },
+  "beast.nitrogen_slime.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_slime.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/big1",
+        "pitch": 1.45,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big2",
+        "pitch": 1.45,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big3",
+        "pitch": 1.45,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big4",
+        "pitch": 1.45,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/amethyst/step1",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/step2",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/step3",
+        "pitch": 0.8,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/amethyst/step4",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  },
+  "beast.nitrogen_slime.death": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_slime.death",
+    "sounds": [
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 1.4,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/slime/big1",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big2",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big3",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/slime/big4",
+        "pitch": 0.9,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.nitrogen_slime.freeze": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_slime.freeze",
+    "sounds": [
+      {
+        "name": "minecraft:block/powder_snow/break1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break2",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break3",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break4",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break5",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break6",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/powder_snow/break7",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.frost_spirit.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.frost_spirit.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/vex/idle1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/idle2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/idle3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/idle4",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/allay/idle_without_item1",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/allay/idle_without_item2",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/allay/idle_without_item3",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/allay/idle_without_item4",
+        "pitch": 0.5,
+        "volume": 0.6
+      }
+    ]
+  },
+  "beast.frost_spirit.charge": {
+    "subtitle": "subtitles.frostescalation.beast.frost_spirit.charge",
+    "sounds": [
+      {
+        "name": "minecraft:mob/vex/charge1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/charge2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/charge3",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.frost_spirit.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.frost_spirit.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/vex/hurt1",
+        "pitch": 0.65,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/hurt2",
+        "pitch": 0.65,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.frost_spirit.death": {
+    "subtitle": "subtitles.frostescalation.beast.frost_spirit.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/vex/death1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/vex/death2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_2",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.exile.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.exile.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin/idle1",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/idle2",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/idle3",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/idle4",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/idle5",
+        "pitch": 0.82,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.exile.angry": {
+    "subtitle": "subtitles.frostescalation.beast.exile.angry",
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin/angry1",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/angry2",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/angry3",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/angry4",
+        "pitch": 0.82,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.exile.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.exile.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin/hurt1",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/hurt2",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/hurt3",
+        "pitch": 0.82,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.exile.death": {
+    "subtitle": "subtitles.frostescalation.beast.exile.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin/death1",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/death2",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/death3",
+        "pitch": 0.82,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/piglin/death4",
+        "pitch": 0.82,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.nitrogen_strider.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_strider.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/strider/idle1",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/idle2",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/idle3",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/idle4",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/idle5",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/idle6",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.nitrogen_strider.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_strider.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/strider/hurt1",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/hurt2",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/hurt3",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/hurt4",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.nitrogen_strider.death": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_strider.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/strider/death1",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/death2",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/death3",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/strider/death4",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.nitrogen_strider.step": {
+    "subtitle": "subtitles.frostescalation.beast.nitrogen_strider.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/strider/step1",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/step2",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/step3",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/step4",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/strider/step5",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/powder_snow/step1",
+        "pitch": 1.1,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/powder_snow/step2",
+        "pitch": 1.1,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/powder_snow/step3",
+        "pitch": 1.1,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/powder_snow/step4",
+        "pitch": 1.1,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.cryo_mite.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.cryo_mite.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/say1",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/say2",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/say3",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/say4",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/amethyst/step1",
+        "pitch": 1.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step2",
+        "pitch": 1.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step3",
+        "pitch": 1.5,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/amethyst/step4",
+        "pitch": 1.5,
+        "volume": 0.4
+      }
+    ]
+  },
+  "beast.cryo_mite.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.cryo_mite.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/hit1",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit2",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit3",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 1.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 1.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 1.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 1.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.cryo_mite.death": {
+    "subtitle": "subtitles.frostescalation.beast.cryo_mite.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/kill",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break1",
+        "pitch": 1.4,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break2",
+        "pitch": 1.4,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break3",
+        "pitch": 1.4,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/amethyst_cluster/break4",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "beast.cryo_mite.step": {
+    "subtitle": "subtitles.frostescalation.beast.cryo_mite.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/step1",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/silverfish/step2",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/silverfish/step3",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/silverfish/step4",
+        "pitch": 1.4,
+        "volume": 0.6
+      }
+    ]
+  },
+  "beast.chained_blaze.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/breathe1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe4",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step1",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/chain/step2",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/chain/step3",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/chain/step4",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/chain/step5",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/chain/step6",
+        "pitch": 0.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.chained_blaze.ambient_free": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.ambient_free",
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/breathe1",
+        "pitch": 0.85,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe2",
+        "pitch": 0.85,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe3",
+        "pitch": 0.85,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/breathe4",
+        "pitch": 0.85,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.chained_blaze.hurt_ice": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.hurt_ice",
+    "sounds": [
+      {
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/hit1",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/hit2",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/hit3",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/blaze/hit4",
+        "pitch": 0.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.chained_blaze.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/hit1",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/hit2",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/hit3",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/blaze/hit4",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.chained_blaze.death": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/blaze/death",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.chained_blaze.break_free": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.break_free",
+    "sounds": [
+      {
+        "name": "frostescalation:beast/shatter",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 1.4,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 1.4,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 1.4,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 1.4,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.chained_blaze.shoot": {
+    "subtitle": "subtitles.frostescalation.beast.chained_blaze.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ghast/fireball4",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ]
+  },
+  "beast.old_keeper.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.old_keeper.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/vault/ambient1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/vault/ambient2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/vault/ambient3",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ]
+  },
+  "beast.old_keeper.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.old_keeper.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/hit1",
+        "pitch": 1.35,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit2",
+        "pitch": 1.35,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit3",
+        "pitch": 1.35,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit4",
+        "pitch": 1.35,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break1",
+        "pitch": 0.9,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/copper/break2",
+        "pitch": 0.9,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/copper/break3",
+        "pitch": 0.9,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:block/copper/break4",
+        "pitch": 0.9,
+        "volume": 0.7
+      }
+    ]
+  },
+  "beast.old_keeper.death": {
+    "subtitle": "subtitles.frostescalation.beast.old_keeper.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/death",
+        "pitch": 1.3,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break2",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break3",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break4",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.old_keeper.step": {
+    "subtitle": "subtitles.frostescalation.beast.old_keeper.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/walk1",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/irongolem/walk2",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/irongolem/walk3",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/irongolem/walk4",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/copper/step1",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/copper/step2",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/copper/step3",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/copper/step4",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/copper/step5",
+        "pitch": 0.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:block/copper/step6",
+        "pitch": 0.9,
+        "volume": 0.5
+      }
+    ]
+  },
+  "beast.old_keeper.shoot": {
+    "subtitle": "subtitles.frostescalation.beast.old_keeper.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/shoot",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.winter_heart.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.winter_heart.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/heartbeat_1",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_2",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_3",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/heartbeat_4",
+        "pitch": 0.6,
+        "volume": 1.4
+      },
+      {
+        "name": "frostescalation:beast/heart_thump_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/heart_thump_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.winter_heart.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.winter_heart.hurt",
+    "sounds": [
+      {
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/amethyst/break1",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/break2",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/break3",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/break4",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "beast.winter_heart.death": {
+    "subtitle": "subtitles.frostescalation.beast.winter_heart.death",
+    "sounds": [
+      {
+        "name": "frostescalation:beast/shatter",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.winter_heart.shoot": {
+    "subtitle": "subtitles.frostescalation.beast.winter_heart.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/resonate1",
+        "pitch": 0.55,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate2",
+        "pitch": 0.55,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate3",
+        "pitch": 0.55,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/amethyst/resonate4",
+        "pitch": 0.55,
+        "volume": 1.2
+      },
+      {
+        "name": "frostescalation:beast/chime_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/chime_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.ambient": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/idle1",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle2",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle3",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle4",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle5",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle6",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle7",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle8",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_1",
+        "pitch": 0.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_2",
+        "pitch": 0.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_3",
+        "pitch": 0.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_4",
+        "pitch": 0.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_5",
+        "pitch": 0.7,
+        "volume": 0.6
+      }
+    ]
+  },
+  "beast.heart_golem.hurt": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/hurt1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt4",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.death": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/death1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/death2",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/death3",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.collapse": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.collapse",
+    "sounds": [
+      {
+        "name": "frostescalation:beast/rumble",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/shatter",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.step": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.step",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/step1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/step2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/step3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/step4",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/step5",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
+      },
+      {
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.slam": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.slam",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/attack_impact_1",
+        "pitch": 0.7,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:mob/warden/attack_impact_2",
+        "pitch": 0.7,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 0.7,
+        "volume": 0.8
+      }
+    ]
+  },
+  "beast.heart_golem.rise": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.rise",
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/emerge",
+        "pitch": 0.85,
+        "volume": 1.4
+      },
+      {
+        "name": "frostescalation:beast/rumble",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "beast.heart_golem.roar": {
+    "subtitle": "subtitles.frostescalation.beast.heart_golem.roar",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "pitch": 0.5,
+        "volume": 1.6
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "pitch": 0.5,
+        "volume": 1.6
+      }
+    ]
   }
 }

@@ -1,6 +1,7 @@
 package dev.frostbound.escalation.underfrost;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.underfrost.beast.BeastSounds;
 import dev.frostbound.escalation.underfrost.beast.Beasts;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -40,6 +41,7 @@ public final class Underfrost {
         UnderfrostBlocks.POI_TYPES.register(modBus);
         UnderfrostEntities.TYPES.register(modBus);
         Beasts.TYPES.register(modBus);
+        BeastSounds.SOUNDS.register(modBus);
         modBus.addListener(Beasts::attributes);
         UnderfrostFeatures.FEATURES.register(modBus);
         UnderfrostFeatures.STRUCTURE_TYPES.register(modBus);

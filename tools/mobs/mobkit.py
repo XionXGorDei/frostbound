@@ -36,6 +36,20 @@ class Cube:
                     [-self.frm[0], self.to[1], self.to[2]], self.mat, rot, piv, self.inflate, **self.params)
 
 
+def face_uv(c):
+    """Per-face UV of a cube: the same layout as box UV, but on whole pixels (sizes rounded up, at least 1), exactly the
+    rectangles Painter.faces() paints. Plain box UV would not do: GeckoLib rounds box UV sizes DOWN, so on a cube
+    1.5 wide every face after the first would sample half a pixel off, into its neighbour's paint."""
+    x, y, z = (max(1, math.ceil(v)) for v in c.size)
+    u, v = c.uv
+    return {"north": {"uv": [u + z, v + z], "uv_size": [x, y]},
+            "east": {"uv": [u, v + z], "uv_size": [z, y]},
+            "south": {"uv": [u + 2 * z + x, v + z], "uv_size": [x, y]},
+            "west": {"uv": [u + z + x, v + z], "uv_size": [z, y]},
+            "up": {"uv": [u + z, v], "uv_size": [x, z]},
+            "down": {"uv": [u + z + x, v + z], "uv_size": [x, -z]}}
+
+
 class Bone:
     def __init__(self, model, name, parent, pivot, rot=None):
         self.model, self.name, self.parent, self.pivot, self.rot = model, name, parent, list(pivot), rot
@@ -100,7 +114,7 @@ class Model:
                 e["cubes"] = []
                 for c in b.cubes:
                     w, h, d = c.size
-                    ce = {"origin": [-c.to[0], c.frm[1], c.frm[2]], "size": [w, h, d], "uv": c.uv}
+                    ce = {"origin": [-c.to[0], c.frm[1], c.frm[2]], "size": [w, h, d], "uv": face_uv(c)}
                     if c.inflate:
                         ce["inflate"] = c.inflate
                     if c.rot:
@@ -131,6 +145,148 @@ def wave(amp, period, phase=0.0, offset=0.0):
 def keys(points):
     """{time: [x, y, z]} with time keys as strings, the way animation files write them."""
     return {f"{t:g}": v for t, v in points}
+
+
+def bbmodel(model, ids=None):
+    """The rest pose as a minimal Blockbench project (cubes and groups only), for the overlap check. ids, when given,
+    is filled with element uuid -> Cube."""
+    import uuid as _uuid
+    elements = []
+    nodes = {}
+    for b in model.bones:
+        nodes[b.name] = {"uuid": str(_uuid.uuid4()), "name": b.name, "origin": b.pivot, "rotation": b.rot or [0, 0, 0],
+                         "children": []}
+    for b in model.bones:
+        for c in b.cubes:
+            e = {"uuid": str(_uuid.uuid4()), "name": c.name, "type": "cube", "from": c.frm, "to": c.to,
+                 "origin": c.piv or b.pivot, "rotation": c.rot or [0, 0, 0], "inflate": c.inflate,
+                 "faces": {k: {"texture": 0} for k in ("north", "east", "south", "west", "up", "down")}}
+            elements.append(e)
+            nodes[b.name]["children"].append(e["uuid"])
+            if ids is not None:
+                ids[e["uuid"]] = c
+    roots = []
+    for b in model.bones:
+        (nodes[b.parent]["children"] if b.parent else roots).append(nodes[b.name])
+    return {"meta": {"format_version": "4.10", "model_format": "free", "box_uv": False}, "name": model.name,
+            "elements": elements, "outliner": roots}
+
+
+def _euler(rot):
+    """Blockbench rotation (degrees, Euler order ZYX: x first, then y, then z) as a 3x3 matrix."""
+    rx, ry, rz = (math.radians(a) for a in (rot or (0, 0, 0)))
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    rxm = ((1, 0, 0), (0, cx, -sx), (0, sx, cx))
+    rym = ((cy, 0, sy), (0, 1, 0), (-sy, 0, cy))
+    rzm = ((cz, -sz, 0), (sz, cz, 0), (0, 0, 1))
+
+    def mul(a, b):
+        return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+    return mul(rzm, mul(rym, rxm))
+
+
+def _turn(v, rot, piv):
+    m = _euler(rot)
+    d = [v[i] - piv[i] for i in range(3)]
+    return [piv[i] + sum(m[i][k] * d[k] for k in range(3)) for i in range(3)]
+
+
+def world_bounds(model, bones=None):
+    """Rest-pose bounds of the model (or of the given bones and their children) in model pixels, every cube and bone
+    rotation applied: ([min x, y, z], [max x, y, z]). For checking that feet and knuckles touch y = 0."""
+    by = {b.name: b for b in model.bones}
+
+    def chain(b):
+        out = []
+        while b is not None:
+            out.append(b)
+            b = by.get(b.parent)
+        return out
+
+    def under(b):
+        return bones is None or any(x.name in bones for x in chain(b))
+    lo, hi = [1e9] * 3, [-1e9] * 3
+    for b in model.bones:
+        if not under(b):
+            continue
+        for c in b.cubes:
+            f = [v - c.inflate for v in c.frm]
+            t = [v + c.inflate for v in c.to]
+            for corner in ((x, y, z) for x in (f[0], t[0]) for y in (f[1], t[1]) for z in (f[2], t[2])):
+                v = list(corner)
+                if c.rot:
+                    v = _turn(v, c.rot, c.piv)
+                for bb in chain(b):
+                    if bb.rot:
+                        v = _turn(v, bb.rot, bb.pivot)
+                for i in range(3):
+                    lo[i], hi[i] = min(lo[i], v[i]), max(hi[i], v[i])
+    return [round(v, 2) for v in lo], [round(v, 2) for v in hi]
+
+
+CHECKER = os.environ.get("BB_COPLANAR", os.path.expanduser("~/.claude/skills/blockbench-modeling/scripts/find_coplanar_faces.mjs"))
+_SHRINK = {"east": (0, "to"), "west": (0, "frm"), "up": (1, "to"), "down": (1, "frm"), "south": (2, "to"), "north": (2, "frm")}
+
+
+def overlaps(model):
+    """Face pairs of different cubes that lie in one plane and overlap (z-fighting), from the Blockbench skill's
+    checker; None when the checker or Node is missing."""
+    import subprocess
+    import tempfile
+    if not os.path.exists(CHECKER):
+        return None
+    ids = {}
+    path = os.path.join(tempfile.gettempdir(), f"mobkit_{model.name}.bbmodel")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(bbmodel(model, ids), fh)
+    try:
+        res = subprocess.run(["node", CHECKER, path], capture_output=True, text=True)
+    except OSError:
+        return None
+    if res.returncode != 0:
+        return None
+    out = []
+    for c in json.loads(res.stdout).get("conflicts", []):
+        a, b = ids.get(c["a"]["uuid"]), ids.get(c["b"]["uuid"])
+        if a is not None and b is not None:
+            out.append((a, b, c.get("faces", [])))
+    return out
+
+
+def _volume(c):
+    return c.size[0] * c.size[1] * c.size[2]
+
+
+def fix_overlaps(model, step=0.15, passes=4):
+    """Pull the smaller cube of every z-fighting pair in by `step` pixels on the shared face, so the two faces no longer
+    lie in one plane (a step this small does not show; the flicker does). Returns the pairs still left."""
+    left = None
+    for _ in range(passes):
+        left = overlaps(model)
+        if not left:
+            return left
+        done = set()
+        for a, b, faces in left:
+            for f in faces:
+                # shrink the smaller cube; on a tie the one whose name sorts later
+                first, second = sorted([(a, f.get("a_face")), (b, f.get("b_face"))], key=lambda cf: (_volume(cf[0]), cf[0].name))
+                if _volume(first[0]) == _volume(second[0]):
+                    first, second = second, first
+                for small, face in (first, second):
+                    axis, end_ = _SHRINK.get(face, (None, None))
+                    if axis is not None and small.size[axis] > 2 * step + 0.1:
+                        break
+                else:
+                    continue
+                key = (id(small), face)
+                if key in done:
+                    continue
+                done.add(key)
+                if end_ == "to":
+                    small.to[axis] = round(small.to[axis] - step, 4)
+                else:
+                    small.frm[axis] = round(small.frm[axis] + step, 4)
+    return overlaps(model)
 
 
 # ------------------------------------------------------------------ painting
@@ -504,6 +660,11 @@ def _anim_file(model):
 
 
 def write(model, painter, materials):
+    left = fix_overlaps(model)
+    if left is None:
+        print(f"{model.name}: overlap check skipped (no Node or checker at {CHECKER})")
+    elif left:
+        print(f"{model.name}: {len(left)} overlapping face pairs left: " + ", ".join(f"{a.name}~{b.name}" for a, b, _ in left[:8]))
     used = model.pack()
     painter.paint(materials)
     geo_path = os.path.join(ASSETS, "geo", "entity", f"{model.name}.geo.json")

@@ -1,7 +1,10 @@
 package dev.frostbound.escalation.underfrost.beast;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +42,27 @@ public class FrostSpirit extends Vex implements GeoEntity {
     @Override
     public boolean canFreeze() {
         return false;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get("frost_spirit.ambient");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return BeastSounds.get("frost_spirit.hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return BeastSounds.get("frost_spirit.death");
+    }
+
+    /** The vex's charge goal plays its own shriek: ours instead. */
+    @Override
+    public void playSound(SoundEvent sound, float volume, float pitch) {
+        super.playSound(sound == SoundEvents.VEX_CHARGE ? BeastSounds.get("frost_spirit.charge") : sound, volume, pitch);
     }
 
     @Override

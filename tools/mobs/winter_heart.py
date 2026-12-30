@@ -3,8 +3,8 @@
 
 A real heart, frozen blue-violet with rime on top and glowing veins of cold under the skin, its great vessels torn
 off at the top, ice crystals grown through it in every direction. It beats (a double "lub-dub" pulse), turns slowly
-and bobs in the air; six ice shards and four floating ice gems circle it in opposite directions and three icicle
-tendrils hang under it. In phase 2 the heart sits in the chest of the body of ice (heart_golem.py paints the same flesh).
+and bobs in the air; six ice shards and four floating ice gems circle it in opposite directions, and torn frozen
+arteries hang under it in two joints, ending in icicles of frozen blood. In phase 2 the heart sits in the chest of the body of ice (heart_golem.py paints the same flesh).
 About 1.6 blocks across without the rings, 2.6 with them (renderer scale 1.2).
 """
 import math
@@ -59,11 +59,14 @@ for i, (base, w, ln, rot) in enumerate(CRYSTALS):
     crystals.cube(f"crystal_{i}_tip", [bx - t, by + ln, bz - t], [bx + t, by + ln + round(w * 0.9), bz + t], "crystal_tip",
                   rot=rot, piv=[bx, by, bz])
 
-# icicle tendrils hanging under the heart
-for i, (x, z, ln) in enumerate(((-2.5, -1, 7), (2, 1.5, 9), (0, -2.5, 5))):
-    t = m.bone(f"tendril_{i}", "body", [x, 6, z])
-    t.cube(f"tendril_{i}_a", [x - 0.75, 6 - ln, z - 0.75], [x + 0.75, 6, z + 0.75], "icicle")
-    t.cube(f"tendril_{i}_b", [x - 0.4, 6 - ln - 3, z - 0.4], [x + 0.4, 6 - ln, z + 0.4], "icicle")
+# frozen arteries torn loose, hanging under the heart in two joints, each ending in an icicle of frozen blood
+ARTERIES = ((-3.5, 6, -1, 7, 6), (3, 5, 1.5, 9, 7), (0.5, 4, -3, 6, 5), (-1.5, 5, 3, 8, 6))
+for i, (x, y, z, la, lb) in enumerate(ARTERIES):
+    a = m.bone(f"tendril_{i}", "body", [x, y, z])
+    a.cube(f"artery_{i}_a", [x - 1, y - la, z - 1], [x + 1, y, z + 1], "vessel")
+    b = m.bone(f"tendril_{i}_b", f"tendril_{i}", [x, y - la, z])
+    b.cube(f"artery_{i}_b", [x - 0.75, y - la - lb, z - 0.75], [x + 0.75, y - la, z + 0.75], "vessel")
+    b.cube(f"artery_{i}_tip", [x - 0.4, y - la - lb - 3, z - 0.4], [x + 0.4, y - la - lb, z + 0.4], "icicle")
 
 # the shell: six ice shards circling the heart, and four floating ice gems on a tilted inner ring
 outer = m.bone("ring_outer", "rig_root", [0, 16, 0])
@@ -95,8 +98,12 @@ def beats(length, period):
 
 
 def tendrils(speed):
-    return {f"tendril_{i}": {"rotation": [wave(9, p / speed, ph), 0, wave(7, p / speed * 1.5, ph + 40)]}
-            for i, (p, ph) in enumerate(((3.0, 0), (4.5, 120), (6.0, 240)))}
+    """The arteries sway, the lower joints trailing behind the upper ones (periods divide both loop lengths)."""
+    out = {}
+    for i, (px, pz, ph) in enumerate(((3, 6, 0), (6, 9, 120), (2, 6, 240), (9, 18, 300))):
+        out[f"tendril_{i}"] = {"rotation": [wave(8, px / speed, ph), 0, wave(6, pz / speed, ph + 40)]}
+        out[f"tendril_{i}_b"] = {"rotation": [wave(14, px / speed, ph - 60), 0, wave(10, pz / speed, ph - 20)]}
+    return out
 
 
 m.anim("idle", 18.0, dict(tendrils(1), **{
@@ -116,6 +123,20 @@ m.anim("attack", 1.0, {
     "ring_inner": {"scale": keys([(0, [1, 1, 1]), (0.25, [1.55, 1.25, 1.55]), (1.0, [1, 1, 1])])},
     "heart": {"scale": keys([(0, [1, 1, 1]), (0.15, [1.35, 1.35, 1.35]), (0.4, [0.92, 0.92, 0.92]), (1.0, [1, 1, 1])])},
     "crystals": {"scale": keys([(0, [1, 1, 1]), (0.2, [1.18, 1.18, 1.18]), (1.0, [1, 1, 1])])},
+}, loop=False)
+
+# the shell breaks: the rings fly apart, the crystals burst, the heart flutters, sinks and freezes still; the body of
+# ice rises where it falls (the Java side spawns it when this ends)
+m.anim("death", 2.0, {
+    "ring_outer": {"scale": keys([(0, [1, 1, 1]), (0.5, [1.6, 1.3, 1.6]), (1.2, [2.6, 2.0, 2.6]), (1.6, [0.01, 0.01, 0.01]), (2.0, [0.01, 0.01, 0.01])]),
+                   "rotation": [0, "query.anim_time * 260", 0]},
+    "ring_inner": {"scale": keys([(0, [1, 1, 1]), (0.4, [1.8, 1.5, 1.8]), (1.0, [2.8, 2.2, 2.8]), (1.4, [0.01, 0.01, 0.01]), (2.0, [0.01, 0.01, 0.01])]),
+                   "rotation": [0, "query.anim_time * -320", 0]},
+    "crystals": {"scale": keys([(0, [1, 1, 1]), (0.3, [1.3, 1.3, 1.3]), (0.9, [1.1, 1.1, 1.1]), (1.3, [0.01, 0.01, 0.01]), (2.0, [0.01, 0.01, 0.01])])},
+    "heart": {"scale": keys([(t, [s_, s_, s_]) for t, s_ in ((0, 1.0), (0.1, 1.2), (0.2, 0.95), (0.3, 1.18), (0.4, 0.95), (0.55, 1.12),
+                                                              (0.7, 0.96), (0.95, 1.05), (1.3, 0.98), (2.0, 0.9))])},
+    "body": {"position": keys([(0, [0, 0, 0]), (0.6, [0, 2, 0]), (1.6, [0, -10, 0]), (2.0, [0, -14, 0])]),
+             "rotation": keys([(0, [0, 0, 0]), (0.6, [0, 90, 0]), (1.4, [25, 150, 10]), (2.0, [35, 170, 15])])},
 }, loop=False)
 
 PAL = {

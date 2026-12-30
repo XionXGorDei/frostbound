@@ -1,8 +1,10 @@
 package dev.frostbound.escalation.underfrost.beast;
 
 import dev.frostbound.escalation.underfrost.entity.IceCharge;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -57,12 +60,32 @@ public class OldKeeper extends Monster implements GeoEntity, RangedAttackMob {
         IceCharge charge = new IceCharge(level(), this, dir);
         charge.setPos(from.x + dir.x * 0.8, from.y, from.z + dir.z * 0.8);
         level().addFreshEntity(charge);
-        level().playSound(null, blockPosition(), SoundEvents.DISPENSER_LAUNCH, SoundSource.HOSTILE, 1.0f, 0.7f);
+        level().playSound(null, blockPosition(), BeastSounds.get("old_keeper.shoot"), SoundSource.HOSTILE, 1.0f, 1.0f);
     }
 
     @Override
     public boolean canFreeze() {
         return false;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return BeastSounds.get("old_keeper.ambient");
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return BeastSounds.get("old_keeper.hurt");
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return BeastSounds.get("old_keeper.death");
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        playSound(BeastSounds.get("old_keeper.step"), 0.6f, 1.0f);
     }
 
     @Override

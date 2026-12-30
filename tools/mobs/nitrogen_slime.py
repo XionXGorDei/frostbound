@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Азотный слизень (Nitrogen Slime): a blob of liquid nitrogen around a frozen crystal heart.
 
-Not a cube: a stepped dome of see-through cold liquid with a frost rim, a slowly turning crystal core inside, two
-glossy eyes in the front, frost spikes growing from the crown and a spreading cold puddle under it. The model is one
+Not a cube: a stepped dome of see-through cold liquid, a slowly turning crystal core inside, two
+glossy eyes in the front and frost spikes growing from the crown. The model is one
 block wide (a size-2 slime); the renderer scales it with the slime's size.
 """
 import mobkit as mk
@@ -19,7 +19,6 @@ body.cube("jelly_mid_z", [-5, 5, -7.5], [5, 9, 6.5], "jelly")
 body.cube("jelly_top_x", [-5, 9, -4], [5, 12, 2], "jelly")
 body.cube("jelly_top_z", [-3, 9, -6], [3, 12, 4], "jelly")
 body.cube("jelly_cap", [-2, 12, -3], [2, 14, 1], "jelly")
-body.cube("rim", [-8.5, 0, -6.5], [8.5, 1, 6.5], "rim")
 body.cube("drip_a", [5, 0, -8.5], [7, 2, -6.5], "jelly")
 body.cube("drip_b", [-7, 0, 5], [-4, 1, 8], "jelly")
 face = m.bone("face", "body", [0, 6, -7])
@@ -34,8 +33,6 @@ crown = m.bone("crown", "body", [0, 13, -1])
 crown.cube("spike_a", [-1, 13, -2], [1, 18, 0], "spike", rot=[10, 0, 8], piv=[0, 13, -1])
 crown.cube("spike_b", [2, 11, -1], [4, 15, 1], "spike", rot=[0, 0, -30], piv=[3, 11, 0])
 crown.cube("spike_c", [-4, 11, -3], [-2, 14, -1], "spike", rot=[-20, 0, 30], piv=[-3, 11, -2])
-puddle = m.bone("puddle", "rig_root", [0, 0, 0])
-puddle.cube("puddle", [-11, 0, -11], [11, 0.5, 11], "puddle")
 
 m.anim("idle", 2.4, {
     "body": {"scale": [f"1 + {wave(0.035, 2.4)}", f"1 - {wave(0.05, 2.4)}", f"1 + {wave(0.035, 2.4)}"]},
@@ -87,26 +84,6 @@ def jelly(p, c):
         p.fill(rect, px)
 
 
-def rim(p, c):
-    f = p.faces(c)
-    for k, rect in f.items():
-        p.fill(rect, lambda x, y, w, h: p.c("rime") + (200,) if (x + y) % 3 else p.c("jelly_l") + (200,))
-
-
-def puddle(p, c):
-    f = p.faces(c)
-    for k, rect in f.items():
-        def px(x, y, w, h):
-            cx, cy = (w - 1) / 2, (h - 1) / 2
-            r = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 / max(cx, 1)
-            if r > 1:
-                return (0, 0, 0, 0)
-            a = int(150 * (1 - r) + 40)
-            col = p.c("rime") if (x * 7 + y * 3) % 9 == 0 else p.c("jelly_l")
-            return col + (a,)
-        p.fill(rect, px)
-
-
 def eye(p, c):
     """Big glossy eye: dark, a white glint top left, a smaller one low right."""
     f = p.faces(c)
@@ -121,7 +98,7 @@ def eye(p, c):
 
 
 MATS = {
-    "jelly": jelly, "rim": rim, "puddle": puddle, "eye": eye,
+    "jelly": jelly, "eye": eye,
     "mouth": lambda p, c: mk.solid(p, c, "mouth"),
     "core": lambda p, c: mk.crystal(p, c, alpha=255),
     "spike": lambda p, c: mk.crystal(p, c),

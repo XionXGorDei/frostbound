@@ -44,8 +44,8 @@ public final class BeastRenderers {
         event.registerEntityRenderer(Beasts.CRYO_MITE.get(), ctx -> new BeastRenderer<>(ctx, "cryo_mite", true, true, false, 1.0f));
         event.registerEntityRenderer(Beasts.CHAINED_BLAZE.get(), ChainedBlazeRenderer::new);
         event.registerEntityRenderer(Beasts.OLD_KEEPER.get(), ctx -> new BeastRenderer<>(ctx, "old_keeper", true, true, true, 1.0f));
-        event.registerEntityRenderer(Beasts.WINTER_HEART.get(), ctx -> new BeastRenderer<>(ctx, "winter_heart", false, true, false, 1.2f));
-        event.registerEntityRenderer(Beasts.HEART_GOLEM.get(), ctx -> new BeastRenderer<>(ctx, "heart_golem", true, true, false, 1.4f));
+        event.registerEntityRenderer(Beasts.WINTER_HEART.get(), ctx -> new BeastRenderer<>(ctx, "winter_heart", false, true, false, 1.2f).noDeathTilt());
+        event.registerEntityRenderer(Beasts.HEART_GOLEM.get(), ctx -> new BeastRenderer<>(ctx, "heart_golem", true, true, false, 1.2f).noDeathTilt());
     }
 
     /**
