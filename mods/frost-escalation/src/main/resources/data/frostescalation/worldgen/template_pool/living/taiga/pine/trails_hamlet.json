@@ -1,0 +1,96 @@
+{
+  "fallback": "frostescalation:living/taiga/pine/ends",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/hut_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/hut_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/hut_2",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/bend_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/bend_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/plot_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 0,
+        "max": 1,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/trail/plot_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 0,
+        "max": 1,
+        "max_slope": 6
+      }
+    }
+  ]
+}

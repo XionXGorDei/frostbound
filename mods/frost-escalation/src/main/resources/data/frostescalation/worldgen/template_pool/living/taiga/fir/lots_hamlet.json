@@ -1,0 +1,889 @@
+{
+  "fallback": "frostescalation:living/taiga/fir/plots",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/dugout_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/hut_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_reader",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_reader_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/drift_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/shed_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "shed",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/boughs_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boughs",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/byre_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_reader",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_reader_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/fir/corner_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "corner",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/pen_sheep",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "pen",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/pen_pig",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "pen",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/pen_cow",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "pen",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/icehole",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "icehole",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/cellar",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "cellar",
+        "sunk": 1,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/graves",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "graves",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/taiga/pine/plots/stumps",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "stumps",
+        "sunk": 0,
+        "max_slope": 4
+      }
+    }
+  ]
+}

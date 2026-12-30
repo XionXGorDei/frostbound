@@ -1,0 +1,96 @@
+{
+  "fallback": "frostescalation:living/tundra/stone/ends",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/hut_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/hut_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/hut_2",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/bend_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/bend_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/plot_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 0,
+        "max": 1,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/stone/trail/plot_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 0,
+        "max": 1,
+        "max_slope": 6
+      }
+    }
+  ]
+}

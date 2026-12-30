@@ -1,16 +1,24 @@
 {
   "type": "frostescalation:settlement",
   "biomes": "#frostescalation:has_structure/settler_village",
-  "step": "surface_structures",
+  "step": "vegetal_decoration",
   "terrain_adaptation": "beard_thin",
-  "spawn_overrides": {},
-  "start_pool": "frostescalation:living/settler/copper/squares_hamlet",
-  "size": 4,
-  "max_distance_from_center": 64,
-  "radius": 20,
-  "max_slope": 8,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "start_pool": "frostescalation:living/settler/ruin/yards_hamlet",
+  "size": 2,
+  "max_distance_from_center": 48,
+  "radius": 14,
+  "max_slope": 6,
   "max_wet": 3,
   "search": 32,
+  "least": {
+    "home": 2
+  },
   "pool_aliases": [
     {
       "type": "minecraft:random_group",
@@ -20,23 +28,28 @@
           "data": [
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/settler/copper/squares_hamlet",
-              "target": "frostescalation:living/settler/copper/squares_hamlet"
+              "alias": "frostescalation:living/settler/ruin/yards_hamlet",
+              "target": "frostescalation:living/settler/ruin/yards_hamlet"
             },
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/streets",
-              "target": "frostescalation:living/settler/copper/streets_hamlet"
+              "alias": "frostescalation:living/trails",
+              "target": "frostescalation:living/settler/ruin/trails_hamlet"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/lots",
-              "target": "frostescalation:living/settler/copper/lots_hamlet"
+              "target": "frostescalation:living/settler/ruin/lots_hamlet"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/plots",
+              "target": "frostescalation:living/settler/ruin/plots"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/roadside",
-              "target": "frostescalation:living/settler/copper/roadside"
+              "target": "frostescalation:living/settler/ruin/roadside"
             }
           ]
         },
@@ -45,23 +58,28 @@
           "data": [
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/settler/copper/squares_hamlet",
-              "target": "frostescalation:living/settler/iron/squares_hamlet"
+              "alias": "frostescalation:living/settler/ruin/yards_hamlet",
+              "target": "frostescalation:living/settler/slate/yards_hamlet"
             },
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/streets",
-              "target": "frostescalation:living/settler/iron/streets_hamlet"
+              "alias": "frostescalation:living/trails",
+              "target": "frostescalation:living/settler/slate/trails_hamlet"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/lots",
-              "target": "frostescalation:living/settler/iron/lots_hamlet"
+              "target": "frostescalation:living/settler/slate/lots_hamlet"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/plots",
+              "target": "frostescalation:living/settler/slate/plots"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/roadside",
-              "target": "frostescalation:living/settler/iron/roadside"
+              "target": "frostescalation:living/settler/slate/roadside"
             }
           ]
         }

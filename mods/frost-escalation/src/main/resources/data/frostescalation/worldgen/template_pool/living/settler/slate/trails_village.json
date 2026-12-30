@@ -1,0 +1,122 @@
+{
+  "fallback": "frostescalation:living/settler/slate/ends",
+  "elements": [
+    {
+      "weight": 12,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/two_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_two",
+        "min": 1,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 12,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/two_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_two",
+        "min": 1,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/hut_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/hut_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/hut_2",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_hut",
+        "min": 0,
+        "max": 3,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/bend_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/bend_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_bend",
+        "min": 0,
+        "max": 2,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/plot_0",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 1,
+        "max": 1,
+        "max_slope": 6
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/slate/trail/plot_1",
+        "processors": "frostescalation:living/trail",
+        "projection": "terrain_matching",
+        "kind": "trail_plot",
+        "min": 1,
+        "max": 1,
+        "max_slope": 6
+      }
+    }
+  ]
+}

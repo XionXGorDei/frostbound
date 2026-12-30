@@ -8,47 +8,35 @@
   "structures": [
     {
       "structure": "frostescalation:taiga_hamlet",
-      "weight": 12
+      "weight": 16
     },
     {
       "structure": "frostescalation:taiga_village",
-      "weight": 20
-    },
-    {
-      "structure": "frostescalation:taiga_town",
-      "weight": 8
+      "weight": 16
     },
     {
       "structure": "frostescalation:tundra_hamlet",
-      "weight": 9
+      "weight": 12
     },
     {
       "structure": "frostescalation:tundra_village",
-      "weight": 15
-    },
-    {
-      "structure": "frostescalation:tundra_town",
-      "weight": 6
+      "weight": 12
     },
     {
       "structure": "frostescalation:nomads_hamlet",
-      "weight": 6
+      "weight": 8
     },
     {
       "structure": "frostescalation:nomads_village",
-      "weight": 10
+      "weight": 8
     },
     {
       "structure": "frostescalation:settler_hamlet",
-      "weight": 9
+      "weight": 12
     },
     {
       "structure": "frostescalation:settler_village",
-      "weight": 15
-    },
-    {
-      "structure": "frostescalation:settler_town",
-      "weight": 6
+      "weight": 12
     }
   ]
 }

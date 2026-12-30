@@ -1,0 +1,923 @@
+{
+  "fallback": "frostescalation:living/tundra/sod/plots",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_weaver",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_weaver_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/hut_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/drift_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_weaver",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_weaver_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/byre_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "byre",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_weaver",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_weaver_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/mound_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "mound",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/igloo_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "igloo",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_weaver",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_weaver_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_weaver": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/broch_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "broch",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_fisher",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_fisher_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_fisher": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_hunter",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_hunter_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_hunter": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_furrier",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_furrier_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_furrier": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/boat_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "boat",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,16 +1,24 @@
 {
   "type": "frostescalation:settlement",
   "biomes": "#frostescalation:has_structure/nomads_village",
-  "step": "surface_structures",
+  "step": "vegetal_decoration",
   "terrain_adaptation": "beard_thin",
-  "spawn_overrides": {},
-  "start_pool": "frostescalation:living/nomads/hide/squares_hamlet",
-  "size": 4,
-  "max_distance_from_center": 64,
-  "radius": 20,
-  "max_slope": 8,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
+  "start_pool": "frostescalation:living/nomads/hide/yards_hamlet",
+  "size": 2,
+  "max_distance_from_center": 48,
+  "radius": 14,
+  "max_slope": 6,
   "max_wet": 3,
   "search": 32,
+  "least": {
+    "home": 2
+  },
   "pool_aliases": [
     {
       "type": "minecraft:random_group",
@@ -20,18 +28,23 @@
           "data": [
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/nomads/hide/squares_hamlet",
-              "target": "frostescalation:living/nomads/hide/squares_hamlet"
+              "alias": "frostescalation:living/nomads/hide/yards_hamlet",
+              "target": "frostescalation:living/nomads/hide/yards_hamlet"
             },
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/streets",
-              "target": "frostescalation:living/nomads/hide/streets_hamlet"
+              "alias": "frostescalation:living/trails",
+              "target": "frostescalation:living/nomads/hide/trails_hamlet"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/lots",
               "target": "frostescalation:living/nomads/hide/lots_hamlet"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/plots",
+              "target": "frostescalation:living/nomads/hide/plots"
             },
             {
               "type": "minecraft:direct",
@@ -45,18 +58,23 @@
           "data": [
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/nomads/hide/squares_hamlet",
-              "target": "frostescalation:living/nomads/felt/squares_hamlet"
+              "alias": "frostescalation:living/nomads/hide/yards_hamlet",
+              "target": "frostescalation:living/nomads/felt/yards_hamlet"
             },
             {
               "type": "minecraft:direct",
-              "alias": "frostescalation:living/streets",
-              "target": "frostescalation:living/nomads/felt/streets_hamlet"
+              "alias": "frostescalation:living/trails",
+              "target": "frostescalation:living/nomads/felt/trails_hamlet"
             },
             {
               "type": "minecraft:direct",
               "alias": "frostescalation:living/lots",
               "target": "frostescalation:living/nomads/felt/lots_hamlet"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "frostescalation:living/plots",
+              "target": "frostescalation:living/nomads/felt/plots"
             },
             {
               "type": "minecraft:direct",

@@ -1,601 +1,408 @@
-"""Small places between the houses of the wooden villages: stores, gardens, winter fun. They also fill the lots no house fits on."""
+"""Around the huts of the living winter villages: the yard a village grows out of, the trails to its huts and the few things people keep
+outside. Trails follow the ground column by column, so only things one block wide may stand on them; everything else is a rigid piece."""
 import math
 
 from ruins_datagen import AIR, mc
-from structures_kit import sled
-from structures_living import (Home, bench, boots, candles, chest, cut, dress, fence_line, firewood, flag, folk, garland, lantern_post, path, plaque,
-                               rack, roof, small_fir, stall, stone, whole)
-from structures_living_squares import CAKES, POTS, WOOL, fire, log_seats
+from structures_kit import OUT, F, dead_tree, jigsaw, middle, sled
+from structures_living import VOID, Home, base, bell_post, cairn, chest, door, fence_line, finish, heap, lawn, masonry, path, rail, snowfall, stone
 
-SNOW = mc("snow_block")
-ICE = mc("packed_ice")
-TROD = ("coarse_dirt", "dirt_path", "gravel", "coarse_dirt", "podzol")
+TRAILS, LOTS, PLOTS, ROADSIDE = (F(f"living/{n}") for n in ("trails", "lots", "plots", "roadside"))  # aliases, see structures_living_datagen.py
+SIZE = 11  # of a yard
+WOODED, BARREN = {"spruce", "stumps"}, {"stones", "peat"}  # what only a land with trees has, and what only a land without
 
 
-def patch(b, x0, z0, x1, z1, mix=TROD, keep=0.85):
-    """Trodden ground with ragged edges."""
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            rim = x in (x0, x1) or z in (z0, z1)
-            if b.get(x, 0, z) is None and b.chance(keep * (0.55 if rim else 1)):
-                b.set(x, 0, z, mc(b.pick(*mix)))
+def fitting(things, p):
+    """Yards, plots or small things without those that do not suit the land."""
+    return {name: thing for name, thing in things.items() if name not in (BARREN if p.get("trees") else WOODED)}
 
 
-def drift(b, x, z, low=2, high=6, y=1):
-    b.free(x, y, z, mc("snow", layers=b.rng.randint(low, high)))
-
-
-# ------------------------------------------------------------------ winter fun
-def rink(p, seed=3000):
-    """Flooded and swept, with benches to lace up the skates."""
+# ------------------------------------------------------------------ yards
+def yard(p, seed, arms):
+    """Trodden ground, the snow thrown to its edge. Trails leave it like the arms of a mill: the huts at their ends keep out of each other's way."""
     b = Home(p, seed)
-    for x in range(0, 11):
-        for z in range(0, 9):
-            d = math.hypot((x - 5) / 5.4, (z - 4) / 4.4)
-            if d <= 0.82:
-                b.set(x, 0, z, ICE)
-                b.set(x, 1, z, AIR)
-            elif d <= 1.02:
-                b.set(x, 0, z, SNOW)
-                if abs(x - 5) > 1 or z < 6:
-                    drift(b, x, z, 3, 7)
-    for (x, z) in ((0, 0), (10, 0), (0, 8), (10, 8)):
-        lantern_post(b, x, z, 3)
-    bench(b, 1, 9, "south")
-    bench(b, 7, 9, "south")
-    path(b, 4, 6, 8, 9)
-    folk(b, child=(4, 1, 4))
-    return b.done(5, 10)
+    c, k, last = SIZE // 2, SIZE // 4, SIZE - 1
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if math.hypot(x - c, z - c) < c - 1.3:
+                path(b, x, x, z, z)
+    out = {"n": (last - k, 0, "north"), "e": (last, last - k, "east"), "s": (k, last, "south"), "w": (0, k, "west")}
+    b.arms = [out[a] for a in arms]
+    for x, z, side in b.arms:
+        dx, dz = OUT[side]
+        for i in range(k + 2):
+            for d in (-1, 0, 1):
+                xx, zz = x - dx * i + d * dz, z - dz * i + d * dx
+                path(b, xx, xx, zz, zz, 0.3 if d else 1)
+    if len(arms) > 3:
+        b.mob(8, 1, 6, "iron_golem")
+    return b
 
 
-def slide(p, seed=3010):
-    """A plank tower with a run of ice."""
-    b = Home(p, seed)
-    for x in (1, 4):
-        for z in (0, 2):
-            b.fill(x, 1, z, x, 4, z, p["post"])
-    for x in range(1, 5):
-        for z in range(0, 3):
-            b.set(x, 4, z, mc(whole(p["wood"])))
-            if (z == 0 or x == 1) and not (x == 4 and z == 1):
-                b.set(x, 5, z, mc(p["fence"] + "_fence"))
-    b.set(4, 5, 2, mc(p["fence"] + "_fence"))
-    for (x, z) in ((1, 2), (1, 0), (4, 0), (4, 2)):
-        b.set(x, 5, z, p["post"])
-        b.set(x, 6, z, mc("lantern", hanging="false"))
-    for i in range(4):  # steps up its side
-        x = 8 - i
-        for y in range(1, 1 + i):
-            b.set(x, y, 1, mc(whole(p["wood"])))
-        b.set(x, 1 + i, 1, mc(p["wood"] + "_stairs", facing="west"))
-        if i:
-            b.set(x, 1 + i, 0, mc(p["fence"] + "_fence"))
-            for y in range(1, 1 + i):
-                b.set(x, y, 0, p["gable"])
-    for i, z in enumerate(range(3, 11)):  # the run
-        y = 3 - i // 2
-        for x in (2, 3):
-            for yy in range(0, y):
-                b.set(x, yy, z, SNOW)
-            b.set(x, y, z, ICE)
-        for x in (1, 4):
-            for yy in range(1, y + 1):
-                b.set(x, yy, z, SNOW)
-            b.free(x, y + 1, z, mc("snow", layers=8 if i < 6 else 5))
-    for x in (2, 3):
-        b.set(x, 0, 11, ICE)
-        drift(b, x, 12, 5, 8)
-    flag(b, 0, 3, 2, "west", "red")
-    path(b, 7, 9, 1, 3)
-    path(b, 6, 7, 4, 12, 0.8)
-    folk(b, child=(7, 1, 3))
-    return b.done(6, 12)
+def closed(b):
+    """Banks of snow around the yard, then the exits: a trail fits only where the piece ends right behind its arm."""
+    c, last = SIZE // 2, SIZE - 1
+    for cell in [cell for cell in b.cells if not (0 <= cell[0] <= last and 0 <= cell[2] <= last)]:
+        del b.cells[cell]
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if math.hypot(x - c, z - c) < c - 0.2:
+                heap(b, x, z, x, z, keep=0.75)
+    lawn(b, 0, 0, last, last)
+    snowfall(b, (0, 0, last, last))
+    for x, z, side in b.arms:
+        jigsaw(b, x, 1, z, side, F("yard"), F("trail"), TRAILS, priority=3)
+    return b.done()
 
 
-def fort(p, seed=3020):
-    """Two walls of snow and a truce between them."""
-    b = Home(p, seed)
-    for x in range(0, 9):
-        for z in range(0, 5):
-            if x in (0, 8) or z in (0, 4):
-                if (x, z) in ((4, 0), (4, 4)):
-                    continue
-                b.set(x, 1, z, SNOW)
-                b.set(x, 2, z, SNOW)
-                if (x + z) % 2 == 0:
-                    b.set(x, 3, z, SNOW)
-    b.set(4, 3, 4, SNOW)
-    b.fill(1, 1, 1, 1, 4, 1, mc(p["fence"] + "_fence"))
-    b.set(1, 5, 1, mc("lantern", hanging="false"))
-    flag(b, 1, 4, 2, "south", "red", (("creeper", "white"),))
-    for (x, z) in ((2, 1), (6, 2), (7, 2), (7, 1)):
-        b.set(x, 1, z, SNOW if (x + z) % 2 else mc("snow", layers=5))
-    b.set(7, 2, 1, mc("snow", layers=4))
-    chest(b, 6, 1, 1, "south", "living/present")
-    for x in range(1, 8):  # the other side
-        if x != 4:
-            b.set(x, 1, 8, SNOW)
-            if x % 2:
-                b.set(x, 2, 8, SNOW)
-    drift(b, 2, 9, 4, 7)
-    drift(b, 6, 9, 4, 7)
-    lantern_post(b, 8, 9)
-    path(b, 4, 4, 1, 9, 0.7)
-    folk(b, child=(4, 1, 2))
-    return b.done(4, 10)
+def fire(b, x, z):
+    """Everybody's fire. Over a bale of hay its smoke rises like a pillar, that is what one sees of the village first."""
+    b.set(x, 0, z, mc("hay_block", axis="y"))
+    b.set(x, 1, z, mc("campfire", lit="true", signal_fire="true", facing="north", waterlogged="false"))
+    middle(b, x, z + 1)
 
 
-def snowmen(p, seed=3030):
-    """A family of snowmen."""
-    b = Home(p, seed)
-    arm = mc(p["fence"] + "_fence")
-    for (x, z, h) in ((2, 2, 3), (5, 2, 3), (4, 4, 2), (7, 4, 1), (1, 5, 1)):
-        for y in range(1, h + 1):
-            b.set(x, y, z, SNOW)
-        b.set(x, h + 1, z, mc("carved_pumpkin", facing="south"))
-        if h > 1:
-            for i in (-1, 1):
-                b.set(x + i, h, z, arm)
-    b.set(2, 5, 2, mc("black_carpet"))
-    b.set(5, 5, 2, mc("red_carpet"))
-    b.set(4, 4, 4, mc("light_blue_carpet"))
-    for (x, z) in ((3, 1), (6, 3), (0, 4), (8, 5), (6, 1)):
-        drift(b, x, z)
-    small_fir(b, 8, 1, 4, lights=True)
-    lantern_post(b, 0, 7)
-    sled(b, 6, 6, load="hay")
-    patch(b, 1, 5, 5, 7, keep=0.6)
-    folk(b, child=(3, 1, 6))
-    return b.done(3, 8)
+def logs(b, *spots):
+    """To sit on: logs, or flat stones where there are no trees."""
+    for x, z, axis in spots:
+        b.set(x, 1, z, mc("stripped_spruce_log", axis=axis) if b.p.get("trees") else mc(b.pick("cobblestone_slab", "andesite_slab"), type="bottom"))
 
 
-def playground(p, seed=3040):
-    """Swings, a seesaw and a house of snow."""
-    b = Home(p, seed)
-    for x in (0, 3, 6):
-        b.fill(x, 1, 1, x, 3, 1, p["post"])
-    for x in range(-1, 8):
-        b.set(x, 4, 1, mc(p["beam"], axis="x"))
-    for x in (1, 4):
-        for i in (0, 1):
-            b.set(x + i, 3, 1, mc("chain", axis="y"))
-            b.set(x + i, 2, 1, mc("chain", axis="y"))
-            b.set(x + i, 1, 1, mc(p["wood"] + "_slab", type="top"))
-    for i, (half, y) in enumerate((("bottom", 1), ("top", 1), ("top", 1), ("bottom", 2), ("top", 2))):
-        b.set(1 + i, y, 5, mc(p["wood"] + "_slab", type=half))
-    b.set(3, 0, 5, stone(b))
-    for x in range(7, 11):
-        for z in range(4, 8):
-            for y in (1, 2):
-                if x in (7, 10) or z in (4, 7):
-                    b.set(x, y, z, SNOW)
-    for x in (8, 9):
-        for z in (5, 6):
-            b.set(x, 3, z, SNOW)
-            b.set(x, 1, z, AIR)
-            b.set(x, 2, z, AIR)
-    b.set(8, 1, 7, AIR)
-    b.set(8, 2, 7, AIR)
-    b.set(9, 2, 5, mc("lantern", hanging="true"))
-    lantern_post(b, 5, 7)
-    patch(b, 0, 2, 6, 7, keep=0.7)
-    folk(b, child=(4, 1, 3))
-    return b.done(4, 8)
+def bare(p, arms):
+    b = yard(p, 1800, arms)
+    fire(b, 5, 5)
+    logs(b, (3, 5, "z"), (3, 6, "z"), (5, 7, "x"), (6, 7, "x"), (7, 4, "z"))
+    bell_post(b, 4, 2)
+    return closed(b)
 
 
-def carousel(p, seed=3050):
-    """Red and white, still turning when there is enough mulled wine."""
-    b = Home(p, seed)
-    for x in range(0, 9):
-        for z in range(0, 9):
-            d = math.hypot(x - 4, z - 4)
-            if d <= 4.4:
-                b.set(x, 0, z, stone(b))
-            if d <= 3.6:
-                b.set(x, 1, z, mc(whole(p["wood"])) if d < 3 else mc(p["wood"] + "_slab", type="bottom"))
-    b.fill(4, 2, 4, 4, 7, 4, mc("stripped_birch_log", axis="y"))
-    for y, r in ((5, 4.4), (6, 2.9), (7, 1.5)):
-        for x in range(0, 9):
-            for z in range(0, 9):
-                d = math.hypot(x - 4, z - 4)
-                if d <= r and (d > r - 1.7 or y == 7) and (x, z) != (4, 4):
-                    turn = int((math.atan2(z - 4, x - 4) + math.pi) / (math.pi / 4) + 0.5) % 2
-                    b.set(x, y, z, mc(("red" if turn else "white") + "_wool"))
-    b.set(4, 8, 4, mc("ochre_froglight", axis="y"))
-    b.set(4, 9, 4, mc("end_rod", facing="up"))
-    for (x, z, f) in ((2, 2, "east"), (6, 2, "south"), (6, 6, "west"), (2, 6, "north")):
-        b.fill(x, 2, z, x, 4, z, mc(p["fence"] + "_fence"))
-    for (x, z, f, tone) in ((4, 1, "west", "white"), (7, 4, "north", "brown"), (4, 7, "east", "black"), (1, 4, "south", "white")):
-        b.set(x, 2, z, mc(tone + "_wool"))
-        b.set(x, 3, z, mc("red_carpet"))
-        b.set(x, 4, z, mc("chain", axis="y"))
-        dx, dz = {"west": (-1, 0), "east": (1, 0), "north": (0, -1), "south": (0, 1)}[f]
-        b.set(x + dx, 2, z + dz, mc(p["wood"] + "_stairs", facing=f, half="bottom"))
-    for (x, z) in ((2, 4), (6, 4), (4, 2), (4, 6)):
-        b.set(x, 4, z, mc("lantern", hanging="true"))
-    for (x, z) in ((2, 4), (6, 4), (4, 2), (4, 6)):
-        b.free(x, 5, z, mc("white_wool"))
-    folk(b, child=(6, 2, 3))
-    return b.done(4, 9)
-
-
-def sculptures(p, seed=3060):
-    """What is left of the ice festival: a snowflake, a swan, a lamp."""
-    b = Home(p, seed)
-    for i, row in enumerate(("#.#.#", ".###.", "##O##", ".###.", "#.#.#")):  # the snowflake, seen from the street
-        for j, c in enumerate(row):
-            if c != ".":
-                b.set(1 + j, 6 - i, 1, mc("sea_lantern") if c == "O" else ICE)
-    for x in range(1, 6):
-        b.set(x, 1, 1, stone(b))
-        b.set(x, 1, 2, mc(p["step"] + "_stairs", facing="north"))
-    for x in range(6, 10):  # the swan
-        b.set(x, 1, 5, mc("blue_ice"))
-        b.set(x, 2, 5, ICE)
-    for z in (4, 6):
-        b.set(7, 2, z, ICE)
-        b.set(8, 2, z, ICE)
-        b.set(8, 3, z, mc("snow", layers=4))
-    b.set(9, 3, 5, ICE)
-    b.fill(6, 3, 5, 6, 5, 5, ICE)
-    b.set(5, 5, 5, mc("orange_stained_glass_pane"))
-    for (x, z) in ((1, 5), (1, 6), (2, 5), (2, 6)):  # the lamp
-        b.set(x, 1, z, stone(b))
-        b.fill(x, 2, z, x, 3, z, ICE)
-    b.set(1, 2, 5, mc("sea_lantern"))
-    b.set(2, 4, 6, ICE)
-    b.set(2, 5, 6, mc("end_rod", facing="up"))
-    lantern_post(b, 4, 7)
-    lantern_post(b, 9, 1)
-    patch(b, 1, 3, 9, 7, keep=0.7)
-    return b.done(4, 8)
-
-
-def pond(p, seed=3070):
-    """A frozen pond with a hole kept open by a lantern."""
-    b = Home(p, seed)
-    for x in range(0, 11):
-        for z in range(0, 9):
-            d = math.hypot((x - 5) / 5.2, (z - 4) / 4.2) + b.rng.uniform(-0.05, 0.05)
-            if d <= 0.86:
-                b.set(x, 0, z, ICE)
-                b.set(x, 1, z, AIR)
-            elif d <= 1.05:
-                b.set(x, 0, z, mc(b.pick("gravel", "coarse_dirt", "clay", "snow_block")))
-                if b.chance(0.35) and z < 7:
-                    b.set(x, 1, z, mc(b.pick("dead_bush", "fern", "snow")))
-                    if b.get(x, 1, z).startswith("minecraft:dead") or b.get(x, 1, z).startswith("minecraft:fern"):
-                        b.set(x, 0, z, mc("coarse_dirt"))
-    for (x, z) in ((4, 3), (5, 3)):
-        b.set(x, 0, z, mc("water", level=0))
-    b.set(6, 1, 3, mc("lantern", hanging="false"))
-    b.set(4, 1, 5, mc(p["wood"] + "_stairs", facing="south"))
-    chest(b, 6, 1, 5, "north", "living/market")
-    b.set(3, 1, 2, mc(p["fence"] + "_fence"))
-    b.set(3, 2, 2, mc("lantern", hanging="false"))
-    lantern_post(b, 1, 8)
-    path(b, 4, 6, 8, 9)
-    return b.done(5, 9)
-
-
-# ------------------------------------------------------------------ stores and gardens
-def woodyard(p, seed=3100):
-    """Split wood under a roof, logs waiting for the saw."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 8, 8)
-    for x in (0, 4, 8):
-        b.fill(x, 1, 2, x, 3, 2, p["post"])
-        b.fill(x, 1, 0, x, 2, 0, p["post"])
-    for x in range(-1, 10):
-        for z, y, half in ((3, 4, "top"), (2, 4, "bottom"), (1, 3, "top"), (0, 3, "bottom"), (-1, 2, "top")):
-            b.set(x, y, z, mc(cut(p["trim"] if x in (-1, 9) else p["roof"], "slab"), type=half))
-    for (x0, x1, h) in ((1, 3, 2), (5, 7, 2)):
-        firewood(b, x0, x1, 0, h)
-        firewood(b, x0, x1, 1, h)
-    b.set(4, 3, 3, mc("lantern", hanging="true"))
-    for (x, y, z) in ((0, 1, 5), (0, 1, 6), (0, 1, 7), (0, 2, 5), (0, 2, 6)):  # logs lying along x
-        for i in range(4):
-            b.set(x + i, y, z, mc("spruce_log", axis="x"))
-    b.set(6, 1, 5, mc("stripped_spruce_log", axis="y"))
-    b.set(6, 2, 5, mc("spruce_button", face="floor", facing="north", powered="false"))
-    for x in (7, 8):
-        b.set(x, 1, 7, mc("birch_log", axis="x"))
-    b.set(8, 1, 6, mc(p["wood"] + "_trapdoor", facing="north", half="bottom", open="false"))
-    return b.done(5, 9)
-
-
-def hayyard(p, seed=3110):
-    """Hay for the winter on poles, a cart that has brought the last of it."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 9, 8, ("coarse_dirt", "podzol", "hay_block", "coarse_dirt", "rooted_dirt"))
-    for (cx, cz, h) in ((2, 2, 5), (7, 2, 4)):
-        for y in range(1, h + 1):
-            r = 1.5 if y < h - 1 else 1 if y < h else 0
-            for x in range(cx - 2, cx + 3):
-                for z in range(cz - 2, cz + 3):
-                    if math.hypot(x - cx, z - cz) <= r:
-                        b.set(x, y, z, mc("hay_block", axis=b.pick("y", "y", "x")))
-        b.set(cx, h + 1, cz, mc(p["fence"] + "_fence"))
-    for x in range(5, 9):  # the cart
-        for z in (6, 7):
-            b.set(x, 2, z, mc(p["wood"] + "_slab", type="bottom"))
-    for x in (5, 8):
-        for (z, f) in ((5, "north"), (8, "south")):
-            b.set(x, 1, z, mc("dark_oak_trapdoor", facing=f, half="bottom", open="true"))
-            b.set(x, 1, 6 if z == 5 else 7, mc(p["fence"] + "_fence"))
-    for (x, y, z) in ((6, 2, 6), (7, 2, 6), (7, 2, 7), (6, 2, 7), (7, 3, 6)):
-        b.set(x, y, z, mc("hay_block", axis="z"))
-    b.set(4, 1, 6, mc(p["fence"] + "_fence"))
-    b.set(4, 2, 6, mc(p["fence"] + "_fence"))
-    lantern_post(b, 0, 7)
-    fence_line(b, 0, 0, 0, 5)
-    return b.done(3, 9)
-
-
-def well(p, seed=3120):
-    """The well keeps its water open under a roof."""
-    b = Home(p, seed)
-    for x in range(0, 7):
-        for z in range(0, 7):
-            if math.hypot(x - 3, z - 3) <= 3.4:
-                b.set(x, 0, z, stone(b))
-    for x in (2, 3, 4):
-        for z in (2, 3, 4):
-            b.set(x, 1, z, stone(b))
-    b.set(3, 0, 3, mc("water", level=0))
-    b.set(3, 1, 3, mc("water", level=0))
-    for x in (1, 5):
-        b.set(x, 1, 3, stone(b))
-        b.fill(x, 2, 3, x, 4, 3, p["post"])
-    for x in range(1, 6):
-        b.set(x, 5, 3, mc(p["beam"], axis="x"))
-    roof(b, [("x", 1, 5, 2, 4, 5, "()")], eave="s", pitch="s")
-    b.set(3, 4, 3, mc("chain", axis="y"))
-    b.set(3, 3, 3, mc("lantern", hanging="true"))
-    bench(b, 2, 0, "north")
-    b.set(5, 1, 5, mc("decorated_pot", facing="south"))
-    return b.done(3, 7)
-
-
-def campfire(p, seed=3130):
-    """Somebody always feeds this fire."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 8, 8)
-    for x in range(3, 6):
-        for z in range(3, 6):
-            b.set(x, 0, z, stone(b))
-    fire(b, 4, 4)
-    for x in (3, 5):
-        b.fill(x, 1, 4, x, 2, 4, mc(p["fence"] + "_fence"))
-        b.set(x, 3, 4, mc(p["fence"] + "_fence"))
-    b.set(4, 3, 4, mc(p["fence"] + "_fence"))
-    log_seats(b, ((3, 1, "x"), (4, 1, "x"), (5, 1, "x"), (1, 3, "z"), (1, 4, "z"), (1, 5, "z"), (7, 3, "z"), (7, 4, "z")))
-    firewood(b, 7, 8, 1, 2, axis="x")
-    b.set(0, 1, 1, mc("hay_block", axis="y"))
-    b.set(7, 1, 6, mc("decorated_pot", facing="west"))
-    lantern_post(b, 1, 7)
-    return b.done(4, 8)
-
-
-def coldframes(p, seed=3140):
-    """Vegetables under low glass."""
-    b = Home(p, seed)
-    for x0, crop in ((0, "carrots"), (5, "potatoes")):
-        for z in range(0, 8):
-            for x in range(x0, x0 + 4):
-                end = z in (0, 7)
-                side = x in (x0, x0 + 3)
-                b.set(x, 0, z, mc("dirt") if end or side else mc("farmland", moisture=7))
-                if end or side:
-                    b.set(x, 1, z, mc("glass") if (z % 7 or not side) else mc(whole(p["wood"])))
-                else:
-                    b.set(x, 1, z, mc(crop, age=7))
-                    b.set(x, 2, z, mc("glass"))
-        for x in (x0 + 1, x0 + 2):
-            b.set(x, 2, 0, mc(p["wood"] + "_slab", type="bottom"))
-            b.set(x, 2, 7, mc(p["wood"] + "_slab", type="bottom"))
-        b.set(x0 + 1, 0, 3, mc("water", level=0))
-        b.set(x0 + 1, 1, 3, mc("lily_pad"))
-    path(b, 4, 4, 0, 9)
-    for x in (2, 6):  # a scarecrow keeps nobody away from glass
-        b.set(x, 1, 9, mc("snow", layers=3))
-    b.fill(8, 1, 9, 8, 2, 9, mc(p["fence"] + "_fence"))
-    b.set(8, 3, 9, mc("carved_pumpkin", facing="south"))
-    b.set(7, 2, 9, mc(p["fence"] + "_fence"))
-    b.set(9, 2, 9, mc(p["fence"] + "_fence"))
-    lantern_post(b, 0, 9)
-    return b.done(4, 10)
-
-
-def laundry(p, seed=3150):
-    """Washing freezes stiff here and dries all the same."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 8, 7)
-    rack(b, 0, 5, 1, ("white", "red", "light_blue", None))
-    rack(b, 3, 8, 4, ("yellow", None, "white", "green"))
-    b.set(1, 1, 5, mc("water", level=0))
-    b.set(1, 0, 5, stone(b))
-    for (x, z, f) in ((0, 5, "west"), (2, 5, "east"), (1, 4, "north"), (1, 6, "south")):
-        b.set(x, 1, z, mc(p["wood"] + "_trapdoor", facing=f, half="bottom", open="true"))
-    b.set(2, 1, 6, mc("lantern", hanging="false"))
-    chest(b, 7, 1, 1, "south")
-    b.set(8, 1, 1, mc("white_wool"))
-    boots(b, 6, 1, 6)
-    b.set(5, 1, 6, mc(p["wood"] + "_stairs", facing="south"))
-    return b.done(3, 8)
-
-
-def firs(p, seed=3160):
-    """Young firs, some already dressed for the New Year."""
-    b = Home(p, seed)
-    for (x, z, h, lights) in ((2, 2, 4, False), (6, 2, 5, True), (10, 2, 3, False), (2, 6, 3, True), (10, 6, 4, True)):
-        small_fir(b, x, z, h, lights=lights)
-    dress(b, 0.06)
-    for x in (0, 12):
-        fence_line(b, x, 0, x, 8)
-    fence_line(b, 1, 0, 11, 0)
-    fence_line(b, 1, 8, 4, 8)
-    fence_line(b, 8, 8, 11, 8)
-    for x in (4, 8):
-        b.fill(x, 1, 8, x, 3, 8, p["post"])
-    for x in range(3, 10):
-        b.set(x, 4, 8, mc(p["beam"], axis="x"))
-    garland(b, 5, 7, 3, 8, 2)
-    plaque(b, 8, 2, 9, "south", "firs")
-    sled(b, 5, 4, load="hay")
-    path(b, 5, 7, 8, 9)
-    return b.done(6, 10)
-
-
-def market_stall(p, seed=3170):
-    """One trader, one lamp, one customer at a time."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 8, 6)
-    goods, colors = {"log": (CAKES, ("red", "white")), "frame": (POTS, ("green", "white"))}.get(p["wall"], (WOOL, ("yellow", "white")))
-    stall(b, 4, 0, "south", goods, colors)
-    b.set(7, 1, 1, mc("hay_block", axis="x"))
-    b.set(7, 2, 1, mc("decorated_pot", facing="south"))
-    b.set(8, 1, 1, mc("hay_block", axis="y"))
-    small_fir(b, 0, 4, 2)
-    lantern_post(b, 8, 4)
-    b.set(1, 1, 1, mc("spruce_log", axis="y"))
-    b.set(1, 2, 1, candles(3))
-    return b.done(4, 6)
-
-
-def icehouse(p, seed=3180):
-    """A cellar under a mound: the ice of the winter keeps the meat of the summer."""
-    b = Home(p, seed)
-    turf = mc("grass_block", snowy="false")
-    for y in range(0, 5):
-        for x in range(-1, 11):
-            for z in range(-1, 7):
-                d = math.hypot((x - 4.5) / 5.4, (z - 3.2) / 4.9) ** 2 + (y / 5.2) ** 2
-                if d <= 1:
-                    b.set(x, y, z, turf)
-    for (x, y, z) in list(b.cells):  # turf only where the sky is
-        if (x, y + 1, z) in b.cells:
-            b.set(x, y, z, mc(b.pick("dirt", "coarse_dirt")))
-    for x in range(2, 8):
-        for y in range(0, 4):
-            b.set(x, y, 7, stone(b))
-            if x in (2, 7) and y < 3:
-                b.set(x, y, 6, stone(b))
+def lee(p, arms):
+    """Turf on three sides, a bench under it, the fire in front."""
+    b = yard(p, 1801, arms)
+    fire(b, 5, 5)
+    b.fill(3, 1, 9, 6, 2, 9, mc("mix_turf"))
+    for x in (3, 6):
+        b.fill(x, 1, 8, x, 2, 8, mc("mix_turf"))
+    b.fill(3, 3, 8, 6, 3, 9, mc("mix_turf"))
     for x in range(3, 7):
-        b.set(x, 4, 7, mc(p["step"] + "_slab", type="bottom"))
-        for z in range(1, 7):
-            b.set(x, 0, z, stone(b))
-            b.air(x, 1, z, x, 2, z)
-            b.set(x, 3, z, mc(whole(p["wood"])))
-            if b.get(x, 4, z) is None:
-                b.set(x, 4, z, turf)
-    for (x, y, z) in ((3, 1, 1), (4, 1, 1), (5, 1, 1), (6, 1, 1), (3, 2, 1), (4, 2, 1), (6, 1, 2), (6, 2, 1), (3, 1, 2), (6, 1, 3), (6, 2, 2)):
-        b.set(x, y, z, mc(b.pick("packed_ice", "blue_ice", "packed_ice")))
-    for (x, y, z) in ((3, 1, 3), (3, 2, 2), (5, 2, 1)):
-        b.set(x, y, z, mc("hay_block", axis="y"))
-    chest(b, 3, 1, 5, "east")
-    chest(b, 3, 1, 4, "east", "living/market")
-    b.set(6, 1, 6, mc("decorated_pot", facing="west"))
-    for y, half in ((1, "lower"), (2, "upper")):
-        b.set(4, y, 7, mc(p["door"] + "_door", facing="north", half=half, hinge="left", open="false"))
-    b.set(5, 2, 4, mc("lantern", hanging="true"))
-    b.set(6, 2, 8, mc("wall_torch", facing="south"))
-    path(b, 4, 4, 8, 9)
-    return b.done(4, 9)
+        b.set(x, 3, 7, mc(p["cap"] + "_slab", type="top"))
+    for x in (4, 5):
+        b.set(x, 1, 8, mc(p["wood"] + "_stairs", facing="south"))
+    logs(b, (3, 4, "z"), (7, 5, "z"))
+    bell_post(b, 4, 2)
+    return closed(b)
 
 
-def kiln(p, seed=3190):
-    """Charcoal is made slowly, under a crust of clay and turf."""
-    b = Home(p, seed)
-    patch(b, 0, 0, 9, 8, ("coarse_dirt", "gravel", "coarse_dirt", "black_concrete_powder"), 0.8)
-    for y in range(1, 5):
-        r = 3.3 - (y - 1) * 0.8
-        for x in range(-1, 8):
-            for z in range(-1, 8):
-                if math.hypot(x - 3, z - 3) <= r:
-                    b.set(x, y, z, mc(b.pick("packed_mud", "packed_mud", "coarse_dirt", "mud_bricks")))
-    b.set(3, 4, 3, mc("hay_block", axis="y"))
-    b.set(3, 5, 3, mc("campfire", lit="true", signal_fire="true", facing="north", waterlogged="false"))
-    for (dx, dz, f) in ((1, 0, "west"), (-1, 0, "east"), (0, 1, "north"), (0, -1, "south")):
-        b.set(3 + dx, 5, 3 + dz, mc("mud_brick_stairs", facing=f))
-    b.set(3, 1, 6, AIR)
-    b.set(3, 1, 5, mc("campfire", lit="true", signal_fire="false", facing="south", waterlogged="false"))
-    b.set(3, 2, 6, mc("mud_brick_slab", type="bottom"))
-    for (x, y, z) in ((8, 1, 1), (8, 1, 2), (8, 1, 3), (8, 2, 1), (8, 2, 2)):
-        b.set(x, y, z, mc("spruce_log", axis="x"))
-    for (x, y, z) in ((8, 1, 7), (7, 1, 7), (8, 2, 7)):
-        b.set(x, y, z, mc("coal_block" if y == 2 else "black_concrete_powder"))
-    chest(b, 6, 1, 7, "south", "living/home")
-    lantern_post(b, 0, 7)
-    return b.done(4, 9)
+def spruce(p, arms):
+    """The tree nobody cut down when the frost came. It has been dead for years, and the bell hangs from it."""
+    b = yard(p, 1802, arms)
+    fire(b, 5, 5)
+    dead_tree(b, 3, 3, 7)
+    b.set(4, 4, 3, mc("spruce_log", axis="x"))
+    b.set(4, 3, 3, mc("bell", attachment="ceiling", facing="north", powered="false"))
+    logs(b, (3, 6, "z"), (6, 7, "x"), (7, 7, "y"))
+    return closed(b)
 
 
-def cemetery(p, seed=3200):
-    """Even the winter has its graves; somebody lights the candles."""
-    b = Home(p, seed)
-    rail = p["footing"] + "_wall"
-    for x in range(0, 9):
-        for z in (0, 9):
-            if z == 0 or x not in (3, 4, 5):
-                b.set(x, 1, z, mc(rail))
-    for z in range(1, 9):
-        for x in (0, 8):
-            b.set(x, 1, z, mc(rail))
-    for x in (3, 5):  # the gate has a roof of its own
-        b.fill(x, 1, 9, x, 3, 9, p["post"])
-    b.set(4, 1, 9, mc(p["fence"] + "_fence_gate", facing="south", open="true"))
-    roof(b, [("x", 3, 5, 9, 9, 4, "()")])
-    for (x, z) in ((2, 2), (6, 2), (2, 5), (6, 5), (4, 2)):
-        b.set(x, 1, z, mc(b.pick("chiseled_stone_bricks", "polished_andesite", "stone_bricks")))
-        b.set(x, 2, z, mc(b.pick("stone_brick_slab", "andesite_slab", "stone_slab"), type="bottom"))
-        b.set(x, 0, z + 1, mc("coarse_dirt"))
-        b.set(x, 0, z + 2, mc("coarse_dirt"))
-        if b.chance(0.7):
-            b.set(x, 1, z + 1, candles(b.rng.randint(1, 3)))
-        else:
-            b.set(x, 1, z + 1, mc(b.pick("potted_poppy", "potted_spruce_sapling", "potted_wither_rose")))
-    small_fir(b, 7, 8, 3)
-    small_fir(b, 1, 8, 2)
-    b.set(4, 1, 5, mc(rail))
-    b.set(4, 2, 5, mc("lantern", hanging="false"))
-    path(b, 4, 4, 6, 10)
-    return b.done(4, 10)
-
-
-def shrine(p, seed=3210):
-    """A roof over a few candles, for those who set out."""
-    b = Home(p, seed)
-    for x in range(0, 5):
-        for z in range(0, 5):
-            b.set(x, 0, z, stone(b))
-    for x in range(1, 4):
+def boulder(p, arms):
+    """A rock older than the winter, with the fire in its lee."""
+    b = yard(p, 1803, arms)
+    fire(b, 5, 5)
+    for x in range(3, 7):
         for z in range(1, 4):
-            b.set(x, 1, z, stone(b))
-    for x in (1, 3):
-        for z in (1, 3):
-            b.fill(x, 2, z, x, 4, z, p["post"])
-    for y in (2, 3, 4):
-        b.set(2, y, 1, p["gable"])
-    b.set(2, 3, 1, mc("blue_glazed_terracotta", facing="south"))
-    b.set(2, 2, 2, mc(p["wood"] + "_stairs", facing="south", half="top"))
-    b.set(2, 3, 2, candles(4))
-    roof(b, [("z", 1, 3, 1, 3, 5, "<>", "s", "f")])
-    b.set(2, 4, 3, mc(p["beam"], axis="x"))
-    b.set(2, 4, 2, AIR)
-    y = b.top(2, 2)
-    b.set(2, y + 1, 2, mc(p["fence"] + "_fence"))
-    b.set(2, y + 2, 2, mc("lantern", hanging="false"))
-    b.set(2, 1, 4, mc(p["step"] + "_stairs", facing="north"))
-    for x in (0, 4):
-        b.set(x, 1, 4, mc("lantern", hanging="false"))
-    bench(b, 5, 1, "east")
-    return b.done(2, 5)
+            for y in range(1, 4):
+                if math.hypot((x - 4.5) / 2.1, (z - 2) / 1.7, (y - 1) / 2.9) < 1:
+                    b.set(x, y, z, stone(b))
+    logs(b, (3, 5, "z"), (3, 6, "z"), (7, 5, "z"))
+    bell_post(b, 5, 8)
+    return closed(b)
 
 
-# name: (weight, how many a village may have, builder)
-YARDS = {
-    "rink": (2, 1, rink), "slide": (2, 1, slide), "fort": (2, 1, fort), "snowmen": (2, 1, snowmen), "playground": (1, 1, playground),
-    "carousel": (1, 1, carousel), "sculptures": (1, 1, sculptures), "pond": (2, 1, pond), "woodyard": (3, 2, woodyard), "hayyard": (2, 2, hayyard),
-    "well": (2, 2, well), "campfire": (3, 2, campfire), "coldframes": (3, 2, coldframes), "laundry": (2, 1, laundry), "firs": (2, 1, firs),
-    "stall": (2, 2, market_stall), "icehouse": (1, 1, icehouse), "kiln": (1, 1, kiln), "cemetery": (1, 1, cemetery), "shrine": (1, 1, shrine),
+def windbreak(p, arms):
+    """Blocks of snow set up against the wind, higher than a man."""
+    b = yard(p, 1804, arms)
+    fire(b, 5, 5)
+    for x, z, h in ((3, 7, 1), (3, 8, 2), (4, 8, 2), (5, 8, 2), (6, 8, 2), (6, 7, 1), (2, 4, 1), (2, 5, 2), (2, 6, 2)):
+        b.fill(x, 1, z, x, h, z, mc("snow_block"))
+    logs(b, (4, 7, "x"), (5, 7, "x"), (3, 5, "z"))
+    bell_post(b, 4, 2)
+    return closed(b)
+
+
+def stones(p, arms):
+    """Stones somebody raised long before the winter. They say where the village is when everything else has blown over."""
+    b = yard(p, 1805, arms)
+    fire(b, 5, 5)
+    for x, z, h in ((3, 2, 3), (5, 1, 2), (2, 5, 2), (8, 3, 1)):
+        for y in range(1, h + 1):
+            b.set(x, y, z, stone(b))
+    b.set(3, 4, 2, mc("cobblestone_wall"))
+    logs(b, (3, 6, "z"), (5, 7, "x"), (7, 5, "z"))
+    bell_post(b, 5, 8)
+    return closed(b)
+
+
+YARDS = {"bare": bare, "lee": lee, "spruce": spruce, "boulder": boulder, "windbreak": windbreak, "stones": stones}
+
+
+# ------------------------------------------------------------------ trails
+def trail(p, seed, length, end=None, side=None, thing=None, wind=0):
+    """A trail along x, the snow shovelled to both sides of it. Every few steps there is a post: in a blizzard people go from one to the next.
+    `end` is the pool of what it leads to; `side` is (x, side) of one more hut, `thing` of something small. `wind` bends it."""
+    b = Home(p, seed)
+    start, last = 1 + max(0, -wind), 2 + abs(wind)
+    row = {"north": 0, "south": last}
+    at = [start + round(wind * x / (length - 1)) for x in range(length)]
+    for x, z in enumerate(at):
+        fades = 1 if end else min(1, (length + 1 - x) / 5)
+        for dz in (0, -1, 1):
+            path(b, x, x, z + dz, z + dz, fades * (0.3 if dz else 1))
+    lots = [(x, s, pool) for spot, pool in ((side, LOTS), (thing, ROADSIDE)) if spot for x, s in (spot,)]
+    for x, s, _ in lots:
+        path(b, x, x, min(row[s], at[x]), max(row[s], at[x]))
+    for i, x in enumerate(range(2, length - 1, 4)):
+        z = at[x] + (1 if (i + seed) % 2 else -1)
+        if (x, z) not in b.trodden and all(abs(x - other) > 1 for other, _, _ in lots):
+            b.fill(x, 1, z, x, 2, z, mc(p["wood"] + "_fence"))
+            if i % 2 == 0:
+                b.set(x, 3, z, mc("torch"))
+    for x, z in enumerate(at):
+        for dz in (-1, 1):
+            if (x, z + dz) not in b.trodden and b.get(x, 1, z + dz) is None:
+                b.set(x, 1, z + dz, mc("snow", layers=b.rng.randint(2, 6)))
+    jigsaw(b, 0, 1, start, "west", F("trail"), F("yard"), "minecraft:empty", VOID)
+    if end:
+        jigsaw(b, length - 1, 1, at[-1], "east", F("lot"), F("building_entrance"), end, VOID, priority=2)
+    for x, s, pool in lots:
+        jigsaw(b, x, 1, row[s], s, F("lot"), F("building_entrance"), pool, VOID, priority=1 if pool == LOTS else 0)
+    return b.done()
+
+
+# what a trail leads to: {kind: (weight, builders)}
+TRAIL = {
+    "hut": (3, [lambda p: trail(p, 1700, 6, LOTS), lambda p: trail(p, 1701, 9, LOTS, thing=(4, "north"), wind=1),
+                lambda p: trail(p, 1702, 8, LOTS, thing=(3, "south"), wind=-1)]),
+    "bend": (3, [lambda p: trail(p, 1703, 13, side=(9, "north"), thing=(4, "south"), wind=2),
+                 lambda p: trail(p, 1704, 13, side=(9, "south"), thing=(4, "north"), wind=-2)]),
+    "two": (4, [lambda p: trail(p, 1705, 15, LOTS, side=(8, "north"), thing=(5, "south"), wind=2),
+                lambda p: trail(p, 1706, 15, LOTS, side=(8, "south"), thing=(5, "north"), wind=-2)]),
+    "plot": (2, [lambda p: trail(p, 1707, 5, PLOTS), lambda p: trail(p, 1708, 7, PLOTS, wind=1)]),
 }
+
+
+def lost(p):
+    """Where nothing could be built a few steps lead into the snow."""
+    return trail(p, 1709, 5)
+
+
+# ------------------------------------------------------------------ what belongs to everybody
+def plot(b, ground, way):
+    """`ground` is everything a piece covers, its last row lies at the trail; `way` is the column in which one comes in."""
+    b.room = dict(ground=ground, way=way)
+    return finish(b)
+
+
+def pen(p, animal):
+    """Two animals behind a fence, a roof of turf over one side."""
+    b = Home(p, 3000)
+    for x in range(1, 6):
+        for z in range(1, 5):
+            b.set(x, 0, z, mc(b.pick("coarse_dirt", "podzol", "coarse_dirt", "rooted_dirt")))
+            b.trodden.add((x, z))
+    b.fill(0, 1, 0, 6, 2, 0, mc("mix_turf"))
+    b.fill(0, 3, 0, 6, 3, 1, mc("mix_turf"))
+    for x in range(0, 7):
+        b.set(x, 3, 2, mc(p["cap"] + "_slab", type="top"))
+    for x in (0, 6):
+        b.fill(x, 1, 1, x, 2, 1, mc("mix_turf"))
+        fence_line(b, x, 2, x, 5)
+        b.set(x, 2, 2, mc(p["wood"] + "_fence"))
+    fence_line(b, 0, 5, 6, 5, gate=(3, 5))
+    for x in (2, 4):
+        b.mob(x, 1, 3, animal)
+    path(b, 3, 3, 6, 7)
+    return plot(b, (-1, -1, 7, 7), 3)
+
+
+def icehole(p, seed=3010):
+    """A hole in the ice, a wall of snow against the wind, and patience."""
+    b = Home(p, seed)
+    for x in range(0, 8):
+        for z in range(0, 7):
+            if math.hypot((x - 3.5) / 4, (z - 3) / 3.5) <= 1:
+                b.set(x, 0, z, mc("packed_ice"))
+                b.trodden.add((x, z))
+    b.set(3, 0, 3, mc("light", level=0, waterlogged="true"))  # water inside of another block does not freeze
+    b.set(4, 1, 2, mc(p["wood"] + "_fence"))
+    b.set(4, 2, 2, mc("torch"))
+    logs(b, (3, 4, "x"))
+    for x, h in ((1, 1), (2, 2), (3, 2), (4, 1)):
+        b.fill(x, 1, 0 if x > 1 else 1, x, h, 0 if x > 1 else 1, mc("snow_block"))
+    fish(b, 5, 7, 4)
+    path(b, 3, 3, 7, 8)
+    return plot(b, (-1, -1, 8, 8), 3)
+
+
+def fish(b, x0, x1, z):
+    """Split fish on a board: the wind makes it hard as wood."""
+    for x in range(x0, x1 + 1):
+        b.set(x, 3, z, mc("spruce_slab", type="bottom"))
+        if x in (x0, x1):
+            b.fill(x, 1, z, x, 2, z, mc(b.p["wood"] + "_fence"))
+        elif b.chance(0.85):
+            b.set(x, 2, z, mc("pointed_dripstone", thickness="tip", vertical_direction="down", waterlogged="false"))
+
+
+def graves(p, seed=3020):
+    """The ground is frozen, so stones are heaped over the dead. The last one lies here since this winter."""
+    b = Home(p, seed)
+    for x, z in ((0, 0), (3, 0), (6, 1), (1, 4)):
+        fresh = x == 6
+        b.set(x, 1, z, stone(b))
+        b.set(x, 2, z, mc("cobblestone_wall") if fresh else mc(b.pick("cobblestone_slab", "andesite_slab"), type="bottom"))
+        for d in (1, 2):
+            b.set(x, 0, z + d, mc("coarse_dirt"))
+            b.set(x, 1, z + d, mc("cobblestone_slab", type="bottom") if fresh or b.chance(0.5) else mc("gravel"))
+    b.set(5, 0, 2, mc("coarse_dirt"))
+    b.trodden |= {(5, 2), (5, 3), (5, 1)}
+    b.set(5, 1, 2, mc("candle", candles=2, lit="true", waterlogged="false"))
+    path(b, 4, 4, 3, 7, 0.8)
+    return plot(b, (-1, -1, 7, 7), 4)
+
+
+def cellar(p, seed=3030):
+    """Mushrooms need neither sun nor warmth, only somebody who keeps the frost out."""
+    b = Home(p, seed)
+    base(b, 0, 0, 4, 4, -1)
+    masonry(b, 0, 0, 4, 4, 0, 0)
+    masonry(b, 0, 0, 4, 4, 1, 1)
+    b.fill(0, 2, 0, 4, 2, 4, mc("mix_turf"))
+    b.fill(1, 3, 1, 3, 3, 3, mc("mix_turf"))
+    for i in range(0, 5):
+        for x, z in ((-1, i), (5, i), (i, -1)):
+            b.set(x, 1, z, mc("mix_turf"))
+    for x in (1, 3):
+        for z in (1, 2, 3):
+            if b.chance(0.75):
+                b.set(x, -1, z, mc("podzol", snowy="false"))
+                b.set(x, 0, z, mc(b.pick("brown_mushroom", "brown_mushroom", "red_mushroom")))
+    door(b, 2, 0, 4, "south")
+    for x in (1, 3):
+        for z in (5, 6):
+            b.set(x, 0, z, stone(b))
+        b.set(x, 1, 5, stone(b))
+    b.set(2, -1, 5, mc("gravel"))
+    b.set(2, -1, 6, stone(b))
+    b.fill(2, 0, 5, 2, 2, 5, AIR)
+    b.set(2, 0, 6, mc("cobblestone_stairs", facing="south"))
+    b.trodden |= {(2, 5), (2, 6), (2, 7)}
+    return plot(b, (-3, -3, 7, 7), 2)
+
+
+def stumps(p, seed=3040):
+    """What the frost killed is cut down piece by piece."""
+    b = Home(p, seed)
+    for x, z in ((0, 1), (4, 0), (6, 3), (1, 5)):
+        b.set(x, 1, z, mc("spruce_log", axis="y"))
+    for x in range(1, 5):
+        b.set(x, 1, 3, mc("stripped_spruce_log" if x > 2 else "spruce_log", axis="x"))
+    brush(b, 5, 5)
+    path(b, 3, 5, 4, 5, 0.7)
+    path(b, 3, 3, 6, 7)
+    return plot(b, (-1, -1, 7, 7), 3)
+
+
+def peat(p, seed=3050):
+    """No trees, so they burn the ground itself: cut below the snow and stacked for the wind to dry."""
+    b = Home(p, seed)
+    for x in range(4, 7):  # where it was cut
+        for z in range(0, 3):
+            b.set(x, -1, z, mc(b.pick("packed_mud", "coarse_dirt")))
+            b.set(x, 0, z, AIR if x > 4 or z else mc("coarse_dirt"))
+            b.trodden.add((x, z))
+    for x, z, h in ((0, 0, 2), (0, 1, 2), (1, 0, 1), (2, 3, 1), (2, 4, 2), (3, 4, 1)):
+        for y in range(1, h + 1):
+            b.set(x, y, z, mc(b.pick("packed_mud", "packed_mud", "mud_bricks")))
+    path(b, 3, 5, 3, 3, 0.8)
+    path(b, 4, 4, 4, 7)
+    return plot(b, (-1, -1, 7, 7), 4)
+
+
+def brush(b, x, z):
+    """Brushwood, burnt before the logs."""
+    for dx, dz, h in ((0, 0, 2), (1, 0, 1), (0, 1, 1), (1, 1, 1)):
+        b.fill(x + dx, 1, z + dz, x + dx, h, z + dz, mc("mangrove_roots", waterlogged="false"))
+
+
+# {name: (weight, builder)}, a village has each kind (the name up to "_") at most once
+PLOT = {"pen_sheep": (2, lambda p: pen(p, "sheep")), "pen_pig": (1, lambda p: pen(p, "pig")), "pen_cow": (1, lambda p: pen(p, "cow")),
+        "icehole": (4, icehole), "cellar": (4, cellar), "graves": (3, graves), "stumps": (2, stumps), "peat": (3, peat)}
+
+
+# ------------------------------------------------------------------ small things beside a trail
+def trunk(b):
+    return mc("spruce_log", axis="y") if b.p.get("trees") else stone(b)
+
+
+def side_fish(p):
+    b = Home(p, 1720)
+    fish(b, 0, 4, 1)
+    return plot(b, (-1, 0, 5, 3), 2)
+
+
+def side_hides(p):
+    b = Home(p, 1721)
+    rail(b, 0, 0, "west", "brown", "light_gray")
+    rail(b, 3, 0, "east", None, "gray", "brown")
+    return plot(b, (-2, -1, 5, 3), 2)
+
+
+def side_brush(p):
+    b = Home(p, 1722)
+    brush(b, 0, 0)
+    b.set(3, 1, 1, trunk(b))
+    return plot(b, (-1, -1, 4, 3), 2)
+
+
+def side_cairn(p):
+    b = Home(p, 1723)
+    cairn(b, 1, 1, 4)
+    b.set(2, 1, 1, stone(b))
+    return plot(b, (-1, -1, 3, 3), 1)
+
+
+def side_sled(p):
+    b = Home(p, 1724)
+    sled(b, 0, 0, p["wood"], "hay")
+    b.set(1, 2, 1, mc("mangrove_roots", waterlogged="false"))
+    return plot(b, (-1, -1, 3, 6), 1)
+
+
+def side_snow(p):
+    """A wall of snow where the wind is worst."""
+    b = Home(p, 1725)
+    for x, z, h in ((0, 1, 1), (1, 0, 2), (2, 0, 2), (3, 0, 2), (4, 1, 1)):
+        b.fill(x, 1, z, x, h, z, mc("snow_block"))
+    return plot(b, (-1, -1, 5, 3), 2)
+
+
+def side_store(p):
+    """Food out of reach of the wolves: a box on a trunk or a stack of stones, rungs up to it."""
+    b = Home(p, 1726)
+    for y in (1, 2, 3):
+        b.set(1, y, 1, trunk(b))
+    for x in range(3):
+        for z in range(3):
+            b.set(x, 4, z, mc("spruce_slab", type="top"))
+            b.set(x, 6, z, mc("spruce_slab", type="bottom"))
+            if (x, z) not in ((1, 1), (1, 2)):
+                b.set(x, 5, z, mc("spruce_planks"))
+    chest(b, 1, 5, 1, "south", "living/store")
+    b.set(1, 4, 1, mc("spruce_planks"))
+    for y in range(1, 5):
+        b.set(1, y, 2, mc("ladder", facing="south", waterlogged="false"))
+    return plot(b, (-1, -1, 3, 4), 1)
+
+
+# {name: (weight, builder)}, a village has each at most once
+THINGS = {"fish": (3, side_fish), "hides": (2, side_hides), "brush": (3, side_brush), "cairn": (2, side_cairn), "sled": (2, side_sled),
+          "snow": (2, side_snow), "store": (3, side_store)}

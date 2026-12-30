@@ -1,0 +1,889 @@
+{
+  "fallback": "frostescalation:living/settler/ruin/plots",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_wayfarer",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_wayfarer_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/hut_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hut",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_reader",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_reader_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/dugout_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "dugout",
+        "sunk": 1,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_reader",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_reader_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/drift_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "drift",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_wayfarer",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_wayfarer_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_reader",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_reader_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_reader": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/tower_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "tower",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_wayfarer",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_wayfarer_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_mechanic",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/ruin_mechanic_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "ruin",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_mechanic": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_stover",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_stover_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_stover": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/burnt_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "burnt",
+        "sunk": 3,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_armsman",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_armsman_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_armsman": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_gardener",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_gardener_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_gardener": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_wayfarer",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_wayfarer_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_wayfarer": 1
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_none",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/settler/ruin/rock_none_m",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "rock",
+        "sunk": 0,
+        "max_rise": 6,
+        "max_slope": 4,
+        "limits": {
+          "home": 3,
+          "trade_none": 2
+        }
+      }
+    }
+  ]
+}

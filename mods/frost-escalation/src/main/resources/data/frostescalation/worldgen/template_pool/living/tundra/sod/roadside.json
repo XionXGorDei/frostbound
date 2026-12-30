@@ -1,0 +1,95 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/fish",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "fish",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/hides",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "hides",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/brush",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "brush",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/cairn",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "cairn",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/sled",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "sled",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/snow",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "snow",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "frostescalation:limited",
+        "location": "frostescalation:living/tundra/sod/roadside/store",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "kind": "store",
+        "sunk": 0,
+        "max_slope": 3
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
+    }
+  ]
+}

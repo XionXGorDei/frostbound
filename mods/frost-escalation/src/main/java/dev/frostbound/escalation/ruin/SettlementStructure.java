@@ -1,8 +1,10 @@
 package dev.frostbound.escalation.ruin;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -44,6 +46,7 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -56,7 +59,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSetting
  * manor (woodland mansion). The vanilla jigsaw type builds on any slope, which these large rigid pieces cannot take.
  * Height is sampled on a 5x5 grid over a square of `radius` blocks around the centre. With `search` the start may leave
  * the middle of its chunk for the most level square within that many blocks: all of them need flat ground, and there is
- * little of it in one given spot.
+ * little of it in one given spot. `least` is how many of a kind (see {@link LimitedPoolElement}) make it a settlement at
+ * all: one hut alone is no village.
  */
 public class SettlementStructure extends Structure {
     public static final MapCodec<SettlementStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -71,10 +75,13 @@ public class SettlementStructure extends Structure {
             Codec.INT.optionalFieldOf("min_y", 60).forGetter(s -> s.minY),
             Codec.INT.optionalFieldOf("max_y", 160).forGetter(s -> s.maxY),
             Codec.intRange(0, 48).optionalFieldOf("search", 0).forGetter(s -> s.search),
+            Codec.unboundedMap(Codec.STRING, Codec.intRange(1, 64)).optionalFieldOf("least", Map.of()).forGetter(s -> s.least),
             TagKey.codec(Registries.STRUCTURE_SET).optionalFieldOf("keep_away_from").forGetter(s -> s.keepAwayFrom)
     ).apply(i, SettlementStructure::new));
 
     private static final int SAMPLES = 5;
+    /** How often a settlement that came out too small is put together again before the place stays empty. */
+    private static final int TRIES = 4;
     /** Chunks between this and anything in `keep_away_from`. */
     private static final int ROOM = 8;
     /** Feature types of trees and boulders. */
@@ -96,11 +103,12 @@ public class SettlementStructure extends Structure {
     private final int minY;
     private final int maxY;
     private final int search;
+    private final Map<String, Integer> least;
     private final Optional<TagKey<StructureSet>> keepAwayFrom;
 
     public SettlementStructure(StructureSettings settings, Holder<StructureTemplatePool> startPool, int size, int reach,
                                List<PoolAliasBinding> poolAliases, int radius, int maxSlope, int maxWet, int minY, int maxY, int search,
-                               Optional<TagKey<StructureSet>> keepAwayFrom) {
+                               Map<String, Integer> least, Optional<TagKey<StructureSet>> keepAwayFrom) {
         super(settings);
         this.startPool = startPool;
         this.size = size;
@@ -112,6 +120,7 @@ public class SettlementStructure extends Structure {
         this.minY = minY;
         this.maxY = maxY;
         this.search = search;
+        this.least = least;
         this.keepAwayFrom = keepAwayFrom;
     }
 
@@ -122,10 +131,20 @@ public class SettlementStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        return site(context).flatMap(pos ->
-                JigsawPlacement.addPieces(context, startPool, Optional.of(MIDDLE), size, pos, false,
+        return site(context).flatMap(pos -> {
+            for (int i = 0; i < TRIES; i++) {
+                Optional<GenerationStub> stub = JigsawPlacement.addPieces(context, startPool, Optional.of(MIDDLE), size, pos, false,
                         Optional.of(Heightmap.Types.WORLD_SURFACE_WG), reach, PoolAliasLookup.create(poolAliases, pos, context.seed()),
-                        DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING));
+                        DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING);
+                if (stub.isEmpty() || least.isEmpty()) return stub;
+                StructurePiecesBuilder pieces = stub.get().getPiecesBuilder();
+                Map<String, Integer> built = LimitedPoolElement.count(pieces.build().pieces());
+                if (least.entrySet().stream().allMatch(l -> built.getOrDefault(l.getKey(), 0) >= l.getValue())) {
+                    return Optional.of(new GenerationStub(stub.get().position(), Either.right(pieces)));
+                }
+            }
+            return Optional.empty();
+        });
     }
 
     /**
