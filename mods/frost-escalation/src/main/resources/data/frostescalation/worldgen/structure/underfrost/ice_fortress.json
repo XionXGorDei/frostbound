@@ -29,9 +29,9 @@
     }
   },
   "start_pool": "frostescalation:underfrost/ice_fortress",
-  "footprint": 13,
-  "max_slope": 8,
+  "footprint": 21,
+  "max_slope": 10,
   "min_y": 50,
   "max_y": 150,
-  "sink": 1
+  "sink": 5
 }

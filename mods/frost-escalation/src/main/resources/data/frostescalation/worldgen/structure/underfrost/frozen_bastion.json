@@ -23,9 +23,9 @@
     }
   },
   "start_pool": "frostescalation:underfrost/frozen_bastion",
-  "footprint": 11,
-  "max_slope": 9,
+  "footprint": 19,
+  "max_slope": 10,
   "min_y": 50,
   "max_y": 170,
-  "sink": 1
+  "sink": 5
 }

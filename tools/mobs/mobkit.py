@@ -676,13 +676,14 @@ def _anim_file(model):
 
 # a blow from the front: the whole creature recoils and squashes for a moment (beasts may define their own "hurt")
 DEFAULT_HURT = {"rig_root": {
-    "rotation": {"0": [0, 0, 0], "0.07": [9, 0, 0], "0.2": [-3, 0, 0], "0.35": [0, 0, 0]},
-    "scale": {"0": [1, 1, 1], "0.07": [1.06, 0.93, 1.06], "0.35": [1, 1, 1]}}}
+    "rotation": {"0": [0, 0, 0], "0.06": [17, 0, 4], "0.18": [-5, 0, -1], "0.3": [2, 0, 0], "0.4": [0, 0, 0]},
+    "position": {"0": [0, 0, 0], "0.06": [0, 1.2, 1.6], "0.2": [0, 0, 0.4], "0.4": [0, 0, 0]},
+    "scale": {"0": [1, 1, 1], "0.06": [1.08, 0.9, 1.08], "0.2": [0.97, 1.04, 0.97], "0.4": [1, 1, 1]}}}
 
 
 def write(model, painter, materials):
     if f"animation.{model.name}.hurt" not in model.animations:
-        model.anim("hurt", 0.35, DEFAULT_HURT, loop=False)
+        model.anim("hurt", 0.4, DEFAULT_HURT, loop=False)
     left = fix_overlaps(model)
     if left is None:
         print(f"{model.name}: overlap check skipped (no Node or checker at {CHECKER})")

@@ -3,7 +3,7 @@
 
 The slime shape everyone knows (a see-through cube with something inside), made cold: a pale cyan jelly with a frosted
 rim on every edge and little bubbles of vapour, inside it a slowly turning crystal that glows and two dark eyes with a
-glint floating in front of it; clusters of frost crystals have grown out of its upper corners. The jelly is drawn in its
+glint and a smile on its front face; clusters of frost crystals have grown out of its upper corners. The jelly is drawn in its
 own pass after the glow (renderer shell "jelly"), so the core shines through it. The model is one block wide (a size-2
 slime); the renderer scales it with the slime's size.
 """
@@ -18,15 +18,16 @@ jelly.cube("jelly_cube", [-8, 0, -8], [8, 16, 8], "jelly")
 core = m.bone("core", "body", [0, 7, 0])
 core.cube("core_gem", [-3, 4, -3], [3, 10, 3], "core", rot=[35, 45, 0], piv=[0, 7, 0])
 core.cube("core_heart", [-1.5, 5.5, -1.5], [1.5, 8.5, 1.5], "core_hot", rot=[35, 45, 0], piv=[0, 7, 0])
-face = m.bone("face", "body", [0, 8, -6])
-face.cube("eye_l", [1.5, 8, -6.5], [4, 11, -5.5], "eye", mirror=True)
-face.cube("mouth", [-2.5, 4.5, -6.5], [2.5, 5.5, -5.5], "mouth")
+face = m.bone("face", "body", [0, 8, -8])
+face.cube("eye_l", [1.2, 7.5, -8.35], [4.2, 11.5, -8.05], "eye", mirror=True)
+face.cube("mouth", [-2, 4.5, -8.35], [2, 5.5, -8.05], "mouth")
+face.cube("mouth_corner_l", [2, 5.5, -8.35], [3, 6.5, -8.05], "mouth", mirror=True)
 frost = m.bone("frost", "body", [0, 16, 0])
-# frost crystals grown out of three of the upper corners, leaning outwards (never a tip on top of the middle)
-for i, ((x, z), rot, h) in enumerate((((-7, -7), [-25, 0, 25], 5), ((7, -6.5), [-20, 0, -30], 4), ((6.5, 7), [25, 0, -25], 6))):
-    frost.cube(f"crystal_{i}", [x - 1.25, 14, z - 1.25], [x + 1.25, 14 + h, z + 1.25], "crystal", rot=rot, piv=[x, 15, z])
-    frost.cube(f"crystal_{i}_b", [x - 0.75, 14, z - 0.75], [x + 0.75, 13 + h * 0.6, z + 0.75], "crystal_tip",
-               rot=[rot[0] * 0.4, 30, rot[2] * 1.6], piv=[x, 15, z])
+# thin frost spikes grown out of three of the upper corners, two to a corner, leaning outwards (never on top of the middle)
+for i, ((x, z), rot, h) in enumerate((((-7, -7), [-25, 0, 25], 6), ((7, -6.5), [-20, 0, -30], 5), ((6.5, 7), [25, 0, -25], 6))):
+    frost.cube(f"crystal_{i}", [x - 0.8, 14, z - 0.8], [x + 0.8, 14 + h, z + 0.8], "crystal_tip", rot=rot, piv=[x, 15, z])
+    frost.cube(f"crystal_{i}_b", [x - 0.6, 14, z - 0.6], [x + 0.6, 13 + h * 0.6, z + 0.6], "crystal_tip",
+               rot=[rot[0] * 0.3, 30, rot[2] * 1.7], piv=[x, 15, z])
 
 blink = keys([(0, [1, 1, 1]), (2.2, [1, 1, 1]), (2.27, [1, 0.1, 1]), (2.34, [1, 1, 1]), (2.4, [1, 1, 1])])
 m.anim("idle", 2.4, {
@@ -60,8 +61,8 @@ m.anim("death", 1.0, {
 }, loop=False)
 
 PAL = {
-    "jelly": "#7fd8f2", "jelly_l": "#d8f7ff", "jelly_d": "#3f9fca", "rime": "#f3fcff",
-    "eye": "#0e1f30", "eye_l": "#ffffff", "mouth": "#163a52",
+    "jelly": "#5cc6ef", "jelly_l": "#b9ecff", "jelly_d": "#2f86c0", "rime": "#eaf8ff",
+    "eye": "#05090f", "eye_l": "#ffffff", "mouth": "#0b2233",
     "ice_l": "#d2f3ff", "ice": "#8cd1f4", "ice_d": "#4c92cf", "ice_dd": "#2a5ea5", "ice_w": "#f4fdff",
     "core": "#9ff2ff", "core_l": "#ffffff", "core_d": "#3fb8e6",
 }
@@ -81,7 +82,7 @@ def jelly_mat(p, c):
                 return mk.mix(R, J, 0.55) + (170,)
             t = y / max(1, h - 1) if k not in ("up", "down") else 0.3
             col = mk.mix(L, D, 0.25 + t * 0.6)
-            a = 112 + int(t * 30)
+            a = 88 + int(t * 34)
             if k not in ("up", "down") and 1 < x < 5 and 1 < y < 4:
                 return mk.mix(col, (255, 255, 255), 0.65) + (190,)
             n = mk.vnoise(x + rect[0], y + rect[1], 1.3, 61)
@@ -98,10 +99,8 @@ def eye(p, c):
     f = p.faces(c)
     for k, rect in f.items():
         def px(x, y, w, h):
-            if (x, y) in ((0, 0), (1, 0), (0, 1)):
+            if (x, y) == (0, 0) and w > 1 and h > 1:
                 return p.c("eye_l")
-            if (x, y) == (w - 1, h - 1):
-                return mk.mix(p.c("eye"), p.c("eye_l"), 0.5)
             return p.c("eye")
         p.fill(rect, px)
 
