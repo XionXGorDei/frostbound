@@ -196,18 +196,16 @@ EVENTS = {
     "winter_heart.shoot": ("Heart of Winter resonates", "Сердце Зимы звенит",
                            many("block/amethyst/resonate", range(1, 5), 0.55, 1.2) + CHIMES),
 
-    "heart_golem.ambient": ("Body of the Heart growls", "Тело Сердца рычит",
-                            many("mob/ravager/idle", range(1, 9), 0.55) + many("mob/warden/ambient_", range(1, 6), 0.7, 0.6)),
-    "heart_golem.hurt": ("Body of the Heart hurts", "Тело Сердца ранено",
-                         many("mob/ravager/hurt", range(1, 5), 0.6) + CRACKS),
-    "heart_golem.death": ("Body of the Heart collapses", "Тело Сердца рушится",
-                          many("mob/ravager/death", range(1, 4), 0.5)),
+    "heart_golem.ambient": ("Body of the Heart clicks and breathes", "Тело Сердца щёлкает и дышит",
+                            many("mob/warden/tendril_clicks_", range(1, 7), 0.7) + many("mob/warden/ambient_", range(1, 13), 0.75, 0.8)),
+    "heart_golem.hurt": ("Body of the Heart shrieks", "Тело Сердца взвизгивает", many("mob/warden/hurt_", range(1, 5), 0.8) + CRACKS),
+    "heart_golem.death": ("Body of the Heart dies", "Тело Сердца погибает", many("mob/warden/death_", range(1, 3), 0.7, 1.4)),
     "heart_golem.collapse": ("Ice crumbles", "Осыпается лёд", [ours("rumble"), ours("shatter", 0.7)]),
-    "heart_golem.step": ("Heavy footsteps", "Тяжёлые шаги", many("mob/ravager/step", range(1, 6), 0.6) + CRACKS),
-    "heart_golem.slam": ("Body of the Heart slams", "Тело Сердца бьёт",
-                         many("mob/warden/attack_impact_", range(1, 3), 0.7, 1.2) + many("random/explode", range(1, 5), 0.7, 0.8)),
+    "heart_golem.step": ("Heavy footsteps", "Тяжёлые шаги", many("mob/warden/step_", range(1, 5), 0.8) + CRACKS),
+    "heart_golem.slam": ("Claws rake", "Когти рвут", many("mob/warden/attack_impact_", range(1, 3), 0.9, 1.2) + CRACKS),
     "heart_golem.rise": ("Ice heaves", "Вздымается лёд", [v("mob/warden/emerge", 0.85, 1.4)] + [ours("rumble")]),
-    "heart_golem.roar": ("Body of the Heart roars", "Тело Сердца ревёт", many("mob/ravager/roar", range(1, 5), 0.5, 1.6)),
+    "heart_golem.roar": ("Body of the Heart screams", "Тело Сердца кричит",
+                         many("mob/warden/roar_", range(1, 6), 0.75, 1.8) + many("mob/ghast/scream", range(1, 6), 0.45, 0.8)),
 }
 
 

@@ -75,6 +75,15 @@ m.anim("attack", 0.8, {
     "head": {"rotation": keys([(0, [0, 0, 0]), (0.25, [-6, 0, 0]), (0.45, [8, 0, 0]), (0.8, [0, 0, 0])])},
 }, loop=False)
 
+# death: staggers and falls on its back, the staff flung aside
+m.anim("death", 1.0, {
+    "rig_root": {"rotation": keys([(0, [0, 0, 0]), (0.2, [-8, 0, 4]), (0.65, [86, 0, 6]), (0.8, [80, 0, 6]), (1.0, [84, 0, 6])]),
+                 "position": keys([(0, [0, 0, 0]), (0.65, [0, 2, 3]), (1.0, [0, 2, 3])])},
+    "arm_r": {"rotation": keys([(0, [0, 0, 0]), (0.4, [-70, 0, -30]), (1.0, [-90, 0, -40])])},
+    "arm_l": {"rotation": keys([(0, [0, 0, 0]), (0.4, [-50, 0, 30]), (1.0, [-70, 0, 35])])},
+    "head": {"rotation": keys([(0, [0, 0, 0]), (0.3, [20, 0, 0]), (1.0, [-10, 20, 0])])},
+}, loop=False)
+
 PAL = {
     "fur": "#d9d3c6", "fur_d": "#8f877a", "fur_l": "#f3efe6",
     "coat": "#b9b1a2", "coat_d": "#6f675b", "coat_l": "#d8d1c3",

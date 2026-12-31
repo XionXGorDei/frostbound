@@ -17,6 +17,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** Азотный слизень: a slime of liquid nitrogen around a crystal heart. Splits like a slime; its touch freezes. */
 public class NitrogenSlime extends Slime implements GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.nitrogen_slime.idle");
+    private static final RawAnimation DEATH = BeastAnims.death("nitrogen_slime");
     private static final RawAnimation HOP = RawAnimation.begin().thenLoop("animation.nitrogen_slime.move");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -68,7 +69,7 @@ public class NitrogenSlime extends Slime implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        BeastAnims.custom(this, state -> state.setAndContinue(onGround() ? IDLE : HOP), controllers, "nitrogen_slime", "attack");
+        BeastAnims.custom(this, state -> state.setAndContinue(isDeadOrDying() ? DEATH : onGround() ? IDLE : HOP), controllers, "nitrogen_slime", "attack");
     }
 
     @Override

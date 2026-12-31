@@ -1329,69 +1329,94 @@
     "subtitle": "subtitles.frostescalation.beast.heart_golem.ambient",
     "sounds": [
       {
-        "name": "minecraft:mob/ravager/idle1",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_1",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/idle2",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_2",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/idle3",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_3",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/idle4",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_4",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/idle5",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_5",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/idle6",
-        "pitch": 0.55,
-        "volume": 1.0
-      },
-      {
-        "name": "minecraft:mob/ravager/idle7",
-        "pitch": 0.55,
-        "volume": 1.0
-      },
-      {
-        "name": "minecraft:mob/ravager/idle8",
-        "pitch": 0.55,
+        "name": "minecraft:mob/warden/tendril_clicks_6",
+        "pitch": 0.7,
         "volume": 1.0
       },
       {
         "name": "minecraft:mob/warden/ambient_1",
-        "pitch": 0.7,
-        "volume": 0.6
+        "pitch": 0.75,
+        "volume": 0.8
       },
       {
         "name": "minecraft:mob/warden/ambient_2",
-        "pitch": 0.7,
-        "volume": 0.6
+        "pitch": 0.75,
+        "volume": 0.8
       },
       {
         "name": "minecraft:mob/warden/ambient_3",
-        "pitch": 0.7,
-        "volume": 0.6
+        "pitch": 0.75,
+        "volume": 0.8
       },
       {
         "name": "minecraft:mob/warden/ambient_4",
-        "pitch": 0.7,
-        "volume": 0.6
+        "pitch": 0.75,
+        "volume": 0.8
       },
       {
         "name": "minecraft:mob/warden/ambient_5",
-        "pitch": 0.7,
-        "volume": 0.6
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_6",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_7",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_8",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_9",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_10",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_11",
+        "pitch": 0.75,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/warden/ambient_12",
+        "pitch": 0.75,
+        "volume": 0.8
       }
     ]
   },
@@ -1399,23 +1424,23 @@
     "subtitle": "subtitles.frostescalation.beast.heart_golem.hurt",
     "sounds": [
       {
-        "name": "minecraft:mob/ravager/hurt1",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/hurt_1",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/hurt2",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/hurt_2",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/hurt3",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/hurt_3",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/hurt4",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/hurt_4",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
@@ -1439,19 +1464,14 @@
     "subtitle": "subtitles.frostescalation.beast.heart_golem.death",
     "sounds": [
       {
-        "name": "minecraft:mob/ravager/death1",
-        "pitch": 0.5,
-        "volume": 1.0
+        "name": "minecraft:mob/warden/death_1",
+        "pitch": 0.7,
+        "volume": 1.4
       },
       {
-        "name": "minecraft:mob/ravager/death2",
-        "pitch": 0.5,
-        "volume": 1.0
-      },
-      {
-        "name": "minecraft:mob/ravager/death3",
-        "pitch": 0.5,
-        "volume": 1.0
+        "name": "minecraft:mob/warden/death_2",
+        "pitch": 0.7,
+        "volume": 1.4
       }
     ]
   },
@@ -1474,28 +1494,23 @@
     "subtitle": "subtitles.frostescalation.beast.heart_golem.step",
     "sounds": [
       {
-        "name": "minecraft:mob/ravager/step1",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/step_1",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/step2",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/step_2",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/step3",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/step_3",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
-        "name": "minecraft:mob/ravager/step4",
-        "pitch": 0.6,
-        "volume": 1.0
-      },
-      {
-        "name": "minecraft:mob/ravager/step5",
-        "pitch": 0.6,
+        "name": "minecraft:mob/warden/step_4",
+        "pitch": 0.8,
         "volume": 1.0
       },
       {
@@ -1520,33 +1535,28 @@
     "sounds": [
       {
         "name": "minecraft:mob/warden/attack_impact_1",
-        "pitch": 0.7,
+        "pitch": 0.9,
         "volume": 1.2
       },
       {
         "name": "minecraft:mob/warden/attack_impact_2",
-        "pitch": 0.7,
+        "pitch": 0.9,
         "volume": 1.2
       },
       {
-        "name": "minecraft:random/explode1",
-        "pitch": 0.7,
-        "volume": 0.8
+        "name": "frostescalation:beast/ice_crack_1",
+        "pitch": 1.0,
+        "volume": 1.0
       },
       {
-        "name": "minecraft:random/explode2",
-        "pitch": 0.7,
-        "volume": 0.8
+        "name": "frostescalation:beast/ice_crack_2",
+        "pitch": 1.0,
+        "volume": 1.0
       },
       {
-        "name": "minecraft:random/explode3",
-        "pitch": 0.7,
-        "volume": 0.8
-      },
-      {
-        "name": "minecraft:random/explode4",
-        "pitch": 0.7,
-        "volume": 0.8
+        "name": "frostescalation:beast/ice_crack_3",
+        "pitch": 1.0,
+        "volume": 1.0
       }
     ]
   },
@@ -1569,24 +1579,54 @@
     "subtitle": "subtitles.frostescalation.beast.heart_golem.roar",
     "sounds": [
       {
-        "name": "minecraft:mob/ravager/roar1",
-        "pitch": 0.5,
-        "volume": 1.6
+        "name": "minecraft:mob/warden/roar_1",
+        "pitch": 0.75,
+        "volume": 1.8
       },
       {
-        "name": "minecraft:mob/ravager/roar2",
-        "pitch": 0.5,
-        "volume": 1.6
+        "name": "minecraft:mob/warden/roar_2",
+        "pitch": 0.75,
+        "volume": 1.8
       },
       {
-        "name": "minecraft:mob/ravager/roar3",
-        "pitch": 0.5,
-        "volume": 1.6
+        "name": "minecraft:mob/warden/roar_3",
+        "pitch": 0.75,
+        "volume": 1.8
       },
       {
-        "name": "minecraft:mob/ravager/roar4",
-        "pitch": 0.5,
-        "volume": 1.6
+        "name": "minecraft:mob/warden/roar_4",
+        "pitch": 0.75,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/warden/roar_5",
+        "pitch": 0.75,
+        "volume": 1.8
+      },
+      {
+        "name": "minecraft:mob/ghast/scream1",
+        "pitch": 0.45,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ghast/scream2",
+        "pitch": 0.45,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ghast/scream3",
+        "pitch": 0.45,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ghast/scream4",
+        "pitch": 0.45,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/ghast/scream5",
+        "pitch": 0.45,
+        "volume": 0.8
       }
     ]
   }

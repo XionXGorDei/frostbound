@@ -50,6 +50,16 @@ m.anim("attack", 0.4, {
     "body": {"position": keys([(0, [0, 0, 0]), (0.12, [0, 0.5, -1.5]), (0.4, [0, 0, 0])])},
 }, loop=False)
 
+# death: flips onto its back, legs curling and twitching
+m.anim("death", 1.0, {
+    "rig_root": {"rotation": keys([(0, [0, 0, 0]), (0.3, [0, 0, 90]), (0.55, [0, 0, 180]), (1.0, [0, 0, 180])]),
+                 "position": keys([(0, [0, 0, 0]), (0.3, [0, 5, 0]), (0.55, [0, 6, 0]), (1.0, [0, 6, 0])])},
+    **{f"leg{i}_{s}": {"rotation": keys([(0, [0, 0, 0]), (0.55, [0, 0, (50 if s == "l" else -50)]),
+                                         (0.7, [0, 0, (30 if s == "l" else -30)]), (0.85, [0, 0, (55 if s == "l" else -55)]),
+                                         (1.0, [0, 0, (45 if s == "l" else -45)])])}
+       for i in range(3) for s in ("l", "r")},
+}, loop=False)
+
 PAL = {
     "shell": "#6a5cc0", "shell_d": "#3a2f7a", "shell_l": "#a796ec", "rime": "#efe9ff",
     "ice_l": "#ece4ff", "ice": "#b6a4ff", "ice_d": "#6b57c9", "ice_w": "#ffffff",

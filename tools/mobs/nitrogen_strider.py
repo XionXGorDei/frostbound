@@ -66,6 +66,18 @@ m.anim("attack", 0.6, {
     "eye_stalk_r": {"rotation": keys([(0, [0, 0, 0]), (0.2, [-25, 0, 0]), (0.6, [0, 0, 0])])},
 }, loop=False)
 
+# death: the long legs buckle outwards and the body drops between them
+m.anim("death", 1.0, {
+    "body": {"position": keys([(0, [0, 0, 0]), (0.25, [0, 2, 0]), (0.7, [0, -15, 0]), (0.85, [0, -13, 0]), (1.0, [0, -14, 0])]),
+             "rotation": keys([(0, [0, 0, 0]), (0.7, [8, 0, 12]), (1.0, [6, 0, 10])])},
+    "thigh_l": {"rotation": keys([(0, [0, 0, 0]), (0.7, [0, 0, 70]), (1.0, [0, 0, 66])])},
+    "thigh_r": {"rotation": keys([(0, [0, 0, 0]), (0.7, [0, 0, -70]), (1.0, [0, 0, -66])])},
+    "shin_l": {"rotation": keys([(0, [0, 0, 0]), (0.7, [0, 0, -50]), (1.0, [0, 0, -46])])},
+    "shin_r": {"rotation": keys([(0, [0, 0, 0]), (0.7, [0, 0, 50]), (1.0, [0, 0, 46])])},
+    "eye_stalk_l": {"rotation": keys([(0, [0, 0, 0]), (1.0, [50, 0, 30])])},
+    "eye_stalk_r": {"rotation": keys([(0, [0, 0, 0]), (1.0, [50, 0, -30])])},
+}, loop=False)
+
 PAL = {
     "fur": "#9fb4c8", "fur_d": "#5a6f86", "fur_l": "#dce8f2",
     "belly": "#c7d5e2", "face": "#7f97ae", "face_d": "#4e6379",

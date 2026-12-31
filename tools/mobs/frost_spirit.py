@@ -73,6 +73,16 @@ m.anim("attack", 0.6, {
     "head": {"rotation": keys([(0, [0, 0, 0]), (0.2, [-10, 0, 0]), (0.35, [10, 0, 0]), (0.6, [0, 0, 0])])},
 }, loop=False)
 
+# death: comes apart into the cold, spinning, rising and shrinking away
+m.anim("death", 1.0, {
+    "rig_root": {"rotation": keys([(0, [0, 0, 0]), (1.0, [0, 540, 0])]),
+                 "position": keys([(0, [0, 0, 0]), (1.0, [0, 12, 0])]),
+                 "scale": keys([(0, [1, 1, 1]), (0.3, [1.15, 0.85, 1.15]), (1.0, [0.05, 0.05, 0.05])])},
+    "arm_l": {"rotation": keys([(0, [0, 0, 0]), (0.4, [-60, 0, 70]), (1.0, [-80, 0, 90])])},
+    "arm_r": {"rotation": keys([(0, [0, 0, 0]), (0.4, [-60, 0, -70]), (1.0, [-80, 0, -90])])},
+    "head": {"rotation": keys([(0, [0, 0, 0]), (0.4, [30, 0, 0]), (1.0, [40, 0, 0])])},
+}, loop=False)
+
 PAL = {
     "cloth": "#8fb0dc", "cloth_d": "#45628f", "cloth_l": "#d3e6fa",
     "mask": "#d8eefc", "mask_d": "#7fa6c6", "eye": "#59f0ff", "eye_l": "#e6ffff",

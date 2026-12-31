@@ -3,13 +3,11 @@
 
 Usage, from anywhere: python tools/underfrost_structures.py
 
-Four structures, one template each, placed by frostescalation:underfrost_site (dry, even ground; see
+Three structures, one template each, placed by frostescalation:underfrost_site (dry, even ground; see
 UnderfrostSiteStructure.java):
   ice_fortress    a Nether fortress the cold took: blaze spawners, nether wart beds, fortress loot. Where blaze rods
                   and wart come from now the Nether is shut.
   frozen_bastion  a piglin bastion under ice, ramparts and a three-floor keep; bastion loot, treasure on top.
-  cryo_station    a research station of the old world, half collapsed: dead capsules, a nitrogen tank that leaks
-                  when broken, old machines, salvage.
   dragon_bones    the skeleton of a dragon half sunk into the soul valley.
 Same template conventions as ruins_datagen.py: y=0 is the floor at ground level, air inside is explicit, everything
 outside is structure void. Deterministic: fixed seeds.
@@ -302,89 +300,6 @@ def frozen_bastion():
     return b
 
 
-# ------------------------------------------------------------------ cryo station of the old world
-CONCRETE = "minecraft:light_gray_concrete"
-STATION_SOLID = {CONCRETE, "minecraft:smooth_stone", "minecraft:waxed_weathered_cut_copper"}
-
-
-def cryo_station():
-    b = Build(17, 9, 13, 7303)
-    X, Z = 16, 12
-    b.fill(0, 0, 0, X, 0, Z, "minecraft:smooth_stone")
-    for y in range(1, 6):
-        for x in range(X + 1):
-            for z in range(Z + 1):
-                if x in (0, X) or z in (0, Z):
-                    b.set(x, y, z, "minecraft:waxed_weathered_cut_copper" if y == 1 else CONCRETE)
-                else:
-                    b.set(x, y, z, AIR)
-    b.fill(0, 6, 0, X, 6, Z, "minecraft:smooth_stone_slab[type=bottom]")
-    # windows, half of them broken
-    for x in (3, 4, 8, 12, 13):
-        for z in (0, Z):
-            b.set(x, 3, z, "minecraft:glass_pane" if b.chance(0.5) else AIR)
-    for z in (4, 8):
-        b.set(0, 3, z, "minecraft:glass_pane" if b.chance(0.5) else AIR)
-    # the door: an airlock gap on the south side
-    b.air(7, 1, Z, 9, 3, Z)
-    # three capsules along the north wall: copper corners, glass, a frozen sleeper inside
-    for cx in (3, 7, 11):
-        for dx in (-1, 1):
-            for dz in (1, 3):
-                for y in (1, 2, 3):
-                    b.set(cx + dx, y, dz, "minecraft:waxed_oxidized_cut_copper")
-        for y in (1, 2, 3):
-            b.set(cx, y, 3, "minecraft:glass_pane" if b.chance(0.7) else AIR)
-            b.set(cx - 1, y, 2, "minecraft:glass_pane")
-            b.set(cx + 1, y, 2, "minecraft:glass_pane")
-        b.set(cx, 1, 2, mc("skeleton_skull", rotation=0) if b.chance(0.7) else "minecraft:bone_block[axis=y]")
-        b.set(cx, 2, 2, "minecraft:ice")
-        b.set(cx, 3, 2, "minecraft:ice" if b.chance(0.6) else AIR)
-        b.set(cx, 4, 2, "minecraft:waxed_oxidized_cut_copper_slab[type=bottom]")
-        b.set(cx, 4, 3, "minecraft:lightning_rod[facing=south]")
-    # the nitrogen tank in the south-east corner: copper shell, nitrogen inside, leaks when broken
-    for y in range(1, 5):
-        for x in range(12, 15):
-            for z in range(7, 10):
-                inner = (x, z) == (13, 8)
-                b.set(x, y, z, fe("liquid_nitrogen") if inner else "minecraft:waxed_exposed_copper")
-    b.set(13, 5, 8, "minecraft:waxed_exposed_cut_copper")
-    for x in range(8, 12):
-        b.set(x, 4, 8, "minecraft:lightning_rod[facing=east]")
-    # machines along the west wall, pipes and chains
-    for z in (5, 6, 7, 8):
-        b.set(1, 1, z, fe("dead_machine", facing="east") if z % 2 else fe("broken_plating"))
-        b.set(1, 2, z, "minecraft:lightning_rod[facing=up]" if z % 2 else AIR)
-    b.set(1, 1, 9, mc("powder_snow_cauldron", level=3))
-    b.set(1, 1, 10, "minecraft:cauldron")
-    b.set(4, 5, 6, "minecraft:chain[axis=y]")
-    b.set(4, 4, 6, "minecraft:redstone_lamp[lit=false]")
-    b.set(10, 5, 6, "minecraft:chain[axis=y]")
-    b.set(10, 4, 6, "minecraft:redstone_lamp[lit=false]")
-    # the station's stores
-    barrel(b, 15, 1, 1, F("underfrost/cryo_station"), "west")
-    barrel(b, 15, 1, 11, F("underfrost/cryo_station"), "west")
-    chest(b, 6, 1, 11, "north", F("underfrost/cryo_station_lab"))
-    b.set(5, 1, 11, fe("pipe_debris"))
-    b.set(15, 1, 5, fe("dead_machine", facing="west"))
-    # the roof gave way over the east end: rubble and snow came in
-    for x in range(9, X):
-        for z in range(1, Z):
-            if math.hypot(x - 12.5, (z - 6) * 1.4) < 4.2 + b.rng.uniform(-0.8, 0.8):
-                b.set(x, 6, z, AIR)
-                if b.get(x, 1, z) == AIR and b.chance(0.5):
-                    b.set(x, 1, z, mc("snow", layers=b.rng.choice([1, 2, 3])))
-    for x in range(X + 1):
-        for z in range(Z + 1):
-            if (x in (0, X) or z in (0, Z)) and x > 9 and b.chance(0.35):
-                b.set(x, 5, z, AIR)
-    icicles(b, 6, 1, 1, 8, Z - 1, 6)
-    frost(b, STATION_SOLID, ice=0.06, blue=0.0)
-    snow_on_top(b, 0.6)
-    autoconnect(b)
-    return b
-
-
 # ------------------------------------------------------------------ dragon bones
 def bone(axis):
     return f"minecraft:bone_block[axis={axis}]"
@@ -472,8 +387,6 @@ STRUCTURES = {
                      [("minecraft:blaze", 10, 1, 2), (F("frost_skeleton"), 25, 1, 2), ("minecraft:stray", 8, 1, 2)]),
     "frozen_bastion": (frozen_bastion, ["frozen_soul_valley", "crystal_forest", "dragon_peaks"], 11, 9, 1, 50, 170, "buildings", 2,
                        "beard_thin", [(F("frost_skeleton"), 30, 1, 3), ("minecraft:stray", 10, 1, 2)]),
-    "cryo_station": (cryo_station, ["nitrogen_wastes", "crystal_forest", "frozen_soul_valley"], 8, 5, 1, 50, 140, "buildings", 4,
-                     "beard_thin", None),
     "dragon_bones": (dragon_bones, ["frozen_soul_valley"], 12, 6, 2, 50, 130, "dragon_bones", 1, "none", None),
 }
 # One grid for the buildings: a cell holds one of them (if the weighted pick does not fit there, the game tries the others),
@@ -511,28 +424,6 @@ def worldgen():
              {"structures": members[set_name], "placement": placement})
 
 
-def loot():
-    L = os.path.join(DATA, "loot_table", "underfrost")
-    dump(os.path.join(L, "cryo_station.json"), {"type": "minecraft:chest", "random_sequence": F("underfrost/cryo_station"), "pools": [
-        chance_pool(0.9, item(F("scrap_metal"), count=(3, 8))),
-        chance_pool(0.6, item(F("copper_wire"), count=(1, 3)), item(F("rusty_gear"), count=(1, 2))),
-        chance_pool(0.5, item("copper_ingot", count=(2, 6)), item("iron_ingot", count=(1, 4))),
-        chance_pool(0.45, item("redstone", count=(3, 9)), item("quartz", count=(2, 6))),
-        chance_pool(0.3, item("glass_bottle", count=(1, 3)), item("glowstone_dust", count=(2, 5))),
-        chance_pool(0.25, item(F("insulated_bucket"))),
-        chance_pool(0.12, item(F("frost_shard"), count=(1, 2))),
-    ]})
-    dump(os.path.join(L, "cryo_station_lab.json"), {"type": "minecraft:chest", "random_sequence": F("underfrost/cryo_station_lab"), "pools": [
-        chance_pool(1.0, item("paper", 3, (2, 6)), item("book", 2, (1, 2)), item("ink_sac", 1, (1, 3))),
-        chance_pool(0.6, item("book", functions=ENCHANT_BOOK)),
-        chance_pool(0.5, item("ender_pearl", count=(1, 2)), item("experience_bottle", count=(2, 5))),
-        chance_pool(0.4, item("diamond", count=(1, 2)), item("gold_ingot", count=(2, 4))),
-        chance_pool(0.35, item(F("liquid_nitrogen_bucket"))),
-        chance_pool(0.3, item(F("frost_shard"), count=(1, 3))),
-        chance_pool(0.15, item("netherite_scrap")),
-    ]})
-
-
 # ------------------------------------------------------------------ other mods' bosses in the Underfrost
 def other_mods():
     """Cataclysm's Nether arenas and Mowzie's Frostmaw, moved into the Underfrost.
@@ -562,7 +453,6 @@ def main():
         "minecraft:block_column", "minecraft:random_patch", "minecraft:ice_spike", "minecraft:forest_rock",
         "minecraft:spring_feature", "minecraft:geode", "minecraft:disk"]})
     worldgen()
-    loot()
     other_mods()
 
 

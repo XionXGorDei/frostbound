@@ -83,6 +83,16 @@ m.anim("attack", 0.8, {
     "eye": {"rotation": keys([(0, [0, 0, 0]), (0.1, [0, 0, 0]), (0.8, [0, 0, 0])])},
 }, loop=False)
 
+# death: the machine gives out: arms drop, it topples forward and the lens goes dark
+m.anim("death", 1.0, {
+    "rig_root": {"rotation": keys([(0, [0, 0, 0]), (0.25, [6, 0, 0]), (0.7, [-86, 0, 0]), (0.82, [-80, 0, 0]), (1.0, [-84, 0, 0])]),
+                 "position": keys([(0, [0, 0, 0]), (0.7, [0, 2, -2]), (1.0, [0, 2, -2])])},
+    "arm_l": {"rotation": keys([(0, [0, 0, 0]), (0.3, [20, 0, 10]), (1.0, [60, 0, 20])])},
+    "arm_r": {"rotation": keys([(0, [0, 0, 0]), (0.3, [20, 0, -10]), (1.0, [60, 0, -20])])},
+    "head": {"rotation": keys([(0, [0, 0, 0]), (0.3, [-20, 0, 0]), (1.0, [-30, 15, 0])])},
+    "eye": {"scale": keys([(0, [1, 1, 1]), (0.6, [1, 1, 1]), (1.0, [0.3, 0.3, 0.3])])},
+}, loop=False)
+
 PAL = {
     "metal": "#b87333", "metal_d": "#7a4521", "metal_l": "#e0a070", "patina": "#4f9a80",
     "iron": "#5c636c", "iron_d": "#363b42", "iron_l": "#8a929b",

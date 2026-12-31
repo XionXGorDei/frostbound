@@ -19,6 +19,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** Морозный дух: a hooded soul light of the frozen soul valley. Flies through walls like a vex; its claws freeze. */
 public class FrostSpirit extends Vex implements GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.frost_spirit.idle");
+    private static final RawAnimation DEATH = BeastAnims.death("frost_spirit");
     private static final RawAnimation DIVE = RawAnimation.begin().thenLoop("animation.frost_spirit.move");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
@@ -67,7 +68,7 @@ public class FrostSpirit extends Vex implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        BeastAnims.custom(this, state -> state.setAndContinue(isCharging() ? DIVE : IDLE), controllers, "frost_spirit", "attack");
+        BeastAnims.custom(this, state -> state.setAndContinue(isDeadOrDying() ? DEATH : isCharging() ? DIVE : IDLE), controllers, "frost_spirit", "attack");
     }
 
     @Override

@@ -39,6 +39,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class ChainedBlaze extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Boolean> FREED = SynchedEntityData.defineId(ChainedBlaze.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.chained_blaze.idle");
+    private static final RawAnimation DEATH = BeastAnims.death("chained_blaze");
     private static final RawAnimation RAGE = RawAnimation.begin().thenLoop("animation.chained_blaze.move");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int freedTicks;
@@ -148,7 +149,7 @@ public class ChainedBlaze extends Monster implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        BeastAnims.custom(this, state -> state.setAndContinue(isFreed() ? RAGE : IDLE), controllers, "chained_blaze", "attack", "break_free");
+        BeastAnims.custom(this, state -> state.setAndContinue(isDeadOrDying() ? DEATH : isFreed() ? RAGE : IDLE), controllers, "chained_blaze", "attack", "break_free");
     }
 
     @Override

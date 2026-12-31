@@ -7,10 +7,6 @@
     {
       "structure": "frostescalation:underfrost/frozen_bastion",
       "weight": 2
-    },
-    {
-      "structure": "frostescalation:underfrost/cryo_station",
-      "weight": 4
     }
   ],
   "placement": {

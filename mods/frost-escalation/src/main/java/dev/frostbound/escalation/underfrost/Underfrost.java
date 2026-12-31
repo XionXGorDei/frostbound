@@ -1,6 +1,7 @@
 package dev.frostbound.escalation.underfrost;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.underfrost.beast.BeastAnims;
 import dev.frostbound.escalation.underfrost.beast.BeastSounds;
 import dev.frostbound.escalation.underfrost.beast.Beasts;
 import net.minecraft.core.registries.Registries;
@@ -50,6 +51,7 @@ public final class Underfrost {
         modBus.addListener(UnderfrostEntities::spawnPlacements);
         modBus.addListener(Underfrost::setup);
         NeoForge.EVENT_BUS.register(UnderfrostEvents.class);
+        NeoForge.EVENT_BUS.addListener(BeastAnims::onDamage);
         NeoForge.EVENT_BUS.addListener(UnderfrostCommands::register);
     }
 

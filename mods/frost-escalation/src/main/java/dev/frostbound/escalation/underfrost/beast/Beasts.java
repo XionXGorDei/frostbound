@@ -50,7 +50,7 @@ public final class Beasts {
                     .sized(1.8f, 1.8f).eyeHeight(1.0f).clientTrackingRange(16).build("winter_heart"));
     public static final DeferredHolder<EntityType<?>, EntityType<HeartGolem>> HEART_GOLEM = TYPES.register("heart_golem",
             () -> EntityType.Builder.of(HeartGolem::new, MobCategory.MONSTER).immuneTo(Blocks.POWDER_SNOW)
-                    .sized(3.0f, 4.5f).eyeHeight(3.4f).clientTrackingRange(16).build("heart_golem"));
+                    .sized(2.4f, 4.8f).eyeHeight(4.5f).clientTrackingRange(16).build("heart_golem"));
 
     private Beasts() {}
 

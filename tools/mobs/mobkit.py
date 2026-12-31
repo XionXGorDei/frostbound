@@ -63,6 +63,21 @@ class Bone:
         return c
 
 
+def bar(bone, name, p0, p1, w, d=None, mat="bone", extend=0.0):
+    """A long cube from point p0 to point p1 (a bone, a rib, an antler beam, a claw), w wide and d deep, turned so that
+    its length runs along the line; extend lengthens it at both ends so joints overlap."""
+    d = w if d is None else d
+    dx, dy, dz = (p1[i] - p0[i] for i in range(3))
+    length = math.sqrt(dx * dx + dy * dy + dz * dz)
+    rx = math.degrees(math.acos(max(-1.0, min(1.0, dy / length))))
+    ry = math.degrees(math.atan2(dx, dz)) if abs(dx) + abs(dz) > 1e-6 else 0.0
+    cx, cy, cz = ((p0[i] + p1[i]) / 2 for i in range(3))
+    half = length / 2 + extend
+    return bone.cube(name, [round(cx - w / 2, 3), round(cy - half, 3), round(cz - d / 2, 3)],
+                     [round(cx + w / 2, 3), round(cy + half, 3), round(cz + d / 2, 3)], mat,
+                     rot=[round(rx, 2), round(ry, 2), 0], piv=[round(cx, 3), round(cy, 3), round(cz, 3)])
+
+
 class Model:
     def __init__(self, name, tw=128, th=128, bounds=(4, 3)):
         self.name, self.tw, self.th, self.bounds = name, tw, th, bounds
@@ -659,7 +674,15 @@ def _anim_file(model):
     return {"format_version": "1.8.0", "animations": out}
 
 
+# a blow from the front: the whole creature recoils and squashes for a moment (beasts may define their own "hurt")
+DEFAULT_HURT = {"rig_root": {
+    "rotation": {"0": [0, 0, 0], "0.07": [9, 0, 0], "0.2": [-3, 0, 0], "0.35": [0, 0, 0]},
+    "scale": {"0": [1, 1, 1], "0.07": [1.06, 0.93, 1.06], "0.35": [1, 1, 1]}}}
+
+
 def write(model, painter, materials):
+    if f"animation.{model.name}.hurt" not in model.animations:
+        model.anim("hurt", 0.35, DEFAULT_HURT, loop=False)
     left = fix_overlaps(model)
     if left is None:
         print(f"{model.name}: overlap check skipped (no Node or checker at {CHECKER})")

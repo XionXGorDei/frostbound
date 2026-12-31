@@ -381,12 +381,12 @@
   "subtitles.frostescalation.beast.winter_heart.hurt": "Сердце Зимы трескается",
   "subtitles.frostescalation.beast.winter_heart.death": "Сердце Зимы раскалывается",
   "subtitles.frostescalation.beast.winter_heart.shoot": "Сердце Зимы звенит",
-  "subtitles.frostescalation.beast.heart_golem.ambient": "Тело Сердца рычит",
-  "subtitles.frostescalation.beast.heart_golem.hurt": "Тело Сердца ранено",
-  "subtitles.frostescalation.beast.heart_golem.death": "Тело Сердца рушится",
+  "subtitles.frostescalation.beast.heart_golem.ambient": "Тело Сердца щёлкает и дышит",
+  "subtitles.frostescalation.beast.heart_golem.hurt": "Тело Сердца взвизгивает",
+  "subtitles.frostescalation.beast.heart_golem.death": "Тело Сердца погибает",
   "subtitles.frostescalation.beast.heart_golem.collapse": "Осыпается лёд",
   "subtitles.frostescalation.beast.heart_golem.step": "Тяжёлые шаги",
-  "subtitles.frostescalation.beast.heart_golem.slam": "Тело Сердца бьёт",
+  "subtitles.frostescalation.beast.heart_golem.slam": "Когти рвут",
   "subtitles.frostescalation.beast.heart_golem.rise": "Вздымается лёд",
-  "subtitles.frostescalation.beast.heart_golem.roar": "Тело Сердца ревёт"
+  "subtitles.frostescalation.beast.heart_golem.roar": "Тело Сердца кричит"
 }

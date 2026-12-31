@@ -381,12 +381,12 @@
   "subtitles.frostescalation.beast.winter_heart.hurt": "Heart of Winter cracks",
   "subtitles.frostescalation.beast.winter_heart.death": "Heart of Winter shatters",
   "subtitles.frostescalation.beast.winter_heart.shoot": "Heart of Winter resonates",
-  "subtitles.frostescalation.beast.heart_golem.ambient": "Body of the Heart growls",
-  "subtitles.frostescalation.beast.heart_golem.hurt": "Body of the Heart hurts",
-  "subtitles.frostescalation.beast.heart_golem.death": "Body of the Heart collapses",
+  "subtitles.frostescalation.beast.heart_golem.ambient": "Body of the Heart clicks and breathes",
+  "subtitles.frostescalation.beast.heart_golem.hurt": "Body of the Heart shrieks",
+  "subtitles.frostescalation.beast.heart_golem.death": "Body of the Heart dies",
   "subtitles.frostescalation.beast.heart_golem.collapse": "Ice crumbles",
   "subtitles.frostescalation.beast.heart_golem.step": "Heavy footsteps",
-  "subtitles.frostescalation.beast.heart_golem.slam": "Body of the Heart slams",
+  "subtitles.frostescalation.beast.heart_golem.slam": "Claws rake",
   "subtitles.frostescalation.beast.heart_golem.rise": "Ice heaves",
-  "subtitles.frostescalation.beast.heart_golem.roar": "Body of the Heart roars"
+  "subtitles.frostescalation.beast.heart_golem.roar": "Body of the Heart screams"
 }
