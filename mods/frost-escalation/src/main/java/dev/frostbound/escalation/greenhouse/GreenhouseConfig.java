@@ -14,7 +14,7 @@ public final class GreenhouseConfig {
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> VOLUME;
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> REACH;
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> SPEED;
-    public static final ModConfigSpec.DoubleValue GROW_FROM, BEST_FROM, BEST_TO, HOT, FROST;
+    public static final ModConfigSpec.DoubleValue GROW_FROM, BEST_FROM, BEST_TO, HOT, FROST, HEARTH_AIR;
     public static final ModConfigSpec.DoubleValue HUMID_BASE, HUMID_WATER, WATER_PER_AIR, HEAT_DRY, HUMIDIFIER, HUMIDIFIER_AIR, SPRINKLER_HUMID;
     public static final ModConfigSpec.DoubleValue DRY_FROM, WET_FROM;
     public static final ModConfigSpec.IntValue SPRINKLER_RADIUS, SPRINKLER_DEPTH, SPRINKLER_TANK, HUMIDIFIER_TANK, HUMIDIFIER_USE;
@@ -38,6 +38,8 @@ public final class GreenhouseConfig {
         BEST_TO = b.comment("... to this temperature").defineInRange("bestTo", 26.0, -50.0, 60.0);
         HOT = b.comment("At this temperature and above growth drops to a third").defineInRange("hot", 34.0, -50.0, 80.0);
         FROST = b.comment("Below this the crops freeze and lose growth").defineInRange("frost", -5.0, -60.0, 20.0);
+        HEARTH_AIR = b.comment("Air of a greenhouse that only a Cold Sweat hearth or boiler on hot fuel reaches (no furnace room)")
+                .defineInRange("hearthAir", 15.0, -50.0, 60.0);
         HUMID_BASE = b.comment("Humidity (%) of a room with no water: winter air is dry").defineInRange("baseHumidity", 30.0, 0.0, 100.0);
         HUMID_WATER = b.comment("Humidity added by enough open water in the room").defineInRange("waterHumidity", 45.0, 0.0, 100.0);
         WATER_PER_AIR = b.comment("Blocks of air one block of open water keeps humid").defineInRange("airPerWater", 40.0, 1.0, 10000.0);

@@ -1,5 +1,6 @@
 package dev.frostbound.escalation.furnace.compat;
 
+import java.util.List;
 import java.util.OptionalDouble;
 import java.util.function.Function;
 
@@ -13,6 +14,8 @@ import com.momosoftworks.coldsweat.api.util.placement.Matcher;
 import com.momosoftworks.coldsweat.api.util.placement.Mode;
 import com.momosoftworks.coldsweat.api.util.placement.Order;
 import com.momosoftworks.coldsweat.api.util.placement.Placement;
+import com.momosoftworks.coldsweat.common.blockentity.HearthBlockEntity;
+import com.momosoftworks.coldsweat.common.event.HearthSaveDataHandler;
 import com.momosoftworks.coldsweat.util.entity.DummyPlayer;
 import com.momosoftworks.coldsweat.util.world.WorldHelper;
 
@@ -21,9 +24,13 @@ import dev.frostbound.escalation.furnace.FurnaceConfig;
 import dev.frostbound.escalation.furnace.FurnaceRooms;
 import dev.frostbound.escalation.furnace.FurnaceWeather;
 import dev.frostbound.escalation.furnace.OutsideTemperature;
+import dev.frostbound.escalation.greenhouse.HearthWarmth;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -47,6 +54,42 @@ public final class ColdSweatCompat {
         NeoForge.EVENT_BUS.addListener(ColdSweatCompat::addDefaults);
         // the outside air of a room: Cold Sweat's own world temperature at a spot of open sky
         OutsideTemperature.use((level, pos) -> WorldHelper.getRoughTemperatureAt(level, pos) * C_PER_UNIT);
+        // a greenhouse warmed by a hearth or boiler on hot fuel, before there is a settlement furnace
+        HearthWarmth.use(ColdSweatCompat::hearthReaches, ColdSweatCompat::hearthsNear);
+    }
+
+    private static String hearthsNear(Level level, List<BlockPos> cells) {
+        ResourceLocation dimension = level.dimension().location();
+        StringBuilder out = new StringBuilder();
+        int known = 0;
+        for (var entry : HearthSaveDataHandler.HEARTH_POSITIONS) {
+            if (!entry.getSecond().equals(dimension)) continue;
+            known++;
+            BlockPos at = entry.getFirst();
+            if (at.distSqr(cells.get(0)) > 96 * 96 || !(level.getBlockEntity(at) instanceof HearthBlockEntity hearth)) continue;
+            out.append(String.format(java.util.Locale.ROOT, " [%s smokestack %b, hot fuel %d, burning %b, reaches %b]", at.toShortString(),
+                    hearth.hasSmokestack(), hearth.getHotFuel(), hearth.isUsingHotFuel(), hearth.areaContainsPos(cells)));
+        }
+        return known + " known in this world" + (out.length() == 0 ? ", none within 96 blocks" : out.toString());
+    }
+
+    private static boolean hearthReaches(Level level, List<BlockPos> cells) {
+        ResourceLocation dimension = level.dimension().location();
+        BlockPos near = cells.get(0);
+        for (var entry : HearthSaveDataHandler.HEARTH_POSITIONS) {
+            BlockPos at = entry.getFirst();
+            if (!entry.getSecond().equals(dimension) || at.distSqr(near) > 96 * 96 || !level.isLoaded(at)) continue;
+            // an automatic hearth burns only while someone cold stands in it, so count one that is built (smokestack)
+            // and has hot fuel; while it warms nobody else it burns that fuel at its own rate for the greenhouse
+            if (level.getBlockEntity(at) instanceof HearthBlockEntity hearth && hearth.supportsHeating() && hearth.hasSmokestack()
+                    && hearth.getHotFuel() > 0 && hearth.areaContainsPos(cells)) {
+                if (!hearth.isUsingHotFuel() && level.random.nextInt(Math.max(1, hearth.getFuelDrainInterval())) < 20) {
+                    hearth.drainHotFuel(1, true);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void registerModifiers(TempModifierRegisterEvent event) {

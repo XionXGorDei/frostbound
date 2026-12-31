@@ -210,15 +210,24 @@ public class ClimateControllerBlockEntity extends BlockEntity implements MenuPro
         setChanged();
     }
 
-    /** The air of the heated room the controller (or its crops) stands in, else the outside air. */
+    /** The air of the heated room the controller (or its crops) stands in; else a Cold Sweat hearth's warmth; else
+     *  the outside air. */
     private double airTemperature(ServerLevel level) {
-        OptionalDouble c = FurnaceRooms.celsiusAt(level, front());
-        if (c.isPresent()) return c.getAsDouble();
-        for (int i = 0; i < crops.size() && i < 8; i++) {
-            c = FurnaceRooms.celsiusAt(level, crops.get(i));
+        List<BlockPos> cells = airCells();
+        for (BlockPos p : cells) {
+            OptionalDouble c = FurnaceRooms.celsiusAt(level, p);
             if (c.isPresent()) return c.getAsDouble();
         }
+        if (HearthWarmth.reaches(level, cells)) return Math.max(outC, GreenhouseConfig.HEARTH_AIR.get());
         return outC;
+    }
+
+    /** Where the air is read: the cell in front of the controller and the first crops. */
+    private List<BlockPos> airCells() {
+        List<BlockPos> cells = new ArrayList<>(9);
+        cells.add(front());
+        for (int i = 0; i < crops.size() && i < 8; i++) cells.add(crops.get(i));
+        return cells;
     }
 
     public static double temperatureFactor(double t) {
@@ -358,7 +367,8 @@ public class ClimateControllerBlockEntity extends BlockEntity implements MenuPro
         return String.format(java.util.Locale.ROOT, "tier %d | room %d air, closure %.0f%% | air %s C, out %.1f C | light %.0f%% | humidity %.0f%% "
                         + "(water %d, humidifiers %d, sprinklers %d) | growth %.0f%% | crops %d, beds %d", tier, room.volume(), closure * 100,
                 Double.isNaN(air) ? "-" : String.format(java.util.Locale.ROOT, "%.1f", air), outC, light * 100,
-                Double.isNaN(humidity) ? 0 : humidity, water, humidifiers.size(), sprinklers.size(), growth * 100, crops.size(), beds.size());
+                Double.isNaN(humidity) ? 0 : humidity, water, humidifiers.size(), sprinklers.size(), growth * 100, crops.size(), beds.size())
+                + (level == null ? "" : " | hearths: " + HearthWarmth.describe(level, airCells()));
     }
 
     @Override

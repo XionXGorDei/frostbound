@@ -66,6 +66,10 @@
 	# Default: 85.0
 	# Range: 0.0 ~ 100.0
 	wetFrom = 85.0
+	#Air of a greenhouse that only a Cold Sweat hearth or boiler on hot fuel reaches (no furnace room)
+	# Default: 15.0
+	# Range: -50.0 ~ 60.0
+	hearthAir = 15.0
 
 [devices]
 	#Sprinkler: waters farmland this many blocks around (5 = an 11x11 square)
