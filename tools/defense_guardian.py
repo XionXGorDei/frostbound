@@ -4,7 +4,12 @@
 Usage: python tools/defense_guardian.py [out_dir]
 Writes assets/frostescalation/geo/entity/guardian.geo.json, animations/entity/guardian.animation.json and
 textures/entity/guardian.png (+ guardian_glowmask.png) under out_dir (default build/defense_assets). defense_preview.py
-draws it (poses and a walk cycle) with model_render.py: concept pictures, not the game.
+draws it with model_render.py for the scenes of the board.
+
+The finished guardian lives in tools/blockbench/guardian/: this geometry and texture were imported into Blockbench
+(GeckoLib Animated Model), the animations were made in Blockbench's animator and everything was exported by the
+GeckoLib plugin (frost_guardian.bbmodel is the source to edit from now on). The animations below are the first
+draft the board's pictures use.
 
 Conventions are those of tools/mobs/mobkit.py (Underfrost branch): model pixels (16 = 1 block), Blockbench
 coordinates, the creature faces -Z (north), ground at y = 0, rotations in degrees as Blockbench shows them (right
@@ -12,11 +17,14 @@ handed, like three.js: +x tips the top of an upright part back to +z and swings 
 mirrors x and negates x/y rotations the way Blockbench's Bedrock codec does. UV is per face on whole pixels (box UV
 layout), painted face by face.
 
-The design: a steam automaton the size of an iron golem and a half. A copper boiler chest with a fire door that
-glows (its own heater: it dims in the cold), a small helmeted head sunk between heavy frost-steel pauldrons with a
-lit visor slit, two exhaust stacks on the back, a long right arm ending in a riveted hammer fist (fighting), a
-left arm with a three-fingered claw and a rivet gun (mending walls), hydraulic rods at elbows and knees, heavy
-toed feet. Materials: blued frost steel armour with rime on top edges, copper, brass trim, dark iron joints.
+The design (version 2, assembled and checked in Blockbench): a hunched steam automaton, about two and a half blocks
+tall. The chest leans forward over a small helmeted head with a jutting brow, a lit visor slit and a grille jaw;
+layered frost-steel pauldrons droop off the shoulders; a copper boiler fills the chest behind a glowing fire door
+(its own heater: it dims in the cold) with a gauge either side; a copper tank with two raked stacks and pipes to the
+shoulders sits on the back. Arms hang to the knees: a drum hammer on the right (fighting), a three-fingered claw
+and a rivet gun with a coil on the left (mending walls); hydraulic rods at elbows and knees; bent legs on heavy
+three-toed feet. Materials: blued frost steel with rime on top edges, copper with a little patina, brass trim,
+dark iron joints.
 """
 import json
 import math
@@ -159,82 +167,199 @@ def bar(bone, name, p0, p1, w, d=None, mat="joint"):
 
 
 # ------------------------------------------------------------------ the guardian
+def prism(bone, name, axis, center, r, a0, a1, mat):
+    """An eight-sided prism along `axis` (a drum, a ball joint, a band): two crossed cubes and two turned 45 degrees
+    about the axis; `center` are the two other coordinates in x, y, z order."""
+    hs = r * math.tan(math.radians(22.5))
+    a = "xyz".index(axis)
+    o = [i for i in range(3) if i != a]
+    piv = [0.0, 0.0, 0.0]
+    piv[a], piv[o[0]], piv[o[1]] = (a0 + a1) / 2, center[0], center[1]
+    rot = [0.0, 0.0, 0.0]
+    for k, (w1, w2, ang) in enumerate(((r, hs, 0), (hs, r, 0), (hs, r, 45), (hs, r, -45))):
+        f, t = [0.0] * 3, [0.0] * 3
+        # the four cubes end a hair apart, so their end faces never share a plane (z-fighting)
+        f[a], t[a] = a0 + 0.05 * k, a1 - 0.05 * k
+        f[o[0]], t[o[0]] = center[0] - w1, center[0] + w1
+        f[o[1]], t[o[1]] = center[1] - w2, center[1] + w2
+        rr = None
+        if ang:
+            rr = [0.0, 0.0, 0.0]
+            rr[a] = ang
+        bone.cube(f"{name}_{k}", [round(v, 3) for v in f], [round(v, 3) for v in t], mat, rot=rr,
+                  piv=[round(v, 3) for v in piv] if rr else None)
+
+
 def build():
-    m = Model("guardian", 256, 128)
+    """Version 2: a hunched steam automaton. Chest leans forward over a small helmeted head, layered pauldrons droop
+    off the shoulders, a copper boiler fills the chest behind a fire door, a tank with two stacks sits on the back,
+    arms hang to the knees (hammer on the right, claw and rivet gun on the left), legs stand bent with toed feet."""
+    m = Model("guardian", 256, 256)
     root = m.bone("root", None, [0, 0, 0])
-    body = m.bone("body", "root", [0, 20, 0])
-    # pelvis and waist gear
-    body.cube("pelvis", [-6, 18, -3.5], [6, 22, 3.5], "iron")
-    body.cube("waist_ring", [-5, 21.5, -4], [5, 23, 4], "brass")
-    chest = m.bone("chest", "body", [0, 23, 0], rot=[-8, 0, 0])
-    # the boiler: an eight-sided copper drum (a box and a turned box), brass bands, the fire door in front
-    chest.cube("boiler", [-6.5, 23, -5.5], [6.5, 35, 5.5], "copper")
-    chest.cube("boiler_diag", [-5.5, 23.2, -5.5], [5.5, 34.8, 5.5], "copper", rot=[0, 45, 0], piv=[0, 29, 0])
-    chest.cube("band_low", [-7, 25, -6], [7, 26.5, 6], "brass")
-    chest.cube("band_high", [-7, 32, -6], [7, 33.5, 6], "brass")
-    chest.cube("door_frame", [-3.5, 26.5, -6.6], [3.5, 31.5, -5.4], "iron")
-    chest.cube("fire_door", [-2.5, 27.2, -7.0], [2.5, 30.8, -6.2], "glow")
-    chest.cube("gauge_l", [3.5, 30, -6.4], [5.5, 32, -5.6], "gauge")
-    chest.cube("gauge_r", [-5.5, 30, -6.4], [-3.5, 32, -5.6], "gauge")
-    # armour: breast plate over the top, collar, back plate with the stacks
-    chest.cube("breastplate", [-7.5, 33, -6.5], [7.5, 37, 5.5], "plate")
-    chest.cube("collar", [-4.5, 36.5, -4], [4.5, 38, 3.5], "iron")
-    chest.cube("backplate", [-6, 24, 4.5], [6, 35, 7], "plate")
-    for sx in (-3.5, 3.5):
-        chest.cube(f"stack_{'l' if sx > 0 else 'r'}", [sx - 1.5, 33, 6], [sx + 1.5, 43, 9], "iron",
-                   rot=[-12, 0, 0], piv=[sx, 33, 7.5])
-        chest.cube(f"stack_cap_{'l' if sx > 0 else 'r'}", [sx - 2, 42, 5.8], [sx + 2, 43.5, 9.6], "brass",
-                   rot=[-12, 0, 0], piv=[sx, 33, 7.5])
-    chest.cube("pipe_back", [-5, 26, 7], [5, 27.5, 8.5], "copper")
-    # head sunk between the pauldrons
-    head = m.bone("head", "chest", [0, 37, -1])
-    head.cube("helm", [-3.5, 37, -5], [3.5, 43, 2], "plate")
-    head.cube("visor", [-3.2, 39, -5.6], [3.2, 40.5, -4.8], "eyes")
-    head.cube("jaw", [-3, 36.5, -5.4], [3, 39, -3], "iron")
-    head.cube("crest", [-0.75, 42.5, -5.5], [0.75, 45, 2.5], "brass")
-    head.cube("brow", [-4, 40.5, -6], [4, 41.5, -4.5], "plate")
-    # right arm (the creature's right is +x in Blockbench, it faces -z): the hammer fist
-    arm_r = m.bone("arm_r", "chest", [9, 34, 0], rot=[0, 0, 6])
-    arm_r.cube("pauldron_r", [6.5, 32.5, -5], [13.5, 37.5, 5], "plate")
-    arm_r.cube("pauldron_rim_r", [6.3, 32, -5.3], [13.7, 33, 5.3], "brass")
-    arm_r.cube("upper_r", [8, 24, -2.5], [12, 33, 2.5], "iron")
-    arm_r.cube("elbow_r", [7.5, 22.5, -3], [12.5, 25, 3], "brass")
-    fore_r = m.bone("fore_r", "arm_r", [10, 23.5, 0], rot=[18, 0, 0])
-    fore_r.cube("fore_r", [8, 14, -3], [12, 23, 3], "plate")
-    bar(fore_r, "piston_r", [12.6, 22.5, 1.5], [12.6, 15, 1.5], 1.2, mat="steel")
-    fore_r.cube("hammer_r", [6.5, 7, -4.5], [13.5, 14.5, 4.5], "plate")
-    fore_r.cube("hammer_face_r", [6, 6.5, -5], [14, 8, 5], "iron")
-    fore_r.cube("hammer_band_r", [6.2, 11, -4.7], [13.8, 12.5, 4.7], "brass")
-    # left arm: claw and rivet gun
-    arm_l = m.bone("arm_l", "chest", [-9, 34, 0], rot=[0, 0, -6])
-    arm_l.cube("pauldron_l", [-13.5, 32.5, -5], [-6.5, 37.5, 5], "plate")
-    arm_l.cube("pauldron_rim_l", [-13.7, 32, -5.3], [-6.3, 33, 5.3], "brass")
-    arm_l.cube("upper_l", [-12, 24, -2.5], [-8, 33, 2.5], "iron")
-    arm_l.cube("elbow_l", [-12.5, 22.5, -3], [-7.5, 25, 3], "brass")
-    fore_l = m.bone("fore_l", "arm_l", [-10, 23.5, 0], rot=[30, 0, 0])
-    fore_l.cube("fore_l", [-12, 15, -2.5], [-8, 23, 2.5], "plate")
-    bar(fore_l, "piston_l", [-12.6, 22.5, 1.5], [-12.6, 16, 1.5], 1.2, mat="steel")
-    fore_l.cube("gun_l", [-14.5, 16, -4], [-12, 19, 3], "iron")
-    fore_l.cube("gun_muzzle_l", [-14, 16.7, -5.5], [-12.5, 18.3, -4], "brass")
-    fore_l.cube("palm_l", [-12.5, 12.5, -2.5], [-7.5, 15, 2.5], "iron")
-    for k, (fx, fz, ang) in enumerate(((-11.5, -2, -20), (-8.5, -2, -20), (-10, 2, 20))):
-        finger = m.bone(f"finger_l{k}", "fore_l", [fx, 13, fz], rot=[ang, 0, 0])
-        finger.cube(f"finger_l{k}", [fx - 0.75, 8, fz - 0.75], [fx + 0.75, 13, fz + 0.75], "steel")
-        finger.cube(f"tip_l{k}", [fx - 0.6, 6.5, fz - 1.2], [fx + 0.6, 8.2, fz + 0.2], "brass")
-    # legs: thigh, knee with a rod, shin, a heavy toed foot
-    leg_r = m.bone("leg_r", "body", [4, 19, 0])
-    leg_r.cube("thigh_r", [2, 11, -2.5], [6.5, 19, 2.5], "plate")
-    leg_r.cube("hip_r", [1.5, 17.5, -3], [7, 20, 3], "iron")
-    shin_r = m.bone("shin_r", "leg_r", [4.25, 11, 0])
-    shin_r.cube("knee_r", [1.8, 9.5, -3.2], [6.7, 12, 2.2], "brass")
-    shin_r.cube("shin_r", [2.5, 3, -2], [6, 10, 2], "plate")
-    bar(shin_r, "rod_r", [4.25, 11, 2.6], [4.25, 4, 2.6], 1.0, mat="steel")
-    shin_r.cube("foot_r", [1.5, 0, -5.5], [7, 3, 3], "iron")
-    shin_r.cube("toe_r", [1.8, 0, -7.5], [6.7, 1.8, -5.5], "plate")
-    shin_r.cube("heel_r", [2.5, 0, 3], [6, 1.5, 4.5], "iron")
-    m.mirror_bone(leg_r, "leg_l")
-    m.mirror_bone(shin_r, "shin_l", parent="leg_l")
+    body = m.bone("body", "root", [0, 17, 1])
+    body.cube("pelvis", [-5.5, 15, -3], [5.5, 20, 4], "iron")
+    body.cube("skirt_front", [-4.8, 12.5, -4.2], [4.8, 18.5, -3.2], "plate", rot=[12, 0, 0], piv=[0, 18.5, -3.7])
+    body.cube("skirt_side_r", [5.2, 13, -2.5], [6.2, 18.5, 3.5], "plate", rot=[0, 0, 12], piv=[5.7, 18.5, 0.5])
+    body.cube("skirt_side_l", [-6.2, 13, -2.5], [-5.2, 18.5, 3.5], "plate", rot=[0, 0, -12], piv=[-5.7, 18.5, 0.5])
+    prism(body, "waist", "y", (0, 0.5), 5.0, 19.6, 21, "brass")
+
+    chest = m.bone("chest", "body", [0, 20, 1], rot=[-14, 0, 0])
+    prism(chest, "boiler", "y", (0, 0), 6.0, 21, 32, "copper")
+    prism(chest, "band_low", "y", (0, 0), 6.4, 23, 24.2, "brass")
+    prism(chest, "band_high", "y", (0, 0), 6.4, 29.3, 30.4, "brass")
+    chest.cube("door_frame", [-3, 24.6, -6.95], [3, 29.4, -5.6], "iron")
+    chest.cube("fire_door", [-2.2, 25.3, -7.25], [2.2, 28.7, -6.6], "glow")
+    chest.cube("gauge_r", [3.6, 26.4, -6.9], [5.4, 28.2, -6.0], "gauge")
+    chest.cube("gauge_l", [-5.4, 26.4, -6.9], [-3.6, 28.2, -6.0], "gauge")
+    chest.cube("abs_upper", [-4.6, 21.8, -6.7], [4.6, 24.4, -5.2], "plate")
+    chest.cube("abs_lower", [-4.2, 19.6, -6.2], [4.2, 22.0, -4.9], "plate")
+    chest.cube("pec_r", [0.3, 29.2, -7.6], [7.6, 34.2, 1.0], "plate", rot=[10, 12, 0], piv=[3.9, 31.7, -3.3])
+    chest.cube("pec_l", [-7.6, 29.2, -7.6], [-0.3, 34.2, 1.0], "plate", rot=[10, -12, 0], piv=[-3.9, 31.7, -3.3])
+    chest.cube("gorget", [-4.4, 33.4, -5.4], [4.4, 35.8, 1.6], "iron")
+    chest.cube("spine", [-2.8, 20.5, 3.6], [2.8, 30.5, 6.75], "plate")
+    prism(chest, "tank", "x", (29, 7), 4.0, -6.2, 6.2, "copper")
+    prism(chest, "tank_band", "x", (29, 7), 4.35, -3.1, -1.9, "brass")
+    chest.cube("tank_cap_r", [6.2, 26.2, 4.2], [7.0, 31.8, 9.8], "brass")
+    chest.cube("tank_cap_l", [-7.0, 26.2, 4.2], [-6.2, 31.8, 9.8], "brass")
+    for s in (1, -1):
+        side = "r" if s > 0 else "l"
+        bar(chest, f"stack_{side}", [3.4 * s, 31, 8.2], [5.2 * s, 39.5, 14.0], 2.4, mat="iron")
+        bar(chest, f"stack_cap_{side}", [5.1 * s, 39.0, 13.7], [5.4 * s, 40.6, 14.6], 3.2, mat="brass")
+        bar(chest, f"pipe_{side}", [5.2 * s, 30.2, 5.2], [8.8 * s, 33.4, 2.2], 1.4, mat="copper")
+
+    head = m.bone("head", "chest", [0, 34.5, -4.5])
+    head.cube("helm", [-3.5, 32.6, -7.2], [3.5, 38.6, -0.6], "plate")
+    head.cube("crest", [-0.8, 38.1, -7.7], [0.8, 40.6, 0.2], "brass")
+    head.cube("brow", [-4.1, 36.0, -8.0], [4.1, 37.3, -6.1], "plate")
+    head.cube("visor", [-3.0, 34.5, -7.55], [3.0, 35.6, -7.05], "eyes")
+    head.cube("jaw", [-3.0, 32.0, -7.8], [3.0, 34.4, -5.0], "grille")
+    head.cube("cheek_r", [3.3, 33.0, -6.6], [4.3, 37.2, -1.0], "plate", rot=[0, -10, 0], piv=[3.8, 35, -3.8])
+    head.cube("cheek_l", [-4.3, 33.0, -6.6], [-3.3, 37.2, -1.0], "plate", rot=[0, 10, 0], piv=[-3.8, 35, -3.8])
+    head.cube("ear_r", [4.1, 34.6, -4.2], [5.1, 36.0, -2.6], "brass")
+    head.cube("ear_l", [-5.1, 34.6, -4.2], [-4.1, 36.0, -2.6], "brass")
+    for c in head.cubes:  # the head sits a little higher and further forward than it was first drawn
+        c.frm = [c.frm[0], c.frm[1] + 1, c.frm[2] - 1.5]
+        c.to = [c.to[0], c.to[1] + 1, c.to[2] - 1.5]
+        if c.piv:
+            c.piv = [c.piv[0], c.piv[1] + 1, c.piv[2] - 1.5]
+
+    def arm(s):
+        side = "r" if s > 0 else "l"
+        a = m.bone(f"arm_{side}", "chest", [10 * s, 31, 1], rot=[0, 0, 10 * s])
+        prism(a, f"shoulder_{side}", "x", (31, 1), 3.2, min(7.4 * s, 11.2 * s), max(7.4 * s, 11.2 * s), "iron")
+        a.cube(f"pauldron1_{side}", [min(7.0 * s, 15.0 * s), 32.2, -5.2], [max(7.0 * s, 15.0 * s), 36.2, 6.2], "plate",
+               rot=[0, 0, -15 * s], piv=[9.5 * s, 34, 0.5])
+        a.cube(f"pauldron2_{side}", [min(9.2 * s, 15.6 * s), 29.6, -4.7], [max(9.2 * s, 15.6 * s), 33.0, 5.7], "plate",
+               rot=[0, 0, -28 * s], piv=[11.5 * s, 32, 0.5])
+        a.cube(f"pauldron3_{side}", [min(11.0 * s, 16.0 * s), 27.6, -4.2], [max(11.0 * s, 16.0 * s), 30.4, 5.2], "brass",
+               rot=[0, 0, -40 * s], piv=[13.2 * s, 30, 0.5])
+        a.cube(f"upper_{side}", [min(8.0 * s, 12.4 * s), 22, -2.4], [max(8.0 * s, 12.4 * s), 30, 2.4], "iron")
+        a.cube(f"upper_plate_{side}", [min(12.2 * s, 13.6 * s), 23, -2.9], [max(12.2 * s, 13.6 * s), 29, 2.9], "plate")
+        prism(a, f"elbow_{side}", "x", (21.6, 0.5), 2.8, min(7.8 * s, 12.6 * s), max(7.8 * s, 12.6 * s), "brass")
+        f = m.bone(f"fore_{side}", f"arm_{side}", [10.2 * s, 21.6, 0.5], rot=[25, 0, 0])
+        f.cube(f"forearm_{side}", [min(7.6 * s, 12.9 * s), 13.2, -3.4], [max(7.6 * s, 12.9 * s), 21.4, 3.4], "plate")
+        f.cube(f"cuff_{side}", [min(7.1 * s, 13.4 * s), 12.0, -3.9], [max(7.1 * s, 13.4 * s), 14.4, 3.9], "brass")
+        bar(f, f"piston_{side}", [13.5 * s, 21.0, 2.4], [13.5 * s, 14.2, 2.4], 1.0, mat="steel")
+        return f
+
+    fr = arm(1)
+    prism(fr, "hammer", "z", (10.2, 7.6), 4.4, -6.2, 6.2, "plate")
+    prism(fr, "hammer_band_front", "z", (10.2, 7.6), 4.75, -4.4, -3.1, "brass")
+    prism(fr, "hammer_band_back", "z", (10.2, 7.6), 4.75, 3.1, 4.4, "brass")
+    fr.cube("hammer_face_front", [6.9, 4.3, -6.7], [13.5, 10.9, -6.2], "iron")
+    fr.cube("hammer_face_back", [6.9, 4.3, 6.2], [13.5, 10.9, 6.7], "iron")
+    fr.cube("wrist_r", [8.6, 11.0, -2.0], [11.8, 12.6, 2.0], "iron")
+
+    fl = arm(-1)
+    fl.cube("palm_l", [-12.6, 9.8, -2.6], [-7.8, 12.4, 2.6], "iron")
+    bar(fl, "gun_l", [-14.2, 19.5, -0.6], [-14.2, 11.6, -1.6], 2.2, mat="iron")
+    bar(fl, "gun_muzzle_l", [-14.2, 11.9, -1.55], [-14.2, 10.4, -1.75], 2.6, mat="brass")
+    bar(fl, "gun_coil_l", [-14.2, 18.2, 0.8], [-14.2, 14.2, 0.4], 2.8, mat="copper")
+    for k, (fx, fz, curl) in enumerate(((-11.6, -1.8, 24), (-8.9, -1.8, 24), (-10.2, 1.9, -24))):
+        fg = m.bone(f"finger_l{k}", "fore_l", [fx, 10, fz], rot=[curl * 0.4, 0, 0])
+        bar(fg, f"finger_l{k}_a", [fx, 10.2, fz], [fx, 6.8, fz - 0.9 * (1 if curl > 0 else -1)], 1.3, mat="steel")
+        bar(fg, f"finger_l{k}_b", [fx, 7.0, fz - 0.9 * (1 if curl > 0 else -1)], [fx, 4.6, fz - 0.2 * (1 if curl > 0 else -1)],
+            1.1, mat="brass")
+
+    def leg(s):
+        side = "r" if s > 0 else "l"
+        lg = m.bone(f"leg_{side}", "body", [4.5 * s, 17, 1.5], rot=[14, 0, 0])
+        prism(lg, f"hip_{side}", "x", (17, 1.5), 2.8, min(2.0 * s, 7.0 * s), max(2.0 * s, 7.0 * s), "iron")
+        lg.cube(f"thigh_{side}", [min(2.2 * s, 6.8 * s), 10.2, -1.6], [max(2.2 * s, 6.8 * s), 16.8, 3.2], "plate")
+        lg.cube(f"thigh_back_{side}", [min(2.6 * s, 6.4 * s), 10.6, 2.8], [max(2.6 * s, 6.4 * s), 16.2, 4.2], "iron")
+        sh = m.bone(f"shin_{side}", f"leg_{side}", [4.5 * s, 10.2, 0.6], rot=[-28, 0, 0])
+        sh.cube(f"knee_{side}", [min(2.0 * s, 7.0 * s), 8.6, -2.6], [max(2.0 * s, 7.0 * s), 11.6, 0.8], "brass",
+                rot=[16, 0, 0], piv=[4.5 * s, 10.1, -0.9])
+        sh.cube(f"shin_{side}", [min(2.5 * s, 6.5 * s), 3.0, -2.0], [max(2.5 * s, 6.5 * s), 9.6, 1.6], "plate")
+        sh.cube(f"calf_{side}", [min(3.0 * s, 6.0 * s), 3.8, 1.4], [max(3.0 * s, 6.0 * s), 9.2, 3.4], "iron")
+        bar(sh, f"shin_piston_{side}", [4.5 * s, 9.8, 3.9], [4.5 * s, 4.4, 3.9], 1.0, mat="steel")
+        ft = m.bone(f"foot_{side}", f"shin_{side}", [4.5 * s, 3.0, 0.6], rot=[14, 0, 0])
+        ft.cube(f"ankle_{side}", [min(3.1 * s, 5.9 * s), 1.8, -1.0], [max(3.1 * s, 5.9 * s), 4.0, 2.0], "iron")
+        ft.cube(f"foot_{side}", [min(1.8 * s, 7.2 * s), 0.0, -4.6], [max(1.8 * s, 7.2 * s), 2.2, 2.6], "iron")
+        for k, (x0, x1, z0) in enumerate(((1.95, 3.4, -7.0), (3.7, 5.3, -7.6), (5.6, 7.05, -7.0))):
+            ft.cube(f"toe{k}_{side}", [min(x0 * s, x1 * s), 0.08, z0], [max(x0 * s, x1 * s), 1.7, -4.4], "plate")
+        ft.cube(f"heel_{side}", [min(3.5 * s, 5.5 * s), 0.08, 2.4], [max(3.5 * s, 5.5 * s), 1.2, 4.6], "iron")
+
+    leg(1)
+    leg(-1)
+    ground(m)
     return m
+
+
+def _euler(rot):
+    rx, ry, rz = (math.radians(v) for v in (rot or (0, 0, 0)))
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = ((1, 0, 0), (0, cx, -sx), (0, sx, cx))
+    Ry = ((cy, 0, sy), (0, 1, 0), (-sy, 0, cy))
+    Rz = ((cz, -sz, 0), (sz, cz, 0), (0, 0, 1))
+
+    def mul(a, b):
+        return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+    return mul(Rz, mul(Ry, Rx))
+
+
+def _turn(v, rot, piv):
+    R = _euler(rot)
+    d = [v[i] - piv[i] for i in range(3)]
+    return [piv[i] + sum(R[i][k] * d[k] for k in range(3)) for i in range(3)]
+
+
+def world_points(m):
+    """Every cube corner in the rest pose with cube and bone rotations applied (for grounding and checks)."""
+    by = {b.name: b for b in m.bones}
+    out = []
+    for b in m.bones:
+        chain = []
+        x = b
+        while x is not None:
+            chain.append(x)
+            x = by.get(x.parent)
+        for c in b.cubes:
+            f = [v - c.inflate for v in c.frm]
+            t = [v + c.inflate for v in c.to]
+            for corner in ((px, py, pz) for px in (f[0], t[0]) for py in (f[1], t[1]) for pz in (f[2], t[2])):
+                v = list(corner)
+                if c.rot:
+                    v = _turn(v, c.rot, c.piv)
+                for bb in chain:
+                    if bb.rot:
+                        v = _turn(v, bb.rot, bb.pivot)
+                out.append((b.name, v))
+    return out
+
+
+def ground(m):
+    """Shift the whole model so the lowest foot corner stands on y = 0."""
+    lo = min(v[1] for name, v in world_points(m) if name.startswith(("foot_", "shin_", "leg_")))
+    if abs(lo) < 1e-3:
+        return
+    for b in m.bones:
+        b.pivot[1] -= lo
+        for c in b.cubes:
+            c.frm[1] -= lo
+            c.to[1] -= lo
+            if c.piv:
+                c.piv[1] -= lo
 
 
 # ------------------------------------------------------------------ painting
@@ -249,6 +374,7 @@ PAL = {
     "frost": "5f6f86 7788a0 90a1b8 a9b9cc c1cfdd d7e2ec e9f0f6 f9fcfe",
     "cream": "3a3631 4d4842 625c54 777067 8e877c a59e92 d6d1c6 f2efe6",
     "red": "2a0a0f 4d0f17 7b1a20 a52a28 c64235 e0664b f8a58c ffdccb",
+    "green_copper": "16352c 1f4a3c 2a5f4d 377560 4a8c73 62a48a 85bea4 b0d8c4",
 }
 
 
@@ -264,6 +390,10 @@ def _hash(x, y, seed):
 
 
 def paint(m):
+    """Face by face, by material. Plates: calm blued steel with a lit top edge and a shaded lower edge, rivets only in
+    the corners of big faces, a seam across tall faces, rime on top edges. Copper: lit column down the middle of each
+    facet, rivet rows on the seams, a few patina spots. Brass: bright top line. Iron: dark with grease runs. The fire
+    door and the visor go into the glow mask."""
     img = Image.new("RGBA", (m.tw, m.th), (0, 0, 0, 0))
     glow = Image.new("RGBA", (m.tw, m.th), (0, 0, 0, 0))
 
@@ -273,83 +403,149 @@ def paint(m):
             if g:
                 glow.putpixel((x, y), col + (255,))
 
+    def plate(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                n = _hash(x, y, 7)
+                if name == "up":
+                    ring = xx in (0, w - 1) or yy in (0, h - 1)
+                    t = 4 + (1 if n > 0.98 else 0)
+                    col = tone("frost", 5 if n > 0.6 else 4) if ring and n > 0.3 else tone("plate", t)
+                    px(x, y, col)
+                    continue
+                if name == "down":
+                    px(x, y, tone("plate", 1))
+                    continue
+                t = 3
+                if yy == 0:
+                    t = 6
+                elif yy == 1 and h > 3:
+                    t = 4
+                elif yy == h - 1:
+                    t = 1
+                elif xx == 0:
+                    t = 4
+                elif xx == w - 1:
+                    t = 2
+                if t == 3 and n > 0.98:
+                    t = 4
+                col = tone("plate", t)
+                if yy == 0 and n > 0.45:
+                    col = tone("frost", 6 if n > 0.75 else 5)
+                # a row of rivets under the top edge reads as a riveted seam; two rivets with dark marks under them
+                # and a line across the plate read as a face, so no corner rivets and no seam line
+                if w >= 6 and h >= 5 and yy == 2 and 1 <= xx <= w - 2 and xx % 3 == 1:
+                    col = tone("steel", 6)
+                px(x, y, col)
+
+    def copper(name, x0, y0, w, h):
+        cols = [4, 5, 6, 5, 4, 3, 3, 4]
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                n = _hash(x, y, 11)
+                if name in ("up", "down"):
+                    t = 4 if name == "up" else 2
+                else:
+                    t = cols[(xx * 8 // max(1, w)) % 8] if w > 2 else 4
+                    if yy == 0:
+                        t = 6
+                    elif yy == h - 1:
+                        t = 2
+                    if xx == 0 and yy % 3 == 1 and 0 < yy < h - 1:
+                        t = 7
+                col = tone("copper", t)
+                if name != "down" and n > 0.965:
+                    col = tone("green_copper", 5 if n > 0.985 else 4)
+                px(x, y, col)
+
+    def brass(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                n = _hash(x, y, 13)
+                if name == "down":
+                    t = 2
+                elif name == "up":
+                    t = 5 if n > 0.2 else 6
+                else:
+                    t = 6 if yy == 0 else (2 if yy == h - 1 and h > 2 else (5 if yy == 1 else 4))
+                    if yy == 1 and n > 0.85:
+                        t = 7
+                px(x, y, tone("brass", t))
+
+    def iron(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                t = 3
+                if name not in ("up", "down"):
+                    if yy == 0:
+                        t = 5
+                    elif yy == h - 1:
+                        t = 1
+                    elif _hash(x0 + xx, 0, 17) > 0.8 and yy > h // 2:
+                        t = 2
+                else:
+                    t = 4 if name == "up" else 1
+                px(x, y, tone("iron", t))
+
+    def steel(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                t = [6, 5, 3, 2][min(3, xx)] if name not in ("up", "down") else 5
+                px(x0 + xx, y0 + yy, tone("steel", t))
+
+    def glow_door(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                if name != "north":
+                    px(x, y, tone("iron", 2))
+                    continue
+                if xx % 2 == 1:
+                    px(x, y, tone("iron", 2 if yy < h - 1 else 1))
+                else:
+                    t = 7 if yy >= h - 2 else (6 if yy >= h // 2 else 5)
+                    px(x, y, tone("glow", t), g=True)
+
+    def eyes(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                if name != "north":
+                    px(x, y, tone("iron", 1))
+                    continue
+                hot = xx in (1, 2, w - 3, w - 2)
+                px(x, y, tone("eyes", 7 if hot else 5), g=True)
+
+    def gauge(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                if name != "north":
+                    px(x, y, tone("brass", 3))
+                    continue
+                ring = xx in (0, w - 1) or yy in (0, h - 1)
+                px(x, y, tone("brass", 6 if (ring and xx + yy < w) else 3) if ring else tone("cream", 7))
+        if name == "north" and w >= 2 and h >= 2:
+            px(x0 + w - 2 if w > 2 else x0, y0 + 1 if h > 2 else y0, tone("red", 4))
+
+    def grille(name, x0, y0, w, h):
+        for yy in range(h):
+            for xx in range(w):
+                x, y = x0 + xx, y0 + yy
+                if name == "north" and 0 < xx < w - 1:
+                    px(x, y, tone("iron", 0 if yy % 2 == 0 else 5))
+                else:
+                    px(x, y, tone("iron", 3 if yy else 5))
+
+    paint_fn = {"plate": plate, "copper": copper, "brass": brass, "iron": iron, "steel": steel, "glow": glow_door,
+                "eyes": eyes, "gauge": gauge, "grille": grille}
     for c in m.cubes():
-        f = faces(c)
-        mat = c.mat
-        for name, (x0, y0, w, h) in f.items():
-            for yy in range(h):
-                for xx in range(w):
-                    x, y = x0 + xx, y0 + yy
-                    edge_t, edge_b = yy == 0, yy == h - 1
-                    edge_l, edge_r = xx == 0, xx == w - 1
-                    n = _hash(x, y, 7)
-                    if mat == "plate":
-                        t = 4 if name == "up" else (3 if name != "down" else 2)
-                        if edge_t and name != "up":
-                            t = 6
-                        elif edge_b:
-                            t = 1
-                        elif edge_l:
-                            t += 1
-                        elif edge_r:
-                            t -= 1
-                        if name not in ("up", "down") and w >= 4 and h >= 4 and (xx, yy) in ((1, 1), (w - 2, 1),
-                                                                                        (1, h - 2), (w - 2, h - 2)):
-                            px(x, y, tone("steel", 6))
-                            continue
-                        col = tone("plate", t + (1 if n > 0.97 else 0) - (1 if n < 0.03 else 0))
-                        ring = edge_t or edge_b or edge_l or edge_r
-                        if name == "up" and ring and n > 0.35:
-                            col = tone("frost", 5 if n > 0.7 else 4)
-                        elif edge_t and name != "up" and n > 0.55:
-                            col = tone("frost", 6)
-                        px(x, y, col)
-                    elif mat == "copper":
-                        cols = [5, 6, 5, 4, 4, 3, 3, 2]
-                        t = cols[xx % 8] if name not in ("up", "down") else 4
-                        if edge_t:
-                            t += 1
-                        if edge_b:
-                            t = 2
-                        if name not in ("up", "down") and xx % 4 == 0 and yy % 3 == 1:
-                            t = 7
-                        px(x, y, tone("copper", t - (1 if n < 0.1 else 0)))
-                    elif mat == "brass":
-                        t = 6 if edge_t else (2 if edge_b else (5 if n > 0.7 else 4))
-                        px(x, y, tone("brass", t))
-                    elif mat == "iron":
-                        t = 5 if edge_t else (1 if edge_b else 3)
-                        if name not in ("up", "down") and w >= 3 and h >= 3 and xx % 3 == 1 and yy % 4 == 2:
-                            t = 5
-                        px(x, y, tone("iron", t + (1 if n > 0.97 else 0)))
-                    elif mat == "steel":
-                        t = [6, 4, 3][min(2, xx)] if name not in ("up", "down") else 5
-                        px(x, y, tone("steel", t))
-                    elif mat == "glow":
-                        if name == "north":
-                            bars = yy % 2 == 1
-                            t = 4 if bars else (7 if (xx in (1, 2) and yy in (0, 2)) else 6)
-                            px(x, y, tone("glow", t), g=not bars)
-                        else:
-                            px(x, y, tone("iron", 2))
-                    elif mat == "eyes":
-                        if name == "north":
-                            t = 7 if xx in (1, w - 2) else (5 if 0 < xx < w - 1 else 3)
-                            px(x, y, tone("eyes", t), g=True)
-                        else:
-                            px(x, y, tone("iron", 1))
-                    elif mat == "gauge":
-                        if name == "north":
-                            ring = edge_t or edge_b or edge_l or edge_r
-                            px(x, y, tone("brass", 5) if ring else tone("cream", 7))
-                        else:
-                            px(x, y, tone("brass", 3))
-    # the needles of the gauges
-    for c in m.cubes():
-        if c.mat == "gauge":
-            x0, y0, w, h = faces(c)["north"]
-            if w >= 2 and h >= 2:
-                px(x0 + w - 1 - (w // 2), y0 + h // 2 - 1 if h > 2 else y0, tone("red", 4))
+        for name, (x0, y0, w, h) in faces(c).items():
+            paint_fn[c.mat](name, x0, y0, w, h)
     return img, glow
 
 
@@ -375,8 +571,11 @@ def animations(m):
         "shin_l": {"rotation": [f"math.min(0, {wave(30, 1.2, 270)})", 0, 0]},
         "arm_r": {"rotation": [wave(18, 1.2, 180), 0, 0]},
         "arm_l": {"rotation": [wave(18, 1.2), 0, 0]},
+        "foot_r": {"rotation": [wave(12, 1.2, 200), 0, 0]},
+        "foot_l": {"rotation": [wave(12, 1.2, 20), 0, 0]},
         "body": {"position": [0, f"math.abs({wave(1.2, 1.2)})", 0], "rotation": [0, wave(4, 1.2), wave(2, 1.2)]},
         "chest": {"rotation": [0, wave(-5, 1.2), 0]},
+        "head": {"rotation": [0, wave(4, 1.2, 90), 0]},
     })
     m.anim("attack", 1.0, {
         "arm_r": {"rotation": {"0": [0, 0, 0], "0.35": [-160, 10, 14], "0.55": [35, 0, 0], "1.0": [0, 0, 0]}},
@@ -387,6 +586,9 @@ def animations(m):
     m.anim("repair", 1.6, {
         "arm_l": {"rotation": [wave(6, 0.4, 0, 55), 0, -6]},
         "fore_l": {"rotation": [wave(10, 0.4, 90, 10), 0, 0]},
+        "finger_l0": {"rotation": [wave(14, 0.4, 0, 10), 0, 0]},
+        "finger_l1": {"rotation": [wave(14, 0.4, 40, 10), 0, 0]},
+        "finger_l2": {"rotation": [wave(-14, 0.4, 0, -10), 0, 0]},
         "head": {"rotation": [-18, -10, 0]},
     })
     m.anim("hurt", 0.4, {

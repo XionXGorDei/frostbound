@@ -11,7 +11,8 @@
 | Файл | Что делает |
 |---|---|
 | `tools/defense_models.py` | Модели блоков (ванильный JSON: элементы с поворотами, только −45/−22,5/0/22,5/45°, в пределах −16…32) и текстуры 16×16 для всех идей обороны и скважины. Пишет `assets/frostescalation/models/block/defense/*.json`, `textures/block/defense/*.png` и `_pivots.json` в `build/defense_assets` (не в мод). |
-| `tools/defense_guardian.py` | Механический страж для GeckoLib: `geo/entity/guardian.geo.json`, `animations/entity/guardian.animation.json` (idle, walk, attack, repair, hurt, death), `textures/entity/guardian.png` + `guardian_glowmask.png`. Соглашения — как `tools/mobs/mobkit.py` на ветке Нижней Стужи. |
+| `tools/defense_guardian.py` | Механический страж: геометрия (17 костей, 144 куба) и текстура 256×256 со свечением. Соглашения — как `tools/mobs/mobkit.py` на ветке Нижней Стужи. Его анимации — черновик; рабочие сделаны в Blockbench (ниже). |
+| `tools/blockbench/guardian/` | Страж, собранный в Blockbench: проект `frost_guardian.bbmodel` (редактировать дальше — его) и экспорт плагина GeckoLib: `guardian.geo.json`, `guardian.animation.json` (idle, walk, attack, repair, hurt, death — ключи сделаны в аниматоре Blockbench), `guardian.png`, `guardian_glowmask.png`. |
 | `tools/defense_preview.py` | Картинки для доски: `hero_*` (вещь крупно на куске стены), `scene_*` (ночь, стена базы, мобы Ледяной ночи), `spin_*` (вращение, анимированный WebP). |
 | `tools/render_fx.py` | Эффекты и реквизит для картинок: небо, туман, затенение углов (SSAO), свечение, объёмный луч, частицы (снег, пар, искры, вспышка), ванильные мобы Ледяной ночи коробками. |
 | `tools/model_render.py` | Расширен: перспективная камера (`fov=`, `distance=`), тени от дальнего света (`set_sun`), готовые квадраты (`add_quads`), буферы кадра для эффектов (`post=`). Старые вызовы печей рисуют то же, что раньше (проверено попиксельно). |
@@ -34,9 +35,11 @@ python tools/defense_preview.py out_dir [hero_nailgun scene_nailgun spin_nailgun
 - Текстуры — небольшие атласы 16×16 с областями (`UV` в скрипте), 1 тексель = 1 пиксель модели.
 - Стены: `wall_palisade(_top)`, `wall_rubble`, `wall_concrete`, `wall_frost_plate`, трещины `crack_1..3` (слой поверх
   блока), предмет `repair_hammer`. Баллиста и буровая — модели на 3×3 вокруг центрального блока.
-- Страж: кости и кубы в координатах Blockbench, UV по граням на целых пикселях (как у зверей Стужи); ключи анимаций —
-  прибавки к позе покоя. В Blockbench и в игре ещё не открывали: MCP-сервер Blockbench не был запущен, модель
-  собрана скриптом и проверена только нашим рендером.
+- Страж собран в Blockbench (GeckoLib Animated Model, modid `frostescalation`, geometry.guardian): геометрию дал
+  `defense_guardian.py` (импорт geo в проект), анимации сделаны в аниматоре Blockbench, экспорт — плагином GeckoLib.
+  Валидатор GeckoLib — без замечаний; проверка наложений граней (`find_coplanar_faces.mjs --poses` из навыка
+  Blockbench) — ноль и в покое, и во всех позах. В игре ещё не проверен. Ключи анимаций — прибавки к позе покоя.
+  Восьмигранник из четырёх кубов даёт наложение торцов: кубы кончаются на 0,05 px друг от друга.
 
 ## Машины мёрзнут (расписано, не делаем)
 
