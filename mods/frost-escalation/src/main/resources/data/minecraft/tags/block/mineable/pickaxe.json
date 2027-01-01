@@ -53,6 +53,10 @@
     "frostescalation:mast_antenna",
     "frostescalation:guy_anchor",
     "frostescalation:mast_section",
-    "frostescalation:radio_part"
+    "frostescalation:radio_part",
+    "frostescalation:control_panel",
+    "frostescalation:panel_desk",
+    "frostescalation:panel_screen",
+    "frostescalation:panel_part"
   ]
 }

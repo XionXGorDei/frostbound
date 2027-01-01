@@ -115,6 +115,14 @@ public final class Stations {
     public static final DeferredBlock<RadioPartBlock> RADIO_PART = BLOCKS.registerBlock("radio_part", RadioPartBlock::new,
             part(MapColor.STONE));
 
+    // the base control panel
+    public static final DeferredBlock<ControlPanelHeartBlock> PANEL_HEART = BLOCKS.registerBlock("control_panel", ControlPanelHeartBlock::new,
+            metal(MapColor.COLOR_GRAY).noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(s -> s.getValue(MachineHeartBlock.LIT) ? 7 : 0));
+    public static final DeferredBlock<Block> PANEL_DESK = BLOCKS.registerSimpleBlock("panel_desk", metal(MapColor.COLOR_GRAY).noOcclusion());
+    public static final DeferredBlock<Block> PANEL_SCREEN = BLOCKS.registerSimpleBlock("panel_screen", metal(MapColor.COLOR_BLACK).noOcclusion());
+    public static final DeferredBlock<ControlPanelPartBlock> PANEL_PART = BLOCKS.registerBlock("panel_part", ControlPanelPartBlock::new,
+            part(MapColor.COLOR_GRAY));
+
     public static final DeferredItem<BlockItem> MELTER_HEART_ITEM = ITEMS.registerItem("snow_melter",
             p -> new MachineHeartItem(MELTER_HEART.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> MELTER_TANK_ITEM = ITEMS.registerSimpleBlockItem(MELTER_TANK);
@@ -131,6 +139,10 @@ public final class Stations {
     public static final DeferredItem<BlockItem> MAST_SECTION_ITEM = ITEMS.registerSimpleBlockItem(MAST_SECTION);
     public static final DeferredItem<BlockItem> MAST_ANTENNA_ITEM = ITEMS.registerSimpleBlockItem(MAST_ANTENNA);
     public static final DeferredItem<BlockItem> GUY_ANCHOR_ITEM = ITEMS.registerSimpleBlockItem(GUY_ANCHOR);
+    public static final DeferredItem<BlockItem> PANEL_HEART_ITEM = ITEMS.registerItem("control_panel",
+            p -> new MachineHeartItem(PANEL_HEART.get(), p), new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> PANEL_DESK_ITEM = ITEMS.registerSimpleBlockItem(PANEL_DESK);
+    public static final DeferredItem<BlockItem> PANEL_SCREEN_ITEM = ITEMS.registerSimpleBlockItem(PANEL_SCREEN);
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SnowMelterBlockEntity>> MELTER_BE = BLOCK_ENTITIES.register(
@@ -143,6 +155,11 @@ public final class Stations {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO_BE = BLOCK_ENTITIES.register(
             "radio_station", () -> BlockEntityType.Builder.of(RadioBlockEntity::new, RADIO_HEART.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ControlPanelBlockEntity>> PANEL_BE = BLOCK_ENTITIES.register(
+            "control_panel", () -> BlockEntityType.Builder.of(ControlPanelBlockEntity::new, PANEL_HEART.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<ControlMenu>> PANEL_MENU =
+            MENUS.register("control_panel", () -> IMenuTypeExtension.create(ControlMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<RadioMenu>> RADIO_MENU =
             MENUS.register("radio_station", () -> IMenuTypeExtension.create(RadioMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<WeatherMenu>> WEATHER_MENU =
@@ -158,6 +175,9 @@ public final class Stations {
 
     public static final Multiblock<RadioKind> RADIO_PATTERN = new Multiblock<>(RadioKind.pattern(), new BlockPos(0, 3, 1),
             RADIO_HEART, RADIO_PART, RadioPartBlock.KIND);
+
+    public static final Multiblock<ControlKind> PANEL_PATTERN = new Multiblock<>(ControlKind.pattern(), new BlockPos(0, 1, 0),
+            PANEL_HEART, PANEL_PART, ControlPanelPartBlock.KIND);
 
     private Stations() {}
 
@@ -201,9 +221,13 @@ public final class Stations {
         if (event.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
         for (DeferredItem<?> item : new DeferredItem<?>[] {MELTER_HEART_ITEM, MELTER_TANK_ITEM, MELTER_HOPPER_ITEM, WEATHER_HEART_ITEM,
                 WEATHER_MAST_ITEM, ANEMOMETER_ITEM, INSTRUMENT_SHELTER_ITEM, SNOW_GAUGE_ITEM, RADIO_HEART_ITEM, MAST_FOOTING_ITEM,
-                MAST_SECTION_ITEM, MAST_ANTENNA_ITEM, GUY_ANCHOR_ITEM}) {
+                MAST_SECTION_ITEM, MAST_ANTENNA_ITEM, GUY_ANCHOR_ITEM, PANEL_HEART_ITEM, PANEL_DESK_ITEM, PANEL_SCREEN_ITEM}) {
             event.accept(item);
         }
+    }
+
+    private static <T> T panelAt(Level level, BlockPos pos, Function<ControlPanelBlockEntity, T> f) {
+        return PANEL_PART.get().machineOf(level, pos) instanceof ControlPanelBlockEntity p ? f.apply(p) : null;
     }
 
     private static <T> T melterAt(Level level, BlockPos pos, Function<SnowMelterBlockEntity, T> f) {
@@ -212,6 +236,10 @@ public final class Stations {
 
     /** The vat gives water; the hopper and the heart take snow; the firebrick takes fuel. */
     private static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PANEL_BE.get(), (be, side) -> be.energy());
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, be, side) ->
+                state.getValue(ControlPanelPartBlock.KIND) == ControlKind.DESK ? panelAt(level, pos, ControlPanelBlockEntity::energy) : null,
+                PANEL_PART.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, MELTER_BE.get(), (be, side) -> be.output());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MELTER_BE.get(), (be, side) -> be.items());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) ->
@@ -241,6 +269,19 @@ public final class Stations {
                     if (r == null) return 0;
                     r.scan(ctx.getSource().getLevel());
                     ctx.getSource().sendSuccess(() -> Component.literal("Scanning"), false);
+                    return 1;
+                })))
+                .then(Commands.literal("panel").then(Commands.literal("info").executes(ctx -> {
+                    ControlPanelBlockEntity p = nearest(ctx, ControlPanelBlockEntity.class);
+                    if (p == null) return 0;
+                    String text = "Control panel " + p.getBlockPos().toShortString() + " | " + p.summary();
+                    ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+                    return 1;
+                })).then(Commands.literal("charge").executes(ctx -> {
+                    ControlPanelBlockEntity p = nearest(ctx, ControlPanelBlockEntity.class);
+                    if (p == null) return 0;
+                    for (int k = 0; k < 1000 && p.energy().receiveEnergy(Integer.MAX_VALUE, false) > 0; k++) ;
+                    ctx.getSource().sendSuccess(() -> Component.literal("Charged"), false);
                     return 1;
                 })))
                 .then(Commands.literal("weather").then(Commands.literal("info").executes(ctx -> {
@@ -292,8 +333,12 @@ public final class Stations {
                 pattern = RADIO_PATTERN;
                 block = RADIO_HEART.get();
             }
+            case "panel" -> {
+                pattern = PANEL_PATTERN;
+                block = PANEL_HEART.get();
+            }
             default -> {
-                ctx.getSource().sendFailure(Component.literal("machine must be melter, weather or radio"));
+                ctx.getSource().sendFailure(Component.literal("machine must be melter, weather, radio or panel"));
                 return 0;
             }
         }

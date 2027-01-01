@@ -154,6 +154,22 @@ def radio():
     return w.img
 
 
+def panel():
+    """Base control panel: 206 x 158, no inventory. Four tabs (x 8 + 18k, y 17, 16 x 12), an energy trough
+    (x 138..197, y 20..25), the list (x 8..190, y 31..150, rows of 12) and a scroll trough (x 193..198)."""
+    w = G.Win(206, 158, (6, 15, 199, 153))
+    d = w.d
+    for k in range(4):
+        x = 8 + 18 * k
+        w.bevel(x, 17, x + 15, 28, "#211C19", G.P_LIGHT, G.P_DARK, inset=True)
+    w.trough(138, 20, 60, 6)
+    w.bevel(8, 31, 190, 150, "#1A1614", G.P_LIGHT, G.P_DARK, inset=True)
+    for y in range(31 + 12, 150, 12):
+        d.line((9, y, 189, y), fill="#221D1A")
+    w.trough(193, 31, 5, 119)
+    return w.img
+
+
 def preview(img, out_dir, name):
     os.makedirs(out_dir, exist_ok=True)
     img.crop((0, 0, 176, 166)).resize((176 * 3, 166 * 3), Image.NEAREST).save(os.path.join(out_dir, name + "_x3.png"))
@@ -169,7 +185,7 @@ def main():
     repo = args[0] if args else os.path.dirname(HERE)
     gui = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     os.makedirs(gui, exist_ok=True)
-    for name, fn in (("snow_melter", melter), ("weather_station", weather), ("radio_station", radio)):
+    for name, fn in (("snow_melter", melter), ("weather_station", weather), ("radio_station", radio), ("control_panel", panel)):
         img = fn()
         img.save(os.path.join(gui, f"{name}.png"))
         if out:

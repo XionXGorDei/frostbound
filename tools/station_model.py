@@ -35,6 +35,7 @@ MELTER_OFFSET, MELTER_SCALE = (16.0, 16.0, 16.0), 2.0
 WEATHER_OFFSET, WEATHER_SCALE = (16.0, 16.0, 0.0), 3.0
 PART_OFFSET = (-8.0, 0.0, -8.0)
 RADIO_OFFSET, RADIO_SCALE = (16.0, 16.0, 0.0), 3.0
+PANEL_OFFSET, PANEL_SCALE = (16.0, 16.0, 16.0), 2.0
 OLIVE = C.R("262a1b 343a25 454c30 57603d 6b754c 838d60 a2ab7e c3c9a0")
 SIGNAL = C.R("3a0c0a 5e1410 8a1c16 b0261c cc3a2a e0604a f09a84 fac8bc")
 CONCRETE = C.R("3e3f42 55575b 6c6e73 83858a 9a9ca0 b0b2b5 c6c7c9 dcdddf")
@@ -459,12 +460,60 @@ def textures():
     for y in (3, 8, 13):
         c.fill(0, y, 15, y, en[4])
     T["insulator"] = put("rd_insulator", c)
+
+    # ---- base control panel (late: frost steel and graphite)
+    fs = R["frost_steel"]
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, fs[0])
+    bevel(c, 1, 1, 14, 14, fs, 2, outline=False)
+    for y in (10, 12):
+        c.fill(4, y, 11, y, fs[0])
+    T["graphite"] = put("cp_graphite", c)
+
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, fs[4])
+    c.fill(0, 0, 15, 1, fs[6])
+    c.fill(0, 14, 15, 15, fs[2])
+    for x in (3, 11):
+        rivet(c, x, 6, fs, 4)
+    T["cp_trim"] = put("cp_trim", c)
+
+    # keyboard: rows of pale keys, a few lit ones
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, fs[1])
+    for row, y in enumerate((2, 6, 10)):
+        for x in range(1, 15, 3):
+            c.fill(x, y, x + 1, y + 1, fs[5])
+            c.px(x, y, fs[6])
+    c.fill(13, 13, 14, 14, (240, 180, 60))
+    c.fill(1, 13, 2, 14, (90, 220, 240))
+    c.fill(4, 13, 9, 14, fs[4])
+    T["keys"] = put("cp_keys", c)
+
+    # screen glass: dark navy with a faint grid; the glowing version is brighter
+    def screen(lit):
+        c = Canvas(16, 16)
+        base = (10, 22, 40) if lit else (8, 14, 24)
+        c.fill(0, 0, 15, 15, base)
+        for k in (5, 10):
+            for t in range(16):
+                c.px(t, k, (18, 40, 66) if lit else (12, 20, 32))
+                c.px(k, t, (18, 40, 66) if lit else (12, 20, 32))
+        return c
+    T["cp_screen"] = put("cp_screen", screen(False))
+    T["cp_screen_glow"] = put("cp_screen_glow", screen(True))
+
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, R["amber"][4])
+    c.fill(2, 2, 13, 13, R["amber"][5])
+    c.fill(4, 4, 8, 8, R["amber"][7])
+    T["beacon"] = put("cp_beacon", c)
     return T
 
 
 TEX = textures()
 OFF = {TEX["door_glow"]: None, TEX["screen_glow"]: TEX["screen"], TEX["lamp"]: TEX["lamp_off"],
-       TEX["radio_front_glow"]: TEX["radio_front"]}
+       TEX["radio_front_glow"]: TEX["radio_front"], TEX["cp_screen_glow"]: TEX["cp_screen"]}
 
 
 class GameSink(C.ModelSink):
@@ -705,6 +754,46 @@ def antenna(sc):
     box(sc, (6.5, 14, 6.5), (9.5, 16, 9.5), T["lamp"], mode="fit")
 
 
+# ------------------------------------------------------------------ the base control panel: a desk 3 wide, three screens
+
+def desk(sc, x0, x1, keys=True, stick=False):
+    """A stretch of the desk from x0 to x1: a graphite cabinet, a frost-steel top, a keyboard."""
+    T = TEX
+    box(sc, (x0 + 0.5, 0, 4.5), (x1 - 0.5, 1, 5.5), T["cp_trim"], mode="fit")
+    box(sc, (x0 + 0.5, 0, 5), (x1 - 0.5, 11, 15.5), T["graphite"])
+    box(sc, (x0, 11, 2), (x1, 12.5, 15.5), T["cp_trim"])
+    if keys:
+        box(sc, (x0 + 2, 12.5, 3), (x1 - 2, 13.2, 9), T["keys"])
+    if stick:
+        cx = (x0 + x1) / 2
+        box(sc, (cx + 3, 12.5, 4), (cx + 6, 13.5, 7), T["graphite"], mode="fit")
+        box(sc, (cx + 4.1, 13.5, 5.1), (cx + 4.9, 17, 5.9), T["pole"], mode="fit")
+        box(sc, (cx + 3.8, 17, 4.8), (cx + 5.2, 18.4, 6.2), T["fin"], mode="fit")
+
+
+def monitor(sc, x0, lit=True):
+    """A monitor on a stand over the desk, its screen facing north at z 9.9 (the renderer draws the bars on it)."""
+    T = TEX
+    box(sc, (x0 + 6, 12.5, 11.5), (x0 + 10, 14, 13.5), T["cp_trim"], mode="fit")
+    box(sc, (x0 + 1.5, 14, 10), (x0 + 14.5, 28, 15), T["graphite"], mode="fit")
+    box(sc, (x0 + 2.5, 15.5, 9.9), (x0 + 13.5, 26.5, 10), T["cp_screen"], faces=("north",), mode="fit")
+    if lit:
+        box(sc, (x0 + 2.5, 15.5, 9.85), (x0 + 13.5, 26.5, 9.85), T["cp_screen_glow"], faces=("north",), mode="fit", emissive=True)
+
+
+def panel(sc, lit=True):
+    """The formed panel: the desk across x 0..48 (the heart's centre at (24, 8)), three monitors, a beacon on the
+    middle one, a cable tray behind."""
+    T = TEX
+    desk(sc, 0, 16)
+    desk(sc, 16, 32, stick=True)
+    desk(sc, 32, 48)
+    for k in range(3):
+        monitor(sc, k * 16, lit)
+    box(sc, (22, 28, 11.5), (26, 30.5, 13.5), T["beacon"], mode="fit")
+    box(sc, (0.5, 24, 15), (47.5, 25.5, 16), T["cp_trim"], mode="fit")
+
+
 def _els(fn):
     sink = C.ModelSink()
     fn(sink)
@@ -797,6 +886,9 @@ def loose_blocks():
             el["shade"] = False
             el["neoforge_data"] = {"block_light": 15, "sky_light": 15}
     out["mast_antenna"] = ant
+    out["panel_desk"] = block_model(_els(lambda sc: desk(sc, 0, 16)), T["graphite"])
+    out["panel_screen"] = block_model(_els(lambda sc: monitor(sc, 0, lit=False)), T["graphite"])
+    out["control_panel"] = block_model(_els(lambda sc: desk(sc, 0, 16, stick=True)), T["graphite"])
     return out
 
 
@@ -808,7 +900,8 @@ def write_models(repo):
     stats = {}
     for name, fn, offset, scale, particle in (("snow_melter", melter, MELTER_OFFSET, MELTER_SCALE, TEX["copper"]),
                                               ("weather_station", weather, WEATHER_OFFSET, WEATHER_SCALE, TEX["enamel"]),
-                                              ("radio_station", radio, RADIO_OFFSET, RADIO_SCALE, TEX["olive"])):
+                                              ("radio_station", radio, RADIO_OFFSET, RADIO_SCALE, TEX["olive"]),
+                                              ("control_panel", panel, PANEL_OFFSET, PANEL_SCALE, TEX["graphite"])):
         sink = GameSink()
         fn(sink, lit=True)
         for suffix, elements in (("", sink.main), ("_glow", sink.glow)):
@@ -872,6 +965,14 @@ def preview(out_dir, what=("melter", "weather")):
             img = sc.render(760, 1000, yaw=yaw, pitch=16, scale=3.4, center=(56, 88, 40), ambient=ambient, background=bg)
             img = FP.bloom(img, sc.last_glow) if tag == "night" else img.convert("RGB")
             img.save(os.path.join(out_dir, f"radio_{tag}.png"))
+    if "panel" in what:
+        for tag, ambient, bg in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255)), ("day", (0.95, 0.97, 1.0), (170, 196, 226, 255))):
+            sc = Scene(C.resolver())
+            C.ground(sc, -16, 64, -24, 40)
+            panel(sc, lit=True)
+            img = sc.render(900, 620, yaw=-24, pitch=18, scale=11, center=(24, 16, 8), ambient=ambient, background=bg)
+            img = FP.bloom(img, sc.last_glow) if tag == "night" else img.convert("RGB")
+            img.save(os.path.join(out_dir, f"panel_{tag}.png"))
     if "melter" not in what:
         return
     for tag, ambient, bg, yaw in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255), -34),

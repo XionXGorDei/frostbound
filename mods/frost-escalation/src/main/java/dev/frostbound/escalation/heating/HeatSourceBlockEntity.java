@@ -257,6 +257,11 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
         if (level instanceof ServerLevel server) server.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
+    /** One value of the window's data (D_*): for the base control panel. */
+    public int info(int index) {
+        return data.get(index);
+    }
+
     public HeatNetwork.Result network() {
         return network;
     }

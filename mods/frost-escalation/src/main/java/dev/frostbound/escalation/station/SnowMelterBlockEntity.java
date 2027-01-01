@@ -270,6 +270,10 @@ public class SnowMelterBlockEntity extends BlockEntity implements MenuProvider, 
 
     // ------------------------------------------------------------------ the machine
 
+    public int info(int index) {
+        return data.get(index);
+    }
+
     public boolean frozen() {
         return (flags & FLAG_FROZEN) != 0;
     }

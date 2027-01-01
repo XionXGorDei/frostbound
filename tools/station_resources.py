@@ -20,19 +20,22 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 HEARTS = {"snow_melter": ("melter_heart_front", NS + ":block/furnace_firebrick", NS + ":block/furnace_firebrick")}
 # hearts whose loose model is drawn by station_model.loose_blocks (a console, not a cube)
-MODEL_HEARTS = ["weather_station", "radio_station"]
+MODEL_HEARTS = ["weather_station", "radio_station", "control_panel"]
 PARTS = {"melter_part": {"firebrick": NS + ":block/furnace_firebrick", "grate": NS + ":block/furnace_grate",
                          "tank": S + "melter_tank", "hopper": S + "melter_iron"},
          "weather_part": {"mast": S + "ws_pole", "anemometer": S + "ws_cup", "shelter": S + "ws_roof", "gauge": S + "ws_pole"},
-         "radio_part": {"footing": S + "rd_concrete", "section": S + "rd_mast_red", "anchor": S + "rd_concrete"}}
+         "radio_part": {"footing": S + "rd_concrete", "section": S + "rd_mast_red", "anchor": S + "rd_concrete"},
+         "panel_part": {"desk": S + "cp_graphite", "screen": S + "cp_graphite"}}
 PART_BLOCKS = {"melter_part": {"firebrick": "furnace_firebrick", "grate": "furnace_grate", "tank": "melter_tank",
                                "hopper": "melter_hopper"},
                "weather_part": {"mast": "weather_mast", "anemometer": "anemometer", "shelter": "instrument_shelter",
                                 "gauge": "snow_gauge"},
-               "radio_part": {"footing": "mast_footing", "section": "mast_section", "anchor": "guy_anchor"}}
+               "radio_part": {"footing": "mast_footing", "section": "mast_section", "anchor": "guy_anchor"},
+               "panel_part": {"desk": "panel_desk", "screen": "panel_screen"}}
 OTHER = ["melter_tank", "melter_hopper"]
 # loose blocks with their own models (station_model.loose_blocks)
-MODELED = ["weather_mast", "anemometer", "instrument_shelter", "snow_gauge", "mast_footing", "mast_antenna", "guy_anchor"]
+MODELED = ["weather_mast", "anemometer", "instrument_shelter", "snow_gauge", "mast_footing", "mast_antenna", "guy_anchor",
+           "panel_desk", "panel_screen"]
 # the mast section: a model per paint, the item shows the red one
 PAINTED = ["mast_section"]
 
@@ -117,6 +120,42 @@ NAMES = {
         "gui.frostescalation.radio.tip.map": "Карта к выбранной руине за лист бумаги",
         "gui.frostescalation.radio.tip.caravan": "Позвать караван торговцев: 6 изумрудов, раз в неделю",
         "gui.frostescalation.radio.tip.range": "Секций мачты: %s. Каждая сверх шести — дальше",
+        "block.frostescalation.control_panel": "Пульт базы",
+        "block.frostescalation.control_panel.tooltip": "Собери пульт по схеме, подведи энергию и кликни пустой рукой. "
+                                                       "Вся база на одном экране: тепло, еда, вода, погода, связь.",
+        "block.frostescalation.panel_desk": "Стол пульта",
+        "block.frostescalation.panel_screen": "Монитор пульта",
+        "block.frostescalation.panel_part": "Пульт базы",
+        "container.frostescalation.control_panel": "Пульт базы",
+        "message.frostescalation.panel.formed": "Пульт базы собран",
+        "gui.frostescalation.panel.no_power": "Нет питания",
+        "gui.frostescalation.panel.empty": "Рядом нет машин",
+        "gui.frostescalation.panel.tab.all": "Всё",
+        "gui.frostescalation.panel.tab.heat": "Тепло",
+        "gui.frostescalation.panel.tab.life": "Еда и вода",
+        "gui.frostescalation.panel.tab.info": "Погода и связь",
+        "gui.frostescalation.panel.energy": "Энергия: %s%%",
+        "gui.frostescalation.panel.alerts": "Требуют внимания: %s",
+        "gui.frostescalation.panel.type.0": "Печь поселения",
+        "gui.frostescalation.panel.type.1": "Котельная",
+        "gui.frostescalation.panel.type.2": "Оттепель",
+        "gui.frostescalation.panel.type.3": "Батарея",
+        "gui.frostescalation.panel.type.4": "Теплица",
+        "gui.frostescalation.panel.type.5": "Снеготопка",
+        "gui.frostescalation.panel.type.6": "Метеостанция",
+        "gui.frostescalation.panel.type.7": "Радиовышка",
+        "gui.frostescalation.panel.type.8": "Криоконденсатор",
+        "gui.frostescalation.panel.tip.room": "Воздух в комнате: %s °C",
+        "gui.frostescalation.panel.tip.no_room": "Нет замкнутой комнаты",
+        "gui.frostescalation.panel.tip.fuel": "Топливо или энергия: %s%%, нагрузка %s%%",
+        "gui.frostescalation.panel.tip.growth": "Условия: %s%%, воздух %s °C",
+        "gui.frostescalation.panel.tip.water": "Вода: %s%%, котёл %s °C",
+        "gui.frostescalation.panel.tip.blizzard": "Метель через %s ч",
+        "gui.frostescalation.panel.tip.no_blizzard": "Метелей не видно",
+        "gui.frostescalation.panel.tip.radio": "Дальность %s%%, караван через %s ч",
+        "gui.frostescalation.panel.tip.nitrogen": "Азот: %s%%",
+        "gui.frostescalation.panel.tip.show": "Клик — показать в мире",
+        "gui.frostescalation.panel.m": "%s м",
         "gui.frostescalation.weather.dir.n": "север", "gui.frostescalation.weather.dir.ne": "северо-восток",
         "gui.frostescalation.weather.dir.e": "восток", "gui.frostescalation.weather.dir.se": "юго-восток",
         "gui.frostescalation.weather.dir.s": "юг", "gui.frostescalation.weather.dir.sw": "юго-запад",
@@ -202,6 +241,42 @@ NAMES = {
         "gui.frostescalation.radio.tip.map": "A map to the chosen ruin for a sheet of paper",
         "gui.frostescalation.radio.tip.caravan": "Call the traders' caravan: 6 emeralds, once a week",
         "gui.frostescalation.radio.tip.range": "Mast sections: %s. Each above six reaches further",
+        "block.frostescalation.control_panel": "Base Control Panel",
+        "block.frostescalation.control_panel.tooltip": "Build the panel by the plan, bring power and click it with an empty hand. "
+                                                       "The whole base on one screen: heat, food, water, weather, radio.",
+        "block.frostescalation.panel_desk": "Panel Desk",
+        "block.frostescalation.panel_screen": "Panel Monitor",
+        "block.frostescalation.panel_part": "Base Control Panel",
+        "container.frostescalation.control_panel": "Base Control Panel",
+        "message.frostescalation.panel.formed": "Base control panel built",
+        "gui.frostescalation.panel.no_power": "No power",
+        "gui.frostescalation.panel.empty": "No machines nearby",
+        "gui.frostescalation.panel.tab.all": "All",
+        "gui.frostescalation.panel.tab.heat": "Heat",
+        "gui.frostescalation.panel.tab.life": "Food and water",
+        "gui.frostescalation.panel.tab.info": "Weather and radio",
+        "gui.frostescalation.panel.energy": "Energy: %s%%",
+        "gui.frostescalation.panel.alerts": "Need attention: %s",
+        "gui.frostescalation.panel.type.0": "Settlement furnace",
+        "gui.frostescalation.panel.type.1": "Boiler house",
+        "gui.frostescalation.panel.type.2": "Thaw reactor",
+        "gui.frostescalation.panel.type.3": "Radiator",
+        "gui.frostescalation.panel.type.4": "Greenhouse",
+        "gui.frostescalation.panel.type.5": "Snow melter",
+        "gui.frostescalation.panel.type.6": "Weather station",
+        "gui.frostescalation.panel.type.7": "Radio mast",
+        "gui.frostescalation.panel.type.8": "Cryo condenser",
+        "gui.frostescalation.panel.tip.room": "Room air: %s °C",
+        "gui.frostescalation.panel.tip.no_room": "No closed room",
+        "gui.frostescalation.panel.tip.fuel": "Fuel or energy: %s%%, load %s%%",
+        "gui.frostescalation.panel.tip.growth": "Conditions: %s%%, air %s °C",
+        "gui.frostescalation.panel.tip.water": "Water: %s%%, vat %s °C",
+        "gui.frostescalation.panel.tip.blizzard": "A blizzard in %s h",
+        "gui.frostescalation.panel.tip.no_blizzard": "No blizzard in sight",
+        "gui.frostescalation.panel.tip.radio": "Range %s%%, caravan in %s h",
+        "gui.frostescalation.panel.tip.nitrogen": "Nitrogen: %s%%",
+        "gui.frostescalation.panel.tip.show": "Click to show it in the world",
+        "gui.frostescalation.panel.m": "%s m",
         "gui.frostescalation.weather.dir.n": "north", "gui.frostescalation.weather.dir.ne": "north-east",
         "gui.frostescalation.weather.dir.e": "east", "gui.frostescalation.weather.dir.se": "south-east",
         "gui.frostescalation.weather.dir.s": "south", "gui.frostescalation.weather.dir.sw": "south-west",
@@ -297,7 +372,8 @@ def write(repo):
         path = os.path.join(assets, f"lang/{lang}.json")
         current = json.load(open(path, encoding="utf-8"))
         for key in [k for k in current if (k.startswith("gui.frostescalation.melter.") or k.startswith("gui.frostescalation.weather.")
-                                           or k.startswith("gui.frostescalation.radio.")) and k not in names]:
+                                           or k.startswith("gui.frostescalation.radio.") or k.startswith("gui.frostescalation.panel."))
+                    and k not in names]:
             del current[key]
         current.update(names)
         write_json(path, current)
@@ -311,5 +387,6 @@ if __name__ == "__main__":
     SG.melter().save(os.path.join(gui, "snow_melter.png"))
     SG.weather().save(os.path.join(gui, "weather_station.png"))
     SG.radio().save(os.path.join(gui, "radio_station.png"))
+    SG.panel().save(os.path.join(gui, "control_panel.png"))
     write(repo)
     print("ok")

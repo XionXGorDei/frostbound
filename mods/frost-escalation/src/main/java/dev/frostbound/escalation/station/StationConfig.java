@@ -20,6 +20,7 @@ public final class StationConfig {
     public static final ModConfigSpec.IntValue RADIO_BASE_RANGE, RADIO_RANGE_PER_SECTION, RADIO_MAX_SECTIONS, RADIO_CARAVAN_COOLDOWN,
             RADIO_CARAVAN_STAY;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> RADIO_MAP_COST, RADIO_CARAVAN_COST;
+    public static final ModConfigSpec.IntValue PANEL_ENERGY, PANEL_RADIUS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -49,6 +50,9 @@ public final class StationConfig {
                 o -> o instanceof String);
         RADIO_CARAVAN_COOLDOWN = b.comment("Ticks between two caravans of one mast (24000 = a day)").defineInRange("caravanCooldown", 168000, 0, 10000000);
         RADIO_CARAVAN_STAY = b.comment("How long the caravan stays, ticks").defineInRange("caravanStay", 48000, 1200, 1000000);
+        b.pop().push("panel");
+        PANEL_ENERGY = b.comment("Energy the base control panel uses, FE a tick").defineInRange("energyPerTick", 40, 0, 100000);
+        PANEL_RADIUS = b.comment("How far around it the panel watches machines (loaded chunks only), blocks").defineInRange("radius", 128, 8, 512);
         b.pop();
         SPEC = b.build();
     }

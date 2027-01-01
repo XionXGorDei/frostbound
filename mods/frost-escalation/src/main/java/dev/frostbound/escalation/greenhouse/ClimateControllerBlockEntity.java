@@ -363,6 +363,11 @@ public class ClimateControllerBlockEntity extends BlockEntity implements MenuPro
     }
 
     /** For the test command. */
+    /** One value of the window's data (flags = 1, air x10 = 2, conditions = D_CONDITIONS): for the base control panel. */
+    public int info(int index) {
+        return data.get(index);
+    }
+
     public String summary() {
         return String.format(java.util.Locale.ROOT, "tier %d | room %d air, closure %.0f%% | air %s C, out %.1f C | light %.0f%% | humidity %.0f%% "
                         + "(water %d, humidifiers %d, sprinklers %d) | growth %.0f%% | crops %d, beds %d", tier, room.volume(), closure * 100,

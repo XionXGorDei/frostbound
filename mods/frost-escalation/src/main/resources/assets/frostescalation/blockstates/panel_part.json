@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "kind=desk": {
+      "model": "frostescalation:block/panel_part_desk"
+    },
+    "kind=screen": {
+      "model": "frostescalation:block/panel_part_screen"
+    }
+  }
+}

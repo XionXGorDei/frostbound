@@ -129,6 +129,10 @@ public class WeatherStationBlockEntity extends BlockEntity implements MenuProvid
         }
     }
 
+    public int info(int index) {
+        return data.get(index);
+    }
+
     public int signal() {
         return signal;
     }

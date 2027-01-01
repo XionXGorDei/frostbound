@@ -271,6 +271,10 @@ public class RadioBlockEntity extends BlockEntity implements MenuProvider, Forme
         server.playSound(null, spot, SoundEvents.WANDERING_TRADER_YES, SoundSource.NEUTRAL, 1f, 1f);
     }
 
+    public int info(int index) {
+        return data.get(index);
+    }
+
     /** The range of a working radio mast within 48 blocks of a position, 0 if there is none (for weather stations). */
     public static int rangeNear(Level level, BlockPos pos) {
         Map<BlockPos, Integer> masts = MASTS.get(level.dimension());

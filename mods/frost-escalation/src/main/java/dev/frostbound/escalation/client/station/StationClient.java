@@ -20,6 +20,7 @@ public final class StationClient {
         event.registerBlockEntityRenderer(Stations.MELTER_BE.get(), ctx -> new SnowMelterRenderer());
         event.registerBlockEntityRenderer(Stations.WEATHER_BE.get(), ctx -> new WeatherStationRenderer());
         event.registerBlockEntityRenderer(Stations.RADIO_BE.get(), ctx -> new RadioRenderer());
+        event.registerBlockEntityRenderer(Stations.PANEL_BE.get(), ctx -> new ControlPanelRenderer());
     }
 
     private static void models(ModelEvent.RegisterAdditional event) {
@@ -27,11 +28,13 @@ public final class StationClient {
         StationRenderer.models("weather_station").forEach(event::register);
         WeatherStationRenderer.parts().forEach(event::register);
         StationRenderer.models("radio_station").forEach(event::register);
+        StationRenderer.models("control_panel").forEach(event::register);
     }
 
     private static void screens(RegisterMenuScreensEvent event) {
         event.register(Stations.MELTER_MENU.get(), SnowMelterScreen::new);
         event.register(Stations.WEATHER_MENU.get(), WeatherScreen::new);
         event.register(Stations.RADIO_MENU.get(), RadioScreen::new);
+        event.register(Stations.PANEL_MENU.get(), ControlPanelScreen::new);
     }
 }
