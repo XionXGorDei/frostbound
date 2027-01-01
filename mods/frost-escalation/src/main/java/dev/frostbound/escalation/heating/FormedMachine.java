@@ -21,6 +21,11 @@ public interface FormedMachine {
     /** The machine is gone or taken apart: drop whatever it registered in the world (rooms, zones). */
     default void forget() {}
 
+    /** The whole formed machine, for the renderer's culling; null = just the heart. */
+    default net.minecraft.world.phys.AABB renderBox() {
+        return null;
+    }
+
     /** Tier 1..3, for the renderer. */
     default int tier() {
         return 1;

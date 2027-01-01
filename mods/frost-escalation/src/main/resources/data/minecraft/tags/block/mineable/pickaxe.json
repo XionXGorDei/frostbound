@@ -47,6 +47,12 @@
     "frostescalation:anemometer",
     "frostescalation:instrument_shelter",
     "frostescalation:snow_gauge",
-    "frostescalation:weather_part"
+    "frostescalation:weather_part",
+    "frostescalation:radio_station",
+    "frostescalation:mast_footing",
+    "frostescalation:mast_antenna",
+    "frostescalation:guy_anchor",
+    "frostescalation:mast_section",
+    "frostescalation:radio_part"
   ]
 }

@@ -126,6 +126,34 @@ def weather():
     return w.img
 
 
+ANTENNA = ["...x...", "x..x..x", ".x.x.x.", "..xxx..", "...x...", "...x...", "..x.x..", ".x...x."]
+
+
+def radio():
+    """Radio station: 176 x 124, no inventory. A round radar scope (centre (52, 64), radius 40), an info box
+    (x 100..168, y 18..56) and three buttons (x 100..167, y 62 / 78 / 94, 68 x 13; sprites at v 130 / 143 / 156)."""
+    w = G.Win(176, 124, (6, 15, 169, 119))
+    d = w.d
+    cx, cy, r = 52, 64, 40
+    d.ellipse((cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4), fill="#5C3E1A")
+    d.ellipse((cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), fill="#C9963F")
+    d.ellipse((cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1), fill="#15110F")
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill="#0B1F14")
+    for rr, col in ((27, "#1E4A30"), (13, "#1E4A30")):
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=col)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline="#2F6A45")
+    d.line((cx - r + 2, cy, cx + r - 2, cy), fill="#173A26")
+    d.line((cx, cy - r + 2, cx, cy + r - 2), fill="#173A26")
+    d.point((cx, cy - r - 2), fill="#F0CF7E")
+    w.sprite(cx - 3, cy - 3, ["..x..", "..x..", "xxxxx", "..x..", "..x.."], {"x": "#4FA070"})
+    w.bevel(100, 18, 167, 56, "#1A1614", G.P_LIGHT, G.P_DARK, inset=True)
+    w.sprite(103, 21, ANTENNA, {"x": "#8E877C"})
+    for y in (62, 78, 94):
+        d.rectangle((100, y, 167, y + 12), fill=G.LINE)
+    w.buttons(68, 130)
+    return w.img
+
+
 def preview(img, out_dir, name):
     os.makedirs(out_dir, exist_ok=True)
     img.crop((0, 0, 176, 166)).resize((176 * 3, 166 * 3), Image.NEAREST).save(os.path.join(out_dir, name + "_x3.png"))
@@ -141,7 +169,7 @@ def main():
     repo = args[0] if args else os.path.dirname(HERE)
     gui = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     os.makedirs(gui, exist_ok=True)
-    for name, fn in (("snow_melter", melter), ("weather_station", weather)):
+    for name, fn in (("snow_melter", melter), ("weather_station", weather), ("radio_station", radio)):
         img = fn()
         img.save(os.path.join(gui, f"{name}.png"))
         if out:

@@ -120,7 +120,8 @@ public class WeatherStationBlockEntity extends BlockEntity implements MenuProvid
     }
 
     private void warn(ServerLevel level, Component message) {
-        double r = StationConfig.WEATHER_WARN_RADIUS.get();
+        // a radio mast near the station carries its warnings as far as it reaches
+        double r = Math.max(StationConfig.WEATHER_WARN_RADIUS.get(), RadioBlockEntity.rangeNear(level, worldPosition));
         for (ServerPlayer player : level.players()) {
             if (player.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY(), worldPosition.getZ() + 0.5) > r * r) continue;
             player.displayClientMessage(message, false);
@@ -161,6 +162,7 @@ public class WeatherStationBlockEntity extends BlockEntity implements MenuProvid
         return new WeatherMenu(id, inventory, worldPosition, data);
     }
 
+    @Override
     public AABB renderBox() {
         return new AABB(worldPosition).inflate(2, 0, 3).expandTowards(0, 6, 0);
     }

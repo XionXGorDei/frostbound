@@ -283,6 +283,7 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
     }
 
     /** The whole formed machine, for the renderer's culling. */
+    @Override
     public AABB renderBox() {
         return new AABB(worldPosition).inflate(4, 0, 4).expandTowards(0, 8, 0).expandTowards(0, -1, 0);
     }

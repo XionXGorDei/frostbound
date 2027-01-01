@@ -336,6 +336,7 @@ public class SnowMelterBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     /** The whole formed machine, for the renderer's culling. */
+    @Override
     public AABB renderBox() {
         return new AABB(worldPosition).inflate(2, 0, 3).expandTowards(0, 4, 0);
     }

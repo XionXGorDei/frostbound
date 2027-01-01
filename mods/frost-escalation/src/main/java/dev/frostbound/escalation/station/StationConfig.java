@@ -17,6 +17,9 @@ public final class StationConfig {
     public static final ModConfigSpec.DoubleValue MELTER_FIRE, MELTER_RATE, MELTER_COLLECT, MELTER_COLLECT_BLIZZARD;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MELTER_YIELDS;
     public static final ModConfigSpec.IntValue WEATHER_WARN_AHEAD, WEATHER_WARN_RADIUS, WEATHER_NIGHT_AHEAD;
+    public static final ModConfigSpec.IntValue RADIO_BASE_RANGE, RADIO_RANGE_PER_SECTION, RADIO_MAX_SECTIONS, RADIO_CARAVAN_COOLDOWN,
+            RADIO_CARAVAN_STAY;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> RADIO_MAP_COST, RADIO_CARAVAN_COST;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -36,6 +39,16 @@ public final class StationConfig {
                 .defineInRange("warnAheadTicks", 2400, 0, 48000);
         WEATHER_NIGHT_AHEAD = b.comment("... and this many ticks before the Frost Night").defineInRange("nightWarnAheadTicks", 6000, 0, 96000);
         WEATHER_WARN_RADIUS = b.comment("How far from the station players hear its warnings, blocks").defineInRange("warnRadius", 96, 0, 1024);
+        b.pop().push("radio");
+        RADIO_BASE_RANGE = b.comment("Range of a radio mast of six sections with an antenna, blocks").defineInRange("baseRange", 512, 16, 100000);
+        RADIO_RANGE_PER_SECTION = b.comment("... and each section more").defineInRange("rangePerSection", 128, 0, 100000);
+        RADIO_MAX_SECTIONS = b.comment("Sections that still add range").defineInRange("maxSections", 20, 6, 256);
+        RADIO_MAP_COST = b.comment("A map to a found ruin costs: \"id\", \"id*count\" or \"#tag*count\" (from the pockets)")
+                .defineList("mapCost", List.of("minecraft:paper"), o -> o instanceof String);
+        RADIO_CARAVAN_COST = b.comment("Calling the traders' caravan costs").defineList("caravanCost", List.of("minecraft:emerald*6"),
+                o -> o instanceof String);
+        RADIO_CARAVAN_COOLDOWN = b.comment("Ticks between two caravans of one mast (24000 = a day)").defineInRange("caravanCooldown", 168000, 0, 10000000);
+        RADIO_CARAVAN_STAY = b.comment("How long the caravan stays, ticks").defineInRange("caravanStay", 48000, 1200, 1000000);
         b.pop();
         SPEC = b.build();
     }

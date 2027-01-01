@@ -34,6 +34,10 @@ R = C.RAMP
 MELTER_OFFSET, MELTER_SCALE = (16.0, 16.0, 16.0), 2.0
 WEATHER_OFFSET, WEATHER_SCALE = (16.0, 16.0, 0.0), 3.0
 PART_OFFSET = (-8.0, 0.0, -8.0)
+RADIO_OFFSET, RADIO_SCALE = (16.0, 16.0, 0.0), 3.0
+OLIVE = C.R("262a1b 343a25 454c30 57603d 6b754c 838d60 a2ab7e c3c9a0")
+SIGNAL = C.R("3a0c0a 5e1410 8a1c16 b0261c cc3a2a e0604a f09a84 fac8bc")
+CONCRETE = C.R("3e3f42 55575b 6c6e73 83858a 9a9ca0 b0b2b5 c6c7c9 dcdddf")
 
 
 def put(name, c):
@@ -383,11 +387,84 @@ def textures():
     c.fill(0, 0, 15, 2, R["fire"][4])
     c.fill(0, 13, 15, 15, R["fire"][1])
     T["fin"] = put("ws_fin", c)
+
+    # ---- radio mast
+    ol, sg, cc = OLIVE, SIGNAL, CONCRETE
+    # olive steel of the radio set: a panel with bevelled edges and four screws
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, ol[1])
+    bevel(c, 1, 1, 14, 14, ol, 3, outline=False)
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        c.px(x, y, ol[6])
+    T["olive"] = put("rd_olive", c)
+
+    # front of the radio set: a tuning scale (dark glass), two knobs, toggles, a speaker grille
+    def front(lit):
+        c = Canvas(16, 16)
+        c.fill(0, 0, 15, 15, ol[1])
+        bevel(c, 1, 1, 14, 14, ol, 3, outline=False)
+        c.fill(2, 2, 13, 6, so[0] if not lit else (60, 30, 8))
+        for x in range(3, 13, 2):
+            c.px(x, 3, (255, 200, 110) if lit else so[3])
+        c.fill(2, 5, 13, 5, (255, 210, 120) if lit else so[2])
+        c.px(8, 2, R["fire"][3])
+        c.px(8, 3, R["fire"][3])
+        c.px(8, 4, R["fire"][3])
+        for cx in (4, 11):
+            c.fill(cx - 1, 8, cx + 1, 10, so[1])
+            c.px(cx - 1, 8, so[4])
+            c.px(cx, 8, (230, 230, 220))
+        for x in (6, 8):
+            c.px(x, 9, R["steel"][6])
+            c.px(x, 10, so[1])
+        for y in (12, 13):
+            for x in range(3, 13, 2):
+                c.px(x, y, so[0])
+        return c
+    T["radio_front"] = put("rd_front", front(False))
+    T["radio_front_glow"] = put("rd_front_glow", front(True))
+
+    # black bakelite (headphones, key base)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, so[1])
+    c.fill(0, 0, 15, 2, so[3])
+    T["bakelite"] = put("rd_bakelite", c)
+
+    # clean concrete: big calm area, a seam, a chipped corner
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, cc[4])
+    c.fill(0, 0, 15, 0, cc[6])
+    c.fill(0, 0, 0, 15, cc[5])
+    c.fill(0, 15, 15, 15, cc[2])
+    c.fill(15, 0, 15, 15, cc[3])
+    c.fill(0, 8, 15, 8, cc[3])
+    c.px(13, 13, cc[3])
+    c.px(12, 14, cc[3])
+    c.px(3, 4, cc[5])
+    T["concrete"] = put("rd_concrete", c)
+
+    # mast paint: signal red and white, lit on top
+    for name, r in (("red", sg), ("white", en)):
+        c = Canvas(16, 16)
+        base = 4 if name == "red" else 6
+        for x in range(16):
+            k = x / 15
+            c.fill(x, 0, x, 15, r[base + 1] if k < 0.3 else (r[base] if k < 0.75 else r[base - 1]))
+        c.fill(0, 0, 15, 0, r[min(7, base + 2)])
+        T["mast_" + name] = put("rd_mast_" + name, c)
+
+    # white porcelain insulator
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, en[6])
+    for y in (3, 8, 13):
+        c.fill(0, y, 15, y, en[4])
+    T["insulator"] = put("rd_insulator", c)
     return T
 
 
 TEX = textures()
-OFF = {TEX["door_glow"]: None, TEX["screen_glow"]: TEX["screen"], TEX["lamp"]: TEX["lamp_off"]}
+OFF = {TEX["door_glow"]: None, TEX["screen_glow"]: TEX["screen"], TEX["lamp"]: TEX["lamp_off"],
+       TEX["radio_front_glow"]: TEX["radio_front"]}
 
 
 class GameSink(C.ModelSink):
@@ -540,6 +617,94 @@ def weather(sc, lit=True, parts=False):
             sc.add({"elements": [el]})
 
 
+# ------------------------------------------------------------------ the radio mast: the station, the footing, three anchors
+
+def radio_console(sc, ox=0.0, oz=0.0, lit=True):
+    """The radio station: an olive steel desk, the radio set on it with a glowing tuning scale, headphones, a key."""
+    T = TEX
+    X, Z = (lambda v: ox + v), (lambda v: oz + v)
+    box(sc, (X(1), 0, Z(2)), (X(15), 1.2, Z(15)), T["trim"], mode="fit")
+    box(sc, (X(1.5), 1.2, Z(2.5)), (X(14.5), 8.5, Z(14.5)), T["olive"], mode="fit")
+    for dx in (2, 11):
+        box(sc, (X(dx), 2, Z(2.2)), (X(dx + 3), 7.5, Z(2.5)), T["trim"], mode="fit")
+    box(sc, (X(1), 8.5, Z(1.5)), (X(15), 9.5, Z(15)), T["trim"], mode="fit")
+    box(sc, (X(2.5), 9.5, Z(6)), (X(13.5), 18, Z(14)), {"north": T["radio_front"], "side": T["olive"], "up": T["olive"]},
+        mode="fit")
+    if lit:
+        box(sc, (X(2.5), 9.5, Z(5.95)), (X(13.5), 18, Z(5.95)), T["radio_front_glow"], faces=("north",), mode="fit",
+            emissive=True)
+    box(sc, (X(2), 18, Z(5.5)), (X(14), 18.8, Z(14.5)), T["trim"], mode="fit")
+    # headphones on top: a band and two cups
+    box(sc, (X(5), 18.8, Z(9.5)), (X(11), 19.5, Z(10.5)), T["bakelite"], mode="fit")
+    for cx in (4.5, 10.5):
+        box(sc, (X(cx), 18.8, Z(8.5)), (X(cx + 1.6), 21, Z(11.5)), T["bakelite"], mode="fit")
+    # the key on the desk in front of the set
+    box(sc, (X(9), 9.5, Z(2.5)), (X(13), 10.2, Z(5)), T["bakelite"], mode="fit")
+    box(sc, (X(10.2), 10.2, Z(3.2)), (X(11.8), 10.8, Z(4.6)), T["brass"], mode="fit")
+    box(sc, (X(10.6), 10.8, Z(3.6)), (X(11.4), 11.6, Z(4.2)), T["bakelite"], mode="fit")
+    # a logbook
+    box(sc, (X(3), 9.5, Z(2.5)), (X(7), 10.2, Z(5)), T["paper"], mode="fit")
+
+
+def anchor(sc, cx, cz, towards, lit=False):
+    """A concrete guy anchor with an eye bolt and a turnbuckle leaning to the mast (towards = unit (x, z))."""
+    T = TEX
+    box(sc, (cx - 5, 0, cz - 5), (cx + 5, 7, cz + 5), T["concrete"], mode="fit")
+    box(sc, (cx - 3, 7, cz - 3), (cx + 3, 7.6, cz + 3), T["angle"], mode="fit")
+    ex, ez = cx + towards[0] * 1.5, cz + towards[1] * 1.5
+    box(sc, (ex - 1, 7.6, ez - 1), (ex + 1, 9.6, ez + 1), T["band"], mode="fit")
+
+
+def footing(sc, cx, cz):
+    T = TEX
+    box(sc, (cx - 8, 0, cz - 8), (cx + 8, 13, cz + 8), T["concrete"], mode="fit")
+    box(sc, (cx - 5.5, 13, cz - 5.5), (cx + 5.5, 14.5, cz + 5.5), T["angle"], mode="fit")
+    for bx, bz in ((-4.2, -4.2), (3.2, -4.2), (-4.2, 3.2), (3.2, 3.2)):
+        box(sc, (cx + bx, 14.5, cz + bz), (cx + bx + 1, 15.5, cz + bz + 1), T["band"], mode="fit")
+
+
+def radio(sc, lit=True):
+    """The formed station: the console at x 48..64, z 0..16 (the heart's centre at (56, 8)), the footing at (56, 24),
+    anchors at (8, 24), (104, 24) and (56, 72). The sections and the antenna are their own blocks; the guy wires are
+    drawn by the renderer."""
+    radio_console(sc, 48, 0, lit)
+    footing(sc, 56, 24)
+    anchor(sc, 8, 24, (1, 0))
+    anchor(sc, 104, 24, (-1, 0))
+    anchor(sc, 56, 72, (0, -1))
+
+
+def mast_section(sc, paint):
+    """A lattice section: four corner posts, frames at the foot and the middle, X braces on every face."""
+    T = TEX
+    t = T["mast_" + paint]
+    for x0, z0 in ((2, 2), (12, 2), (2, 12), (12, 12)):
+        box(sc, (x0, 0, z0), (x0 + 2, 16, z0 + 2), t, mode="fit")
+    for y in (0, 8):
+        box(sc, (4, y, 2.5), (12, y + 1, 3.5), t, mode="fit")
+        box(sc, (4, y, 12.5), (12, y + 1, 13.5), t, mode="fit")
+        box(sc, (2.5, y, 4), (3.5, y + 1, 12), t, mode="fit")
+        box(sc, (12.5, y, 4), (13.5, y + 1, 12), t, mode="fit")
+    for yc in (4.4, 12.4):
+        for ang in (45, -45):
+            for z in (3, 13):
+                box(sc, (3.2, yc - 0.4, z - 0.4), (12.8, yc + 0.4, z + 0.4), t, mode="fit", rot=("z", ang, (8, yc, z)))
+            for x in (3, 13):
+                box(sc, (x - 0.4, yc - 0.4, 3.2), (x + 0.4, yc + 0.4, 12.8), t, mode="fit", rot=("x", ang, (x, yc, 8)))
+
+
+def antenna(sc):
+    """The antenna on top of the mast: a base plate, a whip, two crossbars with insulators, a red lamp."""
+    T = TEX
+    box(sc, (3, 0, 3), (13, 1, 13), T["angle"], mode="fit")
+    box(sc, (7.2, 1, 7.2), (8.8, 14, 8.8), T["pole"], mode="fit")
+    box(sc, (1.5, 6, 7.5), (14.5, 6.8, 8.5), T["pole"], mode="fit")
+    box(sc, (7.5, 10, 1.5), (8.5, 10.8, 14.5), T["pole"], mode="fit")
+    for x, z, y in ((1, 7.2, 5.6), (13.6, 7.2, 5.6), (7.2, 1, 9.6), (7.2, 13.6, 9.6)):
+        box(sc, (x, y, z), (x + 1.6, y + 1.6, z + 1.6), T["insulator"], mode="fit")
+    box(sc, (6.5, 14, 6.5), (9.5, 16, 9.5), T["lamp"], mode="fit")
+
+
 def _els(fn):
     sink = C.ModelSink()
     fn(sink)
@@ -611,6 +776,27 @@ def loose_blocks():
     def heart(sc):
         console(sc, 0, 0, lit=False)
     out["weather_station"] = block_model(_els(heart), T["enamel"])
+
+    def radio_heart(sc):
+        radio_console(sc, 0, 0, lit=False)
+    out["radio_station"] = block_model(_els(radio_heart), T["olive"])
+
+    def foot(sc):
+        footing(sc, 8, 8)
+    out["mast_footing"] = block_model(_els(foot), T["concrete"])
+
+    def guy(sc):
+        anchor(sc, 8, 8, (0, -1))
+    out["guy_anchor"] = block_model(_els(guy), T["concrete"])
+    out["mast_section_red"] = block_model(_els(lambda sc: mast_section(sc, "red")), T["mast_red"])
+    out["mast_section_white"] = block_model(_els(lambda sc: mast_section(sc, "white")), T["mast_white"])
+    ant = block_model(_els(antenna), T["pole"])
+    # the lamp glows by itself (NeoForge element light)
+    for el in ant["elements"]:
+        if any(f["texture"] == "#" + k for f in el["faces"].values() for k, v in ant["textures"].items() if v == T["lamp"]):
+            el["shade"] = False
+            el["neoforge_data"] = {"block_light": 15, "sky_light": 15}
+    out["mast_antenna"] = ant
     return out
 
 
@@ -621,7 +807,8 @@ def write_models(repo):
     os.makedirs(out, exist_ok=True)
     stats = {}
     for name, fn, offset, scale, particle in (("snow_melter", melter, MELTER_OFFSET, MELTER_SCALE, TEX["copper"]),
-                                              ("weather_station", weather, WEATHER_OFFSET, WEATHER_SCALE, TEX["enamel"])):
+                                              ("weather_station", weather, WEATHER_OFFSET, WEATHER_SCALE, TEX["enamel"]),
+                                              ("radio_station", radio, RADIO_OFFSET, RADIO_SCALE, TEX["olive"])):
         sink = GameSink()
         fn(sink, lit=True)
         for suffix, elements in (("", sink.main), ("_glow", sink.glow)):
@@ -666,6 +853,25 @@ def preview(out_dir, what=("melter", "weather")):
             img = sc.render(760, 900, yaw=yaw, pitch=20, scale=6.4, center=(24, 40, 16), ambient=ambient, background=bg)
             img = FP.bloom(img, sc.last_glow) if tag == "night" else img.convert("RGB")
             img.save(os.path.join(out_dir, f"weather_{tag}.png"))
+    if "radio" in what:
+        for tag, ambient, bg, yaw in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255), -34),
+                                      ("day", (0.95, 0.97, 1.0), (170, 196, 226, 255), -34)):
+            sc = Scene(C.resolver())
+            C.ground(sc, -16, 128, -16, 96)
+            radio(sc, lit=True)
+            from model_render import translate
+            for k in range(9):
+                sub = Scene(sc.resolver)
+                mast_section(sub, "red" if k % 2 == 0 else "white")
+                for quads, emissive, tint in sub.items:
+                    sc.items.append(([(q[0] + [48, 16 + 16 * k, 16], q[1], q[2], q[3], q[4]) for q in quads], emissive, tint))
+            sub = Scene(sc.resolver)
+            antenna(sub)
+            for i, (quads, emissive, tint) in enumerate(sub.items):
+                sc.items.append(([(q[0] + [48, 16 + 16 * 9, 16], q[1], q[2], q[3], q[4]) for q in quads], i == len(sub.items) - 1, tint))
+            img = sc.render(760, 1000, yaw=yaw, pitch=16, scale=3.4, center=(56, 88, 40), ambient=ambient, background=bg)
+            img = FP.bloom(img, sc.last_glow) if tag == "night" else img.convert("RGB")
+            img.save(os.path.join(out_dir, f"radio_{tag}.png"))
     if "melter" not in what:
         return
     for tag, ambient, bg, yaw in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255), -34),

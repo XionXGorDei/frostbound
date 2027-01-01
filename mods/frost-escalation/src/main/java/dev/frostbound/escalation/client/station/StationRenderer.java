@@ -86,6 +86,17 @@ public class StationRenderer<T extends BlockEntity & FormedMachine> implements B
         pose.popPose();
     }
 
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(T be) {
+        var box = be.renderBox();
+        return box != null ? box : BlockEntityRenderer.super.getRenderBoundingBox(be);
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 128;
+    }
+
     /** Moving or changing parts, drawn in pixels of the structure. */
     protected void extra(T be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, Rotation rotation) {}
 

@@ -99,6 +99,22 @@ public final class Stations {
     public static final DeferredBlock<WeatherStationPartBlock> WEATHER_PART = BLOCKS.registerBlock("weather_part",
             WeatherStationPartBlock::new, part(MapColor.METAL));
 
+    // the radio mast
+    public static final VoxelShape ANTENNA_SHAPE = Block.box(5, 0, 5, 11, 16, 11), ANCHOR_SHAPE = Block.box(3, 0, 3, 13, 8, 13);
+    public static final DeferredBlock<RadioHeartBlock> RADIO_HEART = BLOCKS.registerBlock("radio_station", RadioHeartBlock::new,
+            metal(MapColor.COLOR_GREEN).noOcclusion().pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<Block> MAST_FOOTING = BLOCKS.registerSimpleBlock("mast_footing",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f, 9f).sound(SoundType.STONE).requiresCorrectToolForDrops());
+    public static final DeferredBlock<MastSectionBlock> MAST_SECTION = BLOCKS.registerBlock("mast_section", MastSectionBlock::new,
+            metal(MapColor.COLOR_RED).noOcclusion());
+    public static final DeferredBlock<ShapedBlock> MAST_ANTENNA = BLOCKS.registerBlock("mast_antenna", p -> new ShapedBlock(p, ANTENNA_SHAPE),
+            metal(MapColor.COLOR_RED).noOcclusion().lightLevel(s -> 9));
+    public static final DeferredBlock<ShapedBlock> GUY_ANCHOR = BLOCKS.registerBlock("guy_anchor", p -> new ShapedBlock(p, ANCHOR_SHAPE),
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f, 9f).sound(SoundType.STONE).requiresCorrectToolForDrops()
+                    .noOcclusion());
+    public static final DeferredBlock<RadioPartBlock> RADIO_PART = BLOCKS.registerBlock("radio_part", RadioPartBlock::new,
+            part(MapColor.STONE));
+
     public static final DeferredItem<BlockItem> MELTER_HEART_ITEM = ITEMS.registerItem("snow_melter",
             p -> new MachineHeartItem(MELTER_HEART.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> MELTER_TANK_ITEM = ITEMS.registerSimpleBlockItem(MELTER_TANK);
@@ -109,6 +125,12 @@ public final class Stations {
     public static final DeferredItem<BlockItem> ANEMOMETER_ITEM = ITEMS.registerSimpleBlockItem(ANEMOMETER);
     public static final DeferredItem<BlockItem> INSTRUMENT_SHELTER_ITEM = ITEMS.registerSimpleBlockItem(INSTRUMENT_SHELTER);
     public static final DeferredItem<BlockItem> SNOW_GAUGE_ITEM = ITEMS.registerSimpleBlockItem(SNOW_GAUGE);
+    public static final DeferredItem<BlockItem> RADIO_HEART_ITEM = ITEMS.registerItem("radio_station",
+            p -> new MachineHeartItem(RADIO_HEART.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> MAST_FOOTING_ITEM = ITEMS.registerSimpleBlockItem(MAST_FOOTING);
+    public static final DeferredItem<BlockItem> MAST_SECTION_ITEM = ITEMS.registerSimpleBlockItem(MAST_SECTION);
+    public static final DeferredItem<BlockItem> MAST_ANTENNA_ITEM = ITEMS.registerSimpleBlockItem(MAST_ANTENNA);
+    public static final DeferredItem<BlockItem> GUY_ANCHOR_ITEM = ITEMS.registerSimpleBlockItem(GUY_ANCHOR);
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SnowMelterBlockEntity>> MELTER_BE = BLOCK_ENTITIES.register(
@@ -118,6 +140,11 @@ public final class Stations {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeatherStationBlockEntity>> WEATHER_BE = BLOCK_ENTITIES.register(
             "weather_station", () -> BlockEntityType.Builder.of(WeatherStationBlockEntity::new, WEATHER_HEART.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioBlockEntity>> RADIO_BE = BLOCK_ENTITIES.register(
+            "radio_station", () -> BlockEntityType.Builder.of(RadioBlockEntity::new, RADIO_HEART.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<RadioMenu>> RADIO_MENU =
+            MENUS.register("radio_station", () -> IMenuTypeExtension.create(RadioMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<WeatherMenu>> WEATHER_MENU =
             MENUS.register("weather_station", () -> IMenuTypeExtension.create(WeatherMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<SnowMelterMenu>> MELTER_MENU =
@@ -128,6 +155,9 @@ public final class Stations {
 
     public static final Multiblock<WeatherKind> WEATHER_PATTERN = new Multiblock<>(WeatherKind.pattern(), new BlockPos(0, 2, 1),
             WEATHER_HEART, WEATHER_PART, WeatherStationPartBlock.KIND);
+
+    public static final Multiblock<RadioKind> RADIO_PATTERN = new Multiblock<>(RadioKind.pattern(), new BlockPos(0, 3, 1),
+            RADIO_HEART, RADIO_PART, RadioPartBlock.KIND);
 
     private Stations() {}
 
@@ -170,7 +200,8 @@ public final class Stations {
     private static void addToTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
         for (DeferredItem<?> item : new DeferredItem<?>[] {MELTER_HEART_ITEM, MELTER_TANK_ITEM, MELTER_HOPPER_ITEM, WEATHER_HEART_ITEM,
-                WEATHER_MAST_ITEM, ANEMOMETER_ITEM, INSTRUMENT_SHELTER_ITEM, SNOW_GAUGE_ITEM}) {
+                WEATHER_MAST_ITEM, ANEMOMETER_ITEM, INSTRUMENT_SHELTER_ITEM, SNOW_GAUGE_ITEM, RADIO_HEART_ITEM, MAST_FOOTING_ITEM,
+                MAST_SECTION_ITEM, MAST_ANTENNA_ITEM, GUY_ANCHOR_ITEM}) {
             event.accept(item);
         }
     }
@@ -199,6 +230,19 @@ public final class Stations {
                 .then(Commands.literal("build").then(Commands.argument("machine", StringArgumentType.word())
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
                                 .then(Commands.argument("facing", StringArgumentType.word()).executes(Stations::build)))))
+                .then(Commands.literal("radio").then(Commands.literal("info").executes(ctx -> {
+                    RadioBlockEntity r = nearest(ctx, RadioBlockEntity.class);
+                    if (r == null) return 0;
+                    String text = "Radio " + r.getBlockPos().toShortString() + " | " + r.summary();
+                    ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+                    return 1;
+                })).then(Commands.literal("scan").executes(ctx -> {
+                    RadioBlockEntity r = nearest(ctx, RadioBlockEntity.class);
+                    if (r == null) return 0;
+                    r.scan(ctx.getSource().getLevel());
+                    ctx.getSource().sendSuccess(() -> Component.literal("Scanning"), false);
+                    return 1;
+                })))
                 .then(Commands.literal("weather").then(Commands.literal("info").executes(ctx -> {
                     WeatherStationBlockEntity w = nearest(ctx, WeatherStationBlockEntity.class);
                     if (w == null) return 0;
@@ -244,14 +288,31 @@ public final class Stations {
                 pattern = WEATHER_PATTERN;
                 block = WEATHER_HEART.get();
             }
+            case "radio" -> {
+                pattern = RADIO_PATTERN;
+                block = RADIO_HEART.get();
+            }
             default -> {
-                ctx.getSource().sendFailure(Component.literal("machine must be melter or weather"));
+                ctx.getSource().sendFailure(Component.literal("machine must be melter, weather or radio"));
                 return 0;
             }
         }
         for (Multiblock.Entry<?> e : pattern.entries()) {
             Multiblock.Kind kind = (Multiblock.Kind) e.kind();
-            level.setBlock(Multiblock.toWorld(heart, facing, e.local()), kind.block().defaultBlockState(), Block.UPDATE_ALL);
+            BlockPos at = Multiblock.toWorld(heart, facing, e.local());
+            var state = kind.block().defaultBlockState();
+            if (state.hasProperty(MastSectionBlock.RED)) state = state.setValue(MastSectionBlock.RED, Math.floorMod(at.getY(), 2) == 0);
+            level.setBlock(at, state, Block.UPDATE_ALL);
+        }
+        if (machine.equals("radio")) {
+            // two sections more and the antenna on top
+            BlockPos top = Multiblock.toWorld(heart, facing, new BlockPos(0, RadioKind.MIN_SECTIONS + 1, 1));
+            for (int k = 0; k < 2; k++) {
+                BlockPos at = top.above(k);
+                level.setBlock(at, MAST_SECTION.get().defaultBlockState().setValue(MastSectionBlock.RED, Math.floorMod(at.getY(), 2) == 0),
+                        Block.UPDATE_ALL);
+            }
+            level.setBlock(top.above(2), MAST_ANTENNA.get().defaultBlockState(), Block.UPDATE_ALL);
         }
         level.setBlock(heart, block.defaultBlockState().setValue(MachineHeartBlock.FACING, facing), Block.UPDATE_ALL);
         pattern.form(level, heart, facing);

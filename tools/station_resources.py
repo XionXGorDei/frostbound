@@ -20,17 +20,21 @@ FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 HEARTS = {"snow_melter": ("melter_heart_front", NS + ":block/furnace_firebrick", NS + ":block/furnace_firebrick")}
 # hearts whose loose model is drawn by station_model.loose_blocks (a console, not a cube)
-MODEL_HEARTS = ["weather_station"]
+MODEL_HEARTS = ["weather_station", "radio_station"]
 PARTS = {"melter_part": {"firebrick": NS + ":block/furnace_firebrick", "grate": NS + ":block/furnace_grate",
                          "tank": S + "melter_tank", "hopper": S + "melter_iron"},
-         "weather_part": {"mast": S + "ws_pole", "anemometer": S + "ws_cup", "shelter": S + "ws_roof", "gauge": S + "ws_pole"}}
+         "weather_part": {"mast": S + "ws_pole", "anemometer": S + "ws_cup", "shelter": S + "ws_roof", "gauge": S + "ws_pole"},
+         "radio_part": {"footing": S + "rd_concrete", "section": S + "rd_mast_red", "anchor": S + "rd_concrete"}}
 PART_BLOCKS = {"melter_part": {"firebrick": "furnace_firebrick", "grate": "furnace_grate", "tank": "melter_tank",
                                "hopper": "melter_hopper"},
                "weather_part": {"mast": "weather_mast", "anemometer": "anemometer", "shelter": "instrument_shelter",
-                                "gauge": "snow_gauge"}}
+                                "gauge": "snow_gauge"},
+               "radio_part": {"footing": "mast_footing", "section": "mast_section", "anchor": "guy_anchor"}}
 OTHER = ["melter_tank", "melter_hopper"]
 # loose blocks with their own models (station_model.loose_blocks)
-MODELED = ["weather_mast", "anemometer", "instrument_shelter", "snow_gauge"]
+MODELED = ["weather_mast", "anemometer", "instrument_shelter", "snow_gauge", "mast_footing", "mast_antenna", "guy_anchor"]
+# the mast section: a model per paint, the item shows the red one
+PAINTED = ["mast_section"]
 
 NAMES = {
     "ru_ru": {
@@ -84,6 +88,35 @@ NAMES = {
         "gui.frostescalation.weather.tip.signal": "Компаратор у пульта: %s",
         "gui.frostescalation.weather.h": "%sч",
         "gui.frostescalation.weather.d": "%sд",
+        "block.frostescalation.radio_station": "Радиостанция",
+        "block.frostescalation.radio_station.tooltip": "Собери радиовышку по схеме и кликни радиостанцию пустой рукой. "
+                                                       "Находит руины, рисует к ним карты, зовёт караван торговцев.",
+        "block.frostescalation.mast_footing": "Фундамент мачты",
+        "block.frostescalation.mast_section": "Секция мачты",
+        "block.frostescalation.mast_antenna": "Антенна",
+        "block.frostescalation.guy_anchor": "Анкер растяжки",
+        "block.frostescalation.radio_part": "Радиовышка",
+        "container.frostescalation.radio_station": "Радиовышка",
+        "message.frostescalation.radio.formed": "Радиовышка собрана",
+        "message.frostescalation.radio.map_cost": "Нужен лист бумаги",
+        "message.frostescalation.radio.caravan_cost": "Каравану нужно заплатить: 6 изумрудов",
+        "message.frostescalation.radio.caravan_no_room": "Каравану негде встать рядом с вышкой",
+        "message.frostescalation.radio.caravan": "На сигнал радиовышки пришёл караван торговцев",
+        "item.frostescalation.radio_map": "Карта: %s",
+        "gui.frostescalation.radio.range": "%s м",
+        "gui.frostescalation.radio.no_antenna": "Нет антенны",
+        "gui.frostescalation.radio.dist": "%s м %s",
+        "gui.frostescalation.radio.scanning": "Поиск…",
+        "gui.frostescalation.radio.nothing": "Руин нет",
+        "gui.frostescalation.radio.scan": "Поиск",
+        "gui.frostescalation.radio.map": "Карта",
+        "gui.frostescalation.radio.caravan": "Караван",
+        "gui.frostescalation.radio.caravan_wait": "Караван: %s ч",
+        "gui.frostescalation.radio.found": "Уже найдена",
+        "gui.frostescalation.radio.tip.scan": "Найти руины в радиусе вышки",
+        "gui.frostescalation.radio.tip.map": "Карта к выбранной руине за лист бумаги",
+        "gui.frostescalation.radio.tip.caravan": "Позвать караван торговцев: 6 изумрудов, раз в неделю",
+        "gui.frostescalation.radio.tip.range": "Секций мачты: %s. Каждая сверх шести — дальше",
         "gui.frostescalation.weather.dir.n": "север", "gui.frostescalation.weather.dir.ne": "северо-восток",
         "gui.frostescalation.weather.dir.e": "восток", "gui.frostescalation.weather.dir.se": "юго-восток",
         "gui.frostescalation.weather.dir.s": "юг", "gui.frostescalation.weather.dir.sw": "юго-запад",
@@ -140,6 +173,35 @@ NAMES = {
         "gui.frostescalation.weather.tip.signal": "Comparator at the console: %s",
         "gui.frostescalation.weather.h": "%sh",
         "gui.frostescalation.weather.d": "%sd",
+        "block.frostescalation.radio_station": "Radio Station",
+        "block.frostescalation.radio_station.tooltip": "Build the radio mast by the plan and click the station with an empty "
+                                                       "hand. Finds ruins, draws maps to them, calls the traders' caravan.",
+        "block.frostescalation.mast_footing": "Mast Footing",
+        "block.frostescalation.mast_section": "Mast Section",
+        "block.frostescalation.mast_antenna": "Antenna",
+        "block.frostescalation.guy_anchor": "Guy Anchor",
+        "block.frostescalation.radio_part": "Radio Mast",
+        "container.frostescalation.radio_station": "Radio Mast",
+        "message.frostescalation.radio.formed": "Radio mast built",
+        "message.frostescalation.radio.map_cost": "A sheet of paper is needed",
+        "message.frostescalation.radio.caravan_cost": "The caravan wants 6 emeralds",
+        "message.frostescalation.radio.caravan_no_room": "No room for the caravan near the mast",
+        "message.frostescalation.radio.caravan": "A traders' caravan came to the radio mast's call",
+        "item.frostescalation.radio_map": "Map: %s",
+        "gui.frostescalation.radio.range": "%s m",
+        "gui.frostescalation.radio.no_antenna": "No antenna",
+        "gui.frostescalation.radio.dist": "%s m %s",
+        "gui.frostescalation.radio.scanning": "Scanning…",
+        "gui.frostescalation.radio.nothing": "No ruins",
+        "gui.frostescalation.radio.scan": "Scan",
+        "gui.frostescalation.radio.map": "Map",
+        "gui.frostescalation.radio.caravan": "Caravan",
+        "gui.frostescalation.radio.caravan_wait": "Caravan: %s h",
+        "gui.frostescalation.radio.found": "Already found",
+        "gui.frostescalation.radio.tip.scan": "Find the ruins within the mast's range",
+        "gui.frostescalation.radio.tip.map": "A map to the chosen ruin for a sheet of paper",
+        "gui.frostescalation.radio.tip.caravan": "Call the traders' caravan: 6 emeralds, once a week",
+        "gui.frostescalation.radio.tip.range": "Mast sections: %s. Each above six reaches further",
         "gui.frostescalation.weather.dir.n": "north", "gui.frostescalation.weather.dir.ne": "north-east",
         "gui.frostescalation.weather.dir.e": "east", "gui.frostescalation.weather.dir.se": "south-east",
         "gui.frostescalation.weather.dir.s": "south", "gui.frostescalation.weather.dir.sw": "south-west",
@@ -191,6 +253,9 @@ def write(repo):
         write_json(os.path.join(states, f"{name}.json"), {"variants": variants})
     for name in MODELED:
         write_json(os.path.join(states, f"{name}.json"), {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+    for name in PAINTED:
+        write_json(os.path.join(states, f"{name}.json"), {"variants": {
+            "red=true": {"model": f"{NS}:block/{name}_red"}, "red=false": {"model": f"{NS}:block/{name}_white"}}})
 
     # formed parts: invisible, only the particles of breaking them
     for part, kinds in PARTS.items():
@@ -201,13 +266,15 @@ def write(repo):
     # item models
     for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED:
         write_json(os.path.join(assets, f"models/item/{name}.json"), {"parent": f"{NS}:block/{name}"})
+    for name in PAINTED:
+        write_json(os.path.join(assets, f"models/item/{name}.json"), {"parent": f"{NS}:block/{name}_red"})
 
     # loot
     def self_drop(name):
         return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}],
                                                        "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
     loot = os.path.join(data, "loot_table/blocks")
-    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED:
+    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED + PAINTED:
         write_json(os.path.join(loot, f"{name}.json"), self_drop(name))
     for part, kinds in PART_BLOCKS.items():
         write_json(os.path.join(loot, f"{part}.json"), {"type": "minecraft:block", "pools": [{
@@ -221,7 +288,7 @@ def write(repo):
     # pickaxe tag
     pickaxe = os.path.join(res, "data/minecraft/tags/block/mineable/pickaxe.json")
     tag = json.load(open(pickaxe, encoding="utf-8"))
-    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED + list(PARTS):
+    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED + PAINTED + list(PARTS):
         if f"{NS}:{name}" not in tag["values"]:
             tag["values"].append(f"{NS}:{name}")
     write_json(pickaxe, tag)
@@ -229,8 +296,8 @@ def write(repo):
     for lang, names in NAMES.items():
         path = os.path.join(assets, f"lang/{lang}.json")
         current = json.load(open(path, encoding="utf-8"))
-        for key in [k for k in current if (k.startswith("gui.frostescalation.melter.") or k.startswith("gui.frostescalation.weather."))
-                    and k not in names]:
+        for key in [k for k in current if (k.startswith("gui.frostescalation.melter.") or k.startswith("gui.frostescalation.weather.")
+                                           or k.startswith("gui.frostescalation.radio.")) and k not in names]:
             del current[key]
         current.update(names)
         write_json(path, current)
@@ -243,5 +310,6 @@ if __name__ == "__main__":
     gui = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     SG.melter().save(os.path.join(gui, "snow_melter.png"))
     SG.weather().save(os.path.join(gui, "weather_station.png"))
+    SG.radio().save(os.path.join(gui, "radio_station.png"))
     write(repo)
     print("ok")
