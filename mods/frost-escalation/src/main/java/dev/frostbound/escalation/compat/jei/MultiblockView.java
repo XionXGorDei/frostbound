@@ -1,24 +1,30 @@
 package dev.frostbound.escalation.compat.jei;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import javax.annotation.Nullable;
 
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import dev.frostbound.escalation.FrostEscalation;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.inputs.IJeiInputHandler;
 import mezz.jei.api.gui.inputs.IJeiUserInput;
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.widgets.IRecipeWidget;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.runtime.IJeiRuntime;
@@ -38,6 +44,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -60,8 +67,16 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
     private static final float DEPTH = 200;
     private static final float GHOST_ALPHA = 0.3f;
     private static final float GHOST_RED = 0.62f, GHOST_GREEN = 0.82f, GHOST_BLUE = 1f;
+    /** The lights of mobs in the world, in the machine's own coordinates. */
+    private static final Vector3f LIGHT_0 = new Vector3f(0.2f, 1f, -0.7f).normalize();
+    private static final Vector3f LIGHT_1 = new Vector3f(-0.2f, 1f, 0.7f).normalize();
     private static final int ALL_H = 14;
     private static final int CELL_GAP = 1;
+    /** Night blue, lighter behind the machine (tools/jei_gui.py). */
+    private static final ResourceLocation BACKGROUND =
+            ResourceLocation.fromNamespaceAndPath(FrostEscalation.MODID, "textures/gui/jei/multiblock_view.png");
+    /** Views by their slots: when JEI resets what the slots show (about once a second), it hands the category only them. */
+    private static final Map<IRecipeSlotDrawable, WeakReference<MultiblockView>> BY_SLOT = new WeakHashMap<>();
 
     private record Slot(IRecipeSlotDrawable slot, MachineModel.Material material, int x, int y) {}
 
@@ -95,6 +110,19 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
             }
         }
         heartSlot = heart;
+        for (Slot s : slots) BY_SLOT.put(s.slot(), new WeakReference<>(this));
+    }
+
+    /** JEI has just reset what these slots show: put the counts of the chosen layer back. */
+    static void refreshCounts(List<IRecipeSlotDrawable> recipeSlots) {
+        for (IRecipeSlotDrawable slot : recipeSlots) {
+            WeakReference<MultiblockView> ref = BY_SLOT.get(slot);
+            MultiblockView view = ref == null ? null : ref.get();
+            if (view != null) {
+                view.showCounts();
+                return;
+            }
+        }
     }
 
     @Override
@@ -127,7 +155,7 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
         float height = layer == 0 ? model.maxY - model.minY + 1 : 1;
         double tilt = Math.toRadians(pitch);
         float tall = (float) (height * Math.cos(tilt) + 2 * model.radius * Math.sin(tilt));
-        float target = Math.min(32, Math.min(model.viewW * 0.9f / (2 * model.radius), model.viewH * 0.86f / tall));
+        float target = Math.min(32, Math.min(model.viewW * 0.92f / (2 * model.radius), model.viewH * 0.94f / tall));
         if (scale < 0) {
             scale = target;
             centreY = targetY;
@@ -164,7 +192,9 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
         pose.mulPose(camera);
         MultiBufferSource.BufferSource buffers = g.bufferSource();
         BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
-        Lighting.setupFor3DItems();
+        // the lights turn with the machine, as in the world: top bright, front and back lighter than the sides
+        Matrix3f turn = new Matrix3f().scaling(1, -1, 1).rotateX((float) Math.toRadians(pitch)).rotateY((float) Math.toRadians(yaw));
+        RenderSystem.setShaderLights(turn.transform(new Vector3f(LIGHT_0)), turn.transform(new Vector3f(LIGHT_1)));
         for (MachineModel.Placed p : model.blocks) {
             float alpha = alphaOf(p, focus);
             if (alpha <= 0) continue;
@@ -179,6 +209,7 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
         }
         // the block and line render types switch the depth test on for themselves, so the blocks hide each other
         g.flush();
+        Lighting.setupFor3DItems();
         pose.popPose();
         g.disableScissor();
     }
@@ -234,18 +265,19 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
         int x0 = model.viewX, y0 = model.viewY, x1 = x0 + model.viewW, y1 = y0 + model.viewH;
         g.fill(x0, y0, x1, y1, 0xFF373737);
         g.fill(x0 + 1, y0 + 1, x1, y1, 0xFFFFFFFF);
-        g.fillGradient(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0xFF33414D, 0xFF1B2229);
+        g.blit(BACKGROUND, x0 + 1, y0 + 1, model.viewW - 2, model.viewH - 2, 0, 0, 128, 128, 128, 128);
     }
 
     // ---- layers
 
     private int cellHeight() {
         int free = model.viewH - ALL_H - 3;
-        return Mth.clamp((free + CELL_GAP) / model.layers() - CELL_GAP, 3, 14);
+        return Mth.clamp((free + CELL_GAP) / model.layers() - CELL_GAP, 3, 17);
     }
 
+    /** Layer 1 sits at the bottom of the view, on the ground, the others above it. */
     private int cellTop(int layer) {
-        return model.viewY + ALL_H + 3 + (model.layers() - layer) * (cellHeight() + CELL_GAP);
+        return model.viewY + model.viewH - layer * (cellHeight() + CELL_GAP) + CELL_GAP;
     }
 
     /** -1 nothing, 0 the all-layers button, else the layer under the mouse. */
@@ -296,6 +328,11 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
     private void setLayer(int layer) {
         if (layer == this.layer) return;
         this.layer = layer;
+        showCounts();
+    }
+
+    /** All layers: the totals; one layer: how many of each block it takes (a block it does not take shows no number). */
+    private void showCounts() {
         for (Slot s : slots) {
             s.slot().clearDisplayOverrides();
             if (layer > 0) {
@@ -330,11 +367,15 @@ final class MultiblockView implements IRecipeWidget, IJeiInputHandler {
         return x >= model.viewX && x < model.viewX + model.viewW && y >= model.viewY && y < model.viewY + model.viewH;
     }
 
-    /** The block of the slot under the mouse: those stay solid in the view. */
+    /** The block of the slot under the mouse: those stay solid in the view. A washed-out slot (not in this layer) changes nothing. */
     @Nullable
     private Block focusAt(double x, double y) {
-        if (heartSlot != null && heartSlot.isMouseOver(x, y)) return model.machine.heart().get();
-        for (Slot s : slots) if (s.slot().isMouseOver(x, y)) return s.material().block();
+        if (heartSlot != null && heartSlot.isMouseOver(x, y)) {
+            return layer == 0 || model.blocks.stream().anyMatch(p -> p.heart() && p.layer() == layer) ? model.machine.heart().get() : null;
+        }
+        for (Slot s : slots) {
+            if (s.slot().isMouseOver(x, y)) return layer == 0 || s.material().perLayer()[layer - 1] > 0 ? s.material().block() : null;
+        }
         return null;
     }
 

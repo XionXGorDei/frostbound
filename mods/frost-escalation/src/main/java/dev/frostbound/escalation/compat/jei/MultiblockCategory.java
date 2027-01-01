@@ -1,10 +1,13 @@
 package dev.frostbound.escalation.compat.jei;
 
+import java.util.List;
+
 import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.furnace.Furnaces;
 import dev.frostbound.escalation.heating.MultiblockGuide;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -80,19 +83,25 @@ final class MultiblockCategory implements IRecipeCategory<MultiblockGuide.Machin
         builder.addInputHandler(view);
     }
 
+    /** JEI clears the slot overrides about once a second (it cycles ingredients): the layer counts go back on. */
+    @Override
+    public void onDisplayedIngredientsUpdate(MultiblockGuide.Machine machine, List<IRecipeSlotDrawable> recipeSlots, IFocusGroup focuses) {
+        MultiblockView.refreshCounts(recipeSlots);
+    }
+
     @Override
     public void draw(MultiblockGuide.Machine machine, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
         Component name = machine.name();
-        g.drawString(font, name, 0, 2, TITLE_COLOUR, false);
+        g.drawString(font, name, 0, 1, TITLE_COLOUR, false);
         if (machine.tier() > 0) {
             String numeral = roman(machine.tier());
             int x = font.width(name) + 4, w = font.width(numeral) + 5;
-            g.fill(x, 0, x + w, 11, tierColour(machine.tier()));
+            g.fill(x, 0, x + w, 10, tierColour(machine.tier()));
             g.fill(x, 0, x + w, 1, 0x40FFFFFF);
-            g.drawString(font, numeral, x + 3, 2, 0xFFFFFFFF, false);
+            g.drawString(font, numeral, x + 3, 1, 0xFFFFFFFF, false);
         }
-        g.drawString(font, machine.description(), 0, 13, LINE_COLOUR, false);
+        g.drawString(font, machine.description(), 0, 11, LINE_COLOUR, false);
     }
 
     /** Not a recipe of the recipe manager: the leading slash tells JEI so. Bookmarks find the entry by it. */

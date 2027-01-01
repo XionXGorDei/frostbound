@@ -28,9 +28,10 @@ final class MachineModel {
     record Material(Block block, ItemStack stack, int[] perLayer) {}
 
     static final int WIDTH = 180;
-    static final int HEIGHT = 148;
+    /** Fits the JEI window on a screen 240 GUI pixels high (auto GUI scale on 1440p and 4K). */
+    static final int HEIGHT = 144;
     /** Top of the body under the two header lines. */
-    static final int BODY_Y = 24;
+    static final int BODY_Y = 21;
     static final int COLUMN_W = 20;
     static final int COLUMN_X = WIDTH - COLUMN_W;
     private static final int SLOT_ROWS = 5;
