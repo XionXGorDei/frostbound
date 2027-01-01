@@ -16,6 +16,7 @@ public final class StationConfig {
     public static final ModConfigSpec.IntValue MELTER_TANK, MELTER_SNOW;
     public static final ModConfigSpec.DoubleValue MELTER_FIRE, MELTER_RATE, MELTER_COLLECT, MELTER_COLLECT_BLIZZARD;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> MELTER_YIELDS;
+    public static final ModConfigSpec.IntValue WEATHER_WARN_AHEAD, WEATHER_WARN_RADIUS, WEATHER_NIGHT_AHEAD;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -30,6 +31,11 @@ public final class StationConfig {
         MELTER_YIELDS = b.comment("What goes into the hopper: \"item=mB of water\"")
                 .defineList("yields", List.of("minecraft:snowball=125", "minecraft:snow=62", "minecraft:snow_block=500", "minecraft:ice=1000",
                         "minecraft:packed_ice=9000"), o -> o instanceof String s && s.contains("="));
+        b.pop().push("weather");
+        WEATHER_WARN_AHEAD = b.comment("Players near a weather station are warned this many ticks before a blizzard (1000 = an hour)")
+                .defineInRange("warnAheadTicks", 2400, 0, 48000);
+        WEATHER_NIGHT_AHEAD = b.comment("... and this many ticks before the Frost Night").defineInRange("nightWarnAheadTicks", 6000, 0, 96000);
+        WEATHER_WARN_RADIUS = b.comment("How far from the station players hear its warnings, blocks").defineInRange("warnRadius", 96, 0, 1024);
         b.pop();
         SPEC = b.build();
     }

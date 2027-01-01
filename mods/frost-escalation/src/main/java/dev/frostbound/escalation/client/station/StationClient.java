@@ -18,13 +18,17 @@ public final class StationClient {
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(Stations.MELTER_BE.get(), ctx -> new SnowMelterRenderer());
+        event.registerBlockEntityRenderer(Stations.WEATHER_BE.get(), ctx -> new WeatherStationRenderer());
     }
 
     private static void models(ModelEvent.RegisterAdditional event) {
         StationRenderer.models("snow_melter").forEach(event::register);
+        StationRenderer.models("weather_station").forEach(event::register);
+        WeatherStationRenderer.parts().forEach(event::register);
     }
 
     private static void screens(RegisterMenuScreensEvent event) {
         event.register(Stations.MELTER_MENU.get(), SnowMelterScreen::new);
+        event.register(Stations.WEATHER_MENU.get(), WeatherScreen::new);
     }
 }

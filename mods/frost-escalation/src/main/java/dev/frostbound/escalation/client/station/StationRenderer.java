@@ -89,7 +89,7 @@ public class StationRenderer<T extends BlockEntity & FormedMachine> implements B
     /** Moving or changing parts, drawn in pixels of the structure. */
     protected void extra(T be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, Rotation rotation) {}
 
-    private static void draw(PoseStack pose, VertexConsumer consumer, ModelResourceLocation location, int light, Rotation rotation,
+    protected static void draw(PoseStack pose, VertexConsumer consumer, ModelResourceLocation location, int light, Rotation rotation,
                              boolean shade) {
         BakedModel model = Minecraft.getInstance().getModelManager().getModel(location);
         RandomSource random = RandomSource.create(42);

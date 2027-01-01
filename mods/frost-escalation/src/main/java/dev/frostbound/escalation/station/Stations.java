@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -81,22 +82,63 @@ public final class Stations {
     public static final DeferredBlock<SnowMelterPartBlock> MELTER_PART = BLOCKS.registerBlock("melter_part", SnowMelterPartBlock::new,
             part(MapColor.COLOR_ORANGE));
 
+    // the weather station
+    public static final VoxelShape MAST_SHAPE = Block.box(5, 0, 5, 11, 16, 11), ANEMOMETER_SHAPE = Block.box(3, 0, 3, 13, 14, 13),
+            SHELTER_SHAPE = Block.box(1, 0, 1, 15, 15, 15), GAUGE_SHAPE = Block.box(4, 0, 4, 12, 15, 12);
+    public static final DeferredBlock<WeatherStationHeartBlock> WEATHER_HEART = BLOCKS.registerBlock("weather_station",
+            WeatherStationHeartBlock::new, metal(MapColor.TERRACOTTA_WHITE).noOcclusion().pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<ShapedBlock> WEATHER_MAST = BLOCKS.registerBlock("weather_mast", p -> new ShapedBlock(p, MAST_SHAPE),
+            metal(MapColor.METAL).noOcclusion());
+    public static final DeferredBlock<ShapedBlock> ANEMOMETER = BLOCKS.registerBlock("anemometer", p -> new ShapedBlock(p, ANEMOMETER_SHAPE),
+            metal(MapColor.METAL).noOcclusion());
+    public static final DeferredBlock<ShapedBlock> INSTRUMENT_SHELTER = BLOCKS.registerBlock("instrument_shelter",
+            p -> new ShapedBlock(p, SHELTER_SHAPE), BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(2f, 3f)
+                    .sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredBlock<ShapedBlock> SNOW_GAUGE = BLOCKS.registerBlock("snow_gauge", p -> new ShapedBlock(p, GAUGE_SHAPE),
+            metal(MapColor.METAL).noOcclusion());
+    public static final DeferredBlock<WeatherStationPartBlock> WEATHER_PART = BLOCKS.registerBlock("weather_part",
+            WeatherStationPartBlock::new, part(MapColor.METAL));
+
     public static final DeferredItem<BlockItem> MELTER_HEART_ITEM = ITEMS.registerItem("snow_melter",
             p -> new MachineHeartItem(MELTER_HEART.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> MELTER_TANK_ITEM = ITEMS.registerSimpleBlockItem(MELTER_TANK);
     public static final DeferredItem<BlockItem> MELTER_HOPPER_ITEM = ITEMS.registerSimpleBlockItem(MELTER_HOPPER);
+    public static final DeferredItem<BlockItem> WEATHER_HEART_ITEM = ITEMS.registerItem("weather_station",
+            p -> new MachineHeartItem(WEATHER_HEART.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> WEATHER_MAST_ITEM = ITEMS.registerSimpleBlockItem(WEATHER_MAST);
+    public static final DeferredItem<BlockItem> ANEMOMETER_ITEM = ITEMS.registerSimpleBlockItem(ANEMOMETER);
+    public static final DeferredItem<BlockItem> INSTRUMENT_SHELTER_ITEM = ITEMS.registerSimpleBlockItem(INSTRUMENT_SHELTER);
+    public static final DeferredItem<BlockItem> SNOW_GAUGE_ITEM = ITEMS.registerSimpleBlockItem(SNOW_GAUGE);
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SnowMelterBlockEntity>> MELTER_BE = BLOCK_ENTITIES.register(
             "snow_melter", () -> BlockEntityType.Builder.of(SnowMelterBlockEntity::new, MELTER_HEART.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeatherStationBlockEntity>> WEATHER_BE = BLOCK_ENTITIES.register(
+            "weather_station", () -> BlockEntityType.Builder.of(WeatherStationBlockEntity::new, WEATHER_HEART.get()).build(null));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<WeatherMenu>> WEATHER_MENU =
+            MENUS.register("weather_station", () -> IMenuTypeExtension.create(WeatherMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<SnowMelterMenu>> MELTER_MENU =
             MENUS.register("snow_melter", () -> IMenuTypeExtension.create(SnowMelterMenu::new));
 
     public static final Multiblock<MelterKind> MELTER_PATTERN = new Multiblock<>(MelterKind.pattern(), new BlockPos(0, 1, 1),
             MELTER_HEART, MELTER_PART, SnowMelterPartBlock.KIND);
 
+    public static final Multiblock<WeatherKind> WEATHER_PATTERN = new Multiblock<>(WeatherKind.pattern(), new BlockPos(0, 2, 1),
+            WEATHER_HEART, WEATHER_PART, WeatherStationPartBlock.KIND);
+
     private Stations() {}
+
+    static VoxelShape weatherShape(WeatherKind kind) {
+        return switch (kind) {
+            case MAST -> MAST_SHAPE;
+            case ANEMOMETER -> ANEMOMETER_SHAPE;
+            case SHELTER -> SHELTER_SHAPE;
+            case GAUGE -> GAUGE_SHAPE;
+        };
+    }
 
     public static void register(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, StationConfig.SPEC, "frostescalation-station-server.toml");
@@ -127,7 +169,10 @@ public final class Stations {
 
     private static void addToTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.FUNCTIONAL_BLOCKS) return;
-        for (DeferredItem<?> item : new DeferredItem<?>[] {MELTER_HEART_ITEM, MELTER_TANK_ITEM, MELTER_HOPPER_ITEM}) event.accept(item);
+        for (DeferredItem<?> item : new DeferredItem<?>[] {MELTER_HEART_ITEM, MELTER_TANK_ITEM, MELTER_HOPPER_ITEM, WEATHER_HEART_ITEM,
+                WEATHER_MAST_ITEM, ANEMOMETER_ITEM, INSTRUMENT_SHELTER_ITEM, SNOW_GAUGE_ITEM}) {
+            event.accept(item);
+        }
     }
 
     private static <T> T melterAt(Level level, BlockPos pos, Function<SnowMelterBlockEntity, T> f) {
@@ -151,8 +196,16 @@ public final class Stations {
     /** /frost station melter info | snow &lt;mB&gt; — the nearest snow melter (operators, for tests). */
     private static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("frost").then(Commands.literal("station").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("build").then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .then(Commands.argument("facing", StringArgumentType.word()).executes(Stations::buildMelter))))
+                .then(Commands.literal("build").then(Commands.argument("machine", StringArgumentType.word())
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .then(Commands.argument("facing", StringArgumentType.word()).executes(Stations::build)))))
+                .then(Commands.literal("weather").then(Commands.literal("info").executes(ctx -> {
+                    WeatherStationBlockEntity w = nearest(ctx, WeatherStationBlockEntity.class);
+                    if (w == null) return 0;
+                    String text = "Weather station " + w.getBlockPos().toShortString() + " | " + w.summary();
+                    ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+                    return 1;
+                })))
                 .then(Commands.literal("melter")
                         .then(Commands.literal("info").executes(ctx -> {
                             SnowMelterBlockEntity m = nearestMelter(ctx);
@@ -170,8 +223,8 @@ public final class Stations {
                         }))))));
     }
 
-    /** /frost station build &lt;pos&gt; &lt;facing&gt;: places a snow melter with its heart at pos and forms it. */
-    private static int buildMelter(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+    /** /frost station build &lt;melter|weather&gt; &lt;pos&gt; &lt;facing&gt;: places a machine with its heart at pos and forms it. */
+    private static int build(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerLevel level = ctx.getSource().getLevel();
         BlockPos heart = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
         Direction facing = Direction.byName(StringArgumentType.getString(ctx, "facing").toLowerCase(java.util.Locale.ROOT));
@@ -179,14 +232,53 @@ public final class Stations {
             ctx.getSource().sendFailure(Component.literal("facing must be north, east, south or west"));
             return 0;
         }
-        for (Multiblock.Entry<MelterKind> e : MELTER_PATTERN.entries()) {
-            level.setBlock(Multiblock.toWorld(heart, facing, e.local()), e.kind().block().defaultBlockState(), Block.UPDATE_ALL);
+        String machine = StringArgumentType.getString(ctx, "machine");
+        Multiblock<?> pattern;
+        MachineHeartBlock block;
+        switch (machine) {
+            case "melter" -> {
+                pattern = MELTER_PATTERN;
+                block = MELTER_HEART.get();
+            }
+            case "weather" -> {
+                pattern = WEATHER_PATTERN;
+                block = WEATHER_HEART.get();
+            }
+            default -> {
+                ctx.getSource().sendFailure(Component.literal("machine must be melter or weather"));
+                return 0;
+            }
         }
-        level.setBlock(heart, MELTER_HEART.get().defaultBlockState().setValue(MachineHeartBlock.FACING, facing), Block.UPDATE_ALL);
-        MELTER_PATTERN.form(level, heart, facing);
-        if (level.getBlockEntity(heart) instanceof SnowMelterBlockEntity m) m.onFormed();
-        ctx.getSource().sendSuccess(() -> Component.literal("Built a snow melter at " + heart.toShortString()), true);
+        for (Multiblock.Entry<?> e : pattern.entries()) {
+            Multiblock.Kind kind = (Multiblock.Kind) e.kind();
+            level.setBlock(Multiblock.toWorld(heart, facing, e.local()), kind.block().defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(heart, block.defaultBlockState().setValue(MachineHeartBlock.FACING, facing), Block.UPDATE_ALL);
+        pattern.form(level, heart, facing);
+        if (level.getBlockEntity(heart) instanceof dev.frostbound.escalation.heating.FormedMachine m) m.onFormed();
+        ctx.getSource().sendSuccess(() -> Component.literal("Built " + machine + " at " + heart.toShortString()), true);
         return 1;
+    }
+
+    @javax.annotation.Nullable
+    private static <T> T nearest(CommandContext<CommandSourceStack> ctx, Class<T> type) {
+        ServerLevel level = ctx.getSource().getLevel();
+        Vec3 at = ctx.getSource().getPosition();
+        BlockPos c = BlockPos.containing(at);
+        T best = null;
+        double bestD = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(c.offset(-32, -12, -32), c.offset(32, 12, 32))) {
+            var be = level.getBlockEntity(p);
+            if (type.isInstance(be)) {
+                double d = p.distToCenterSqr(at);
+                if (d < bestD) {
+                    bestD = d;
+                    best = type.cast(be);
+                }
+            }
+        }
+        if (best == null) ctx.getSource().sendFailure(Component.literal("Nothing like that within 32 blocks"));
+        return best;
     }
 
     private static SnowMelterBlockEntity nearestMelter(CommandContext<CommandSourceStack> ctx) {

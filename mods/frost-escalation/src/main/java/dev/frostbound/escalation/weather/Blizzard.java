@@ -40,9 +40,14 @@ public final class Blizzard {
 
         boolean global = data.blizzardActive();
         if (!global) {
-            if (data.epoch().ordinal() >= Config.BLIZZARD_MIN_EPOCH.get() && overworld.isDay()) {
-                double perTick = Config.BLIZZARD_CHANCE_PER_DAY.get() / Config.TICKS_PER_DAY.get();
-                if (overworld.random.nextDouble() < perTick) start(server, randomDuration(overworld.random));
+            // the next blizzard is rolled ahead (same odds as a chance per daytime tick), so it can be forecast
+            long now = overworld.getGameTime();
+            if (data.nextBlizzardAt() < 0) {
+                schedule(data, overworld);
+            } else if (now >= data.nextBlizzardAt()) {
+                if (data.epoch().ordinal() < Config.BLIZZARD_MIN_EPOCH.get()) schedule(data, overworld);
+                else if (overworld.isDay()) start(server, data.nextBlizzardLength());
+                else data.scheduleBlizzard(now + ticksToMorning(overworld), data.nextBlizzardLength());
             }
         } else {
             int left = data.blizzardTicks() - 1;
@@ -85,10 +90,40 @@ public final class Blizzard {
 
     private static void end(MinecraftServer server) {
         server.overworld().setWeatherParameters(6000, 0, false, false);
+        schedule(WorldDays.get(server), server.overworld());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             player.sendSystemMessage(Component.translatable("message.frostescalation.blizzard_end").withStyle(ChatFormatting.GRAY));
         }
         DayTicker.sync(server);
+    }
+
+    /**
+     * Rolls the next blizzard: the wait counts daytime only (a daytime tick has the chance BLIZZARD_CHANCE_PER_DAY /
+     * TICKS_PER_DAY, as when it was rolled tick by tick), so it always starts by day. Also its length.
+     */
+    public static void schedule(WorldDays data, ServerLevel overworld) {
+        RandomSource random = overworld.random;
+        double mean = Config.TICKS_PER_DAY.get() / Math.max(0.01, Config.BLIZZARD_CHANCE_PER_DAY.get());
+        double wait = -Math.log(1 - random.nextDouble()) * mean;
+        long t = overworld.getGameTime();
+        long dayTime = overworld.getDayTime() % 24000;
+        while (wait > 0) {
+            if (dayTime < 12000) {
+                long step = Math.min((long) Math.ceil(wait), 12000 - dayTime);
+                t += step;
+                dayTime += step;
+                wait -= step;
+            } else {
+                t += 24000 - dayTime;
+                dayTime = 0;
+            }
+        }
+        data.scheduleBlizzard(t, randomDuration(random));
+    }
+
+    private static long ticksToMorning(ServerLevel overworld) {
+        long dayTime = overworld.getDayTime() % 24000;
+        return 24000 - dayTime + 200;
     }
 
     public static int randomDuration(RandomSource random) {

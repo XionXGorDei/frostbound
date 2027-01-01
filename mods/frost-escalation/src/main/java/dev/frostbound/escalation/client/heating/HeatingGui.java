@@ -31,7 +31,7 @@ public final class HeatingGui {
         return x >= rx && x < rx + w && y >= ry && y < ry + h;
     }
 
-    static void bigNumber(GuiGraphics g, Font font, int x, int y, int tenths, int trend) {
+    public static void bigNumber(GuiGraphics g, Font font, int x, int y, int tenths, int trend) {
         boolean has = tenths != HeatSourceBlockEntity.NO_ROOM;
         String big = has ? signed(tenths / 10.0) : "—";
         g.pose().pushPose();

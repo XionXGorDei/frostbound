@@ -19,11 +19,18 @@ S = NS + ":block/station/"
 FACINGS = {"north": 0, "east": 90, "south": 180, "west": 270}
 
 HEARTS = {"snow_melter": ("melter_heart_front", NS + ":block/furnace_firebrick", NS + ":block/furnace_firebrick")}
+# hearts whose loose model is drawn by station_model.loose_blocks (a console, not a cube)
+MODEL_HEARTS = ["weather_station"]
 PARTS = {"melter_part": {"firebrick": NS + ":block/furnace_firebrick", "grate": NS + ":block/furnace_grate",
-                         "tank": S + "melter_tank", "hopper": S + "melter_iron"}}
+                         "tank": S + "melter_tank", "hopper": S + "melter_iron"},
+         "weather_part": {"mast": S + "ws_pole", "anemometer": S + "ws_cup", "shelter": S + "ws_roof", "gauge": S + "ws_pole"}}
 PART_BLOCKS = {"melter_part": {"firebrick": "furnace_firebrick", "grate": "furnace_grate", "tank": "melter_tank",
-                               "hopper": "melter_hopper"}}
+                               "hopper": "melter_hopper"},
+               "weather_part": {"mast": "weather_mast", "anemometer": "anemometer", "shelter": "instrument_shelter",
+                                "gauge": "snow_gauge"}}
 OTHER = ["melter_tank", "melter_hopper"]
+# loose blocks with their own models (station_model.loose_blocks)
+MODELED = ["weather_mast", "anemometer", "instrument_shelter", "snow_gauge"]
 
 NAMES = {
     "ru_ru": {
@@ -50,6 +57,37 @@ NAMES = {
         "gui.frostescalation.melter.tip.fire": "Топка горит: осталось %s%%",
         "gui.frostescalation.melter.tip.no_fire": "Огонь загорится сам, когда есть что топить",
         "gui.frostescalation.melter.tip.vat": "Котёл: %s °C",
+        "block.frostescalation.weather_station": "Пульт метеостанции",
+        "block.frostescalation.weather_station.tooltip": "Собери метеостанцию по схеме и кликни пультом пустой рукой. "
+                                                         "Прогноз на сутки: метели, снегопад, Ледяная ночь, мороз.",
+        "block.frostescalation.weather_mast": "Метеомачта",
+        "block.frostescalation.anemometer": "Анемометр",
+        "block.frostescalation.instrument_shelter": "Метеобудка",
+        "block.frostescalation.snow_gauge": "Снегомер",
+        "block.frostescalation.weather_part": "Метеостанция",
+        "container.frostescalation.weather_station": "Метеостанция",
+        "message.frostescalation.weather.formed": "Метеостанция собрана",
+        "message.frostescalation.weather.blizzard_soon": "Метеостанция: метель через %s ч",
+        "message.frostescalation.weather.night_soon": "Метеостанция: Ледяная ночь через %s ч",
+        "gui.frostescalation.weather.tip.hour": "Через %s ч: %s °C",
+        "gui.frostescalation.weather.tip.now": "Сейчас: %s °C",
+        "gui.frostescalation.weather.tip.blizzard": "Метель",
+        "gui.frostescalation.weather.tip.snow": "Снегопад",
+        "gui.frostescalation.weather.tip.night": "Ледяная ночь",
+        "gui.frostescalation.weather.tip.wind": "Ветер дует на %s",
+        "gui.frostescalation.weather.tip.blizzard_in": "Метель через %s ч, продлится %s мин",
+        "gui.frostescalation.weather.tip.blizzard_now": "Метель идёт ещё %s мин",
+        "gui.frostescalation.weather.tip.no_blizzard": "Метелей пока не будет",
+        "gui.frostescalation.weather.tip.night_in": "Ледяная ночь через %s ч",
+        "gui.frostescalation.weather.tip.night_now": "Ледяная ночь идёт",
+        "gui.frostescalation.weather.tip.no_night": "Ледяной ночи пока не будет",
+        "gui.frostescalation.weather.tip.signal": "Компаратор у пульта: %s",
+        "gui.frostescalation.weather.h": "%sч",
+        "gui.frostescalation.weather.d": "%sд",
+        "gui.frostescalation.weather.dir.n": "север", "gui.frostescalation.weather.dir.ne": "северо-восток",
+        "gui.frostescalation.weather.dir.e": "восток", "gui.frostescalation.weather.dir.se": "юго-восток",
+        "gui.frostescalation.weather.dir.s": "юг", "gui.frostescalation.weather.dir.sw": "юго-запад",
+        "gui.frostescalation.weather.dir.w": "запад", "gui.frostescalation.weather.dir.nw": "северо-запад",
     },
     "en_us": {
         "block.frostescalation.snow_melter": "Snow Melter",
@@ -75,6 +113,37 @@ NAMES = {
         "gui.frostescalation.melter.tip.fire": "Fire burning: %s%% left",
         "gui.frostescalation.melter.tip.no_fire": "The fire lights by itself when there is something to melt",
         "gui.frostescalation.melter.tip.vat": "Vat: %s °C",
+        "block.frostescalation.weather_station": "Weather Station Console",
+        "block.frostescalation.weather_station.tooltip": "Build the weather station by the plan and click the console with an "
+                                                         "empty hand. A day's forecast: blizzards, snow, the Frost Night, frost.",
+        "block.frostescalation.weather_mast": "Weather Mast",
+        "block.frostescalation.anemometer": "Anemometer",
+        "block.frostescalation.instrument_shelter": "Instrument Shelter",
+        "block.frostescalation.snow_gauge": "Snow Gauge",
+        "block.frostescalation.weather_part": "Weather Station",
+        "container.frostescalation.weather_station": "Weather Station",
+        "message.frostescalation.weather.formed": "Weather station built",
+        "message.frostescalation.weather.blizzard_soon": "Weather station: a blizzard in %s h",
+        "message.frostescalation.weather.night_soon": "Weather station: the Frost Night in %s h",
+        "gui.frostescalation.weather.tip.hour": "In %s h: %s °C",
+        "gui.frostescalation.weather.tip.now": "Now: %s °C",
+        "gui.frostescalation.weather.tip.blizzard": "Blizzard",
+        "gui.frostescalation.weather.tip.snow": "Snow",
+        "gui.frostescalation.weather.tip.night": "Frost Night",
+        "gui.frostescalation.weather.tip.wind": "Wind blowing %s",
+        "gui.frostescalation.weather.tip.blizzard_in": "A blizzard in %s h, for %s min",
+        "gui.frostescalation.weather.tip.blizzard_now": "Blizzard for %s more min",
+        "gui.frostescalation.weather.tip.no_blizzard": "No blizzard coming yet",
+        "gui.frostescalation.weather.tip.night_in": "The Frost Night in %s h",
+        "gui.frostescalation.weather.tip.night_now": "The Frost Night is on",
+        "gui.frostescalation.weather.tip.no_night": "No Frost Night coming yet",
+        "gui.frostescalation.weather.tip.signal": "Comparator at the console: %s",
+        "gui.frostescalation.weather.h": "%sh",
+        "gui.frostescalation.weather.d": "%sd",
+        "gui.frostescalation.weather.dir.n": "north", "gui.frostescalation.weather.dir.ne": "north-east",
+        "gui.frostescalation.weather.dir.e": "east", "gui.frostescalation.weather.dir.se": "south-east",
+        "gui.frostescalation.weather.dir.s": "south", "gui.frostescalation.weather.dir.sw": "south-west",
+        "gui.frostescalation.weather.dir.w": "west", "gui.frostescalation.weather.dir.nw": "north-west",
     },
 }
 
@@ -113,6 +182,16 @@ def write(repo):
                     variants[f"facing={facing},formed={formed},lit={lit}"] = {"model": m, **({"y": y} if y else {})}
         write_json(os.path.join(states, f"{name}.json"), {"variants": variants})
 
+    for name in MODEL_HEARTS:
+        variants = {}
+        for facing, y in FACINGS.items():
+            for formed in ("false", "true"):
+                for lit in ("false", "true"):
+                    variants[f"facing={facing},formed={formed},lit={lit}"] = {"model": f"{NS}:block/{name}", **({"y": y} if y else {})}
+        write_json(os.path.join(states, f"{name}.json"), {"variants": variants})
+    for name in MODELED:
+        write_json(os.path.join(states, f"{name}.json"), {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+
     # formed parts: invisible, only the particles of breaking them
     for part, kinds in PARTS.items():
         for k, tex in kinds.items():
@@ -120,7 +199,7 @@ def write(repo):
         write_json(os.path.join(states, f"{part}.json"), {"variants": {f"kind={k}": {"model": f"{NS}:block/{part}_{k}"} for k in kinds}})
 
     # item models
-    for name in list(HEARTS) + OTHER:
+    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED:
         write_json(os.path.join(assets, f"models/item/{name}.json"), {"parent": f"{NS}:block/{name}"})
 
     # loot
@@ -128,7 +207,7 @@ def write(repo):
         return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{name}"}],
                                                        "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
     loot = os.path.join(data, "loot_table/blocks")
-    for name in list(HEARTS) + OTHER:
+    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED:
         write_json(os.path.join(loot, f"{name}.json"), self_drop(name))
     for part, kinds in PART_BLOCKS.items():
         write_json(os.path.join(loot, f"{part}.json"), {"type": "minecraft:block", "pools": [{
@@ -142,7 +221,7 @@ def write(repo):
     # pickaxe tag
     pickaxe = os.path.join(res, "data/minecraft/tags/block/mineable/pickaxe.json")
     tag = json.load(open(pickaxe, encoding="utf-8"))
-    for name in list(HEARTS) + OTHER + list(PARTS):
+    for name in list(HEARTS) + OTHER + MODEL_HEARTS + MODELED + list(PARTS):
         if f"{NS}:{name}" not in tag["values"]:
             tag["values"].append(f"{NS}:{name}")
     write_json(pickaxe, tag)
@@ -150,7 +229,8 @@ def write(repo):
     for lang, names in NAMES.items():
         path = os.path.join(assets, f"lang/{lang}.json")
         current = json.load(open(path, encoding="utf-8"))
-        for key in [k for k in current if k.startswith("gui.frostescalation.melter.") and k not in names]:
+        for key in [k for k in current if (k.startswith("gui.frostescalation.melter.") or k.startswith("gui.frostescalation.weather."))
+                    and k not in names]:
             del current[key]
         current.update(names)
         write_json(path, current)
@@ -162,5 +242,6 @@ if __name__ == "__main__":
     SM.save_textures(repo)
     gui = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     SG.melter().save(os.path.join(gui, "snow_melter.png"))
+    SG.weather().save(os.path.join(gui, "weather_station.png"))
     write(repo)
     print("ok")

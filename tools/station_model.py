@@ -32,6 +32,8 @@ SNOW = "minecraft:block/snow"
 WARM = (1.25, 0.62, 0.26)
 R = C.RAMP
 MELTER_OFFSET, MELTER_SCALE = (16.0, 16.0, 16.0), 2.0
+WEATHER_OFFSET, WEATHER_SCALE = (16.0, 16.0, 0.0), 3.0
+PART_OFFSET = (-8.0, 0.0, -8.0)
 
 
 def put(name, c):
@@ -286,11 +288,106 @@ def textures():
     lit = front.copy()
     lit.paste(glow, (0, 0), glow)
     T["heart_front_on"] = put("melter_heart_front_on", lit)
+    # ---- weather station
+    en, gr = R["enamel"], R["steel"]
+    # cream enamel cabinet panel: dark outline, lit top-left, four screw heads
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, en[2])
+    bevel(c, 1, 1, 14, 14, en, 5, outline=False)
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        c.px(x, y, en[2])
+    T["enamel"] = put("ws_enamel", c)
+
+    # dark trim (plinth, desk top)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, so[3])
+    c.fill(0, 0, 15, 1, so[5])
+    c.fill(0, 14, 15, 15, so[1])
+    T["trim"] = put("ws_trim", c)
+
+    # CRT screen: dark green glass, grid, a bright curve, an amber "now" line - the glowing version is the same picture
+    def screen(lit):
+        c = Canvas(16, 16)
+        g = [(8, 24, 14), (12, 40, 22), (20, 70, 36), (60, 200, 90), (150, 250, 170)]
+        base = g[1] if lit else (14, 24, 18)
+        c.fill(0, 0, 15, 15, base)
+        for k in (4, 8, 12):
+            for t in range(16):
+                c.px(t, k, g[2] if lit else (20, 32, 24))
+                c.px(k, t, g[2] if lit else (20, 32, 24))
+        pts = [(0, 11), (2, 10), (4, 10), (6, 8), (8, 6), (10, 7), (12, 5), (14, 4), (15, 4)]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            for t in range(x1 - x0 + 1):
+                y = y0 + (y1 - y0) * t // max(1, x1 - x0)
+                c.px(x0 + t, y, g[4] if lit else (40, 70, 48))
+        if lit:
+            for t in range(16):
+                c.px(3, t, (240, 190, 80))
+        return c
+    T["screen"] = put("ws_screen", screen(False))
+    T["screen_glow"] = put("ws_screen_glow", screen(True))
+
+    # barograph paper: cream with a purple ink trace
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, en[6])
+    for y in (3, 7, 11):
+        c.fill(0, y, 15, y, en[5])
+    for x in range(16):
+        c.px(x, 8 + int(2 * math.sin(x / 2.5)), (120, 60, 160))
+    T["paper"] = put("ws_paper", c)
+
+    # steel pole seen from the side
+    c = Canvas(16, 16)
+    for x in range(16):
+        k = x / 15
+        c.fill(x, 0, x, 15, gr[5] if k < 0.2 else (gr[4] if k < 0.5 else (gr[3] if k < 0.8 else gr[2])))
+    T["pole"] = put("ws_pole", c)
+
+    # white louvres of the instrument shelter: slats with a shadow under each
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, en[7])
+    for y in range(1, 16, 3):
+        c.fill(0, y, 15, y, en[4])
+        c.fill(0, y + 1, 15, y + 1, en[5])
+    c.fill(0, 0, 0, 15, en[5])
+    c.fill(15, 0, 15, 15, en[3])
+    T["louver"] = put("ws_louver", c)
+
+    # white painted boards (shelter roof)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, en[6])
+    for x in (0, 5, 10, 15):
+        c.fill(x, 0, x, 15, en[4])
+    c.fill(0, 15, 15, 15, en[3])
+    T["roof"] = put("ws_roof", c)
+
+    # red aviation lamp (drawn full bright)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, (200, 30, 20))
+    c.fill(3, 3, 12, 12, (255, 80, 60))
+    c.fill(5, 5, 9, 9, (255, 200, 180))
+    T["lamp"] = put("ws_lamp", c)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, (90, 20, 16))
+    c.fill(3, 3, 12, 12, (130, 32, 26))
+    T["lamp_off"] = put("ws_lamp_off", c)
+
+    # black anemometer cup and the red vane fin
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, so[2])
+    c.fill(0, 0, 15, 3, so[4])
+    c.fill(2, 5, 13, 13, so[0])
+    T["cup"] = put("ws_cup", c)
+    c = Canvas(16, 16)
+    c.fill(0, 0, 15, 15, R["fire"][2])
+    c.fill(0, 0, 15, 2, R["fire"][4])
+    c.fill(0, 13, 15, 15, R["fire"][1])
+    T["fin"] = put("ws_fin", c)
     return T
 
 
 TEX = textures()
-OFF = {TEX["door_glow"]: None}
+OFF = {TEX["door_glow"]: None, TEX["screen_glow"]: TEX["screen"], TEX["lamp"]: TEX["lamp_off"]}
 
 
 class GameSink(C.ModelSink):
@@ -301,6 +398,9 @@ class GameSink(C.ModelSink):
             self.main.extend(model["elements"])
             return
         for el in model["elements"]:
+            dark = {f: dict(spec, texture=OFF[spec["texture"]]) for f, spec in el["faces"].items() if OFF.get(spec["texture"])}
+            if dark:
+                self.main.append(dict(el, faces=dark))
             g = dict(el, shade=False)
             if "rotation" not in el:
                 g["from"] = [v - 0.05 for v in el["from"]]
@@ -368,13 +468,160 @@ def melter(sc, lit=True, snow=0.6, water=0.5):
             emissive=True)
 
 
+# ------------------------------------------------------------------ the weather station, 3 x 2, a mast 5 high
+
+def console(sc, ox=0.0, oz=0.0, lit=True):
+    """The console (heart): an enamel cabinet with two dials, a screen housing, a barograph drum and a key."""
+    T = TEX
+    X, Z = (lambda v: ox + v), (lambda v: oz + v)
+    box(sc, (X(1), 0, Z(1)), (X(15), 1.5, Z(15)), T["trim"], mode="fit")
+    box(sc, (X(1.5), 1.5, Z(1.5)), (X(14.5), 11, Z(14.5)), T["enamel"], mode="fit")
+    for gx in (3, 9):
+        box(sc, (X(gx), 5.5, Z(1.0)), (X(gx + 4), 9.5, Z(1.5)), {"north": T["gauge"], "side": T["band"]}, faces=("north", "east", "west", "up", "down"), mode="fit")
+    box(sc, (X(5), 2.5, Z(1.1)), (X(11), 4, Z(1.5)), T["brass"], mode="fit")
+    box(sc, (X(1), 11, Z(1)), (X(15), 12, Z(15)), T["trim"], mode="fit")
+    box(sc, (X(2), 12, Z(6)), (X(14), 21, Z(14)), T["enamel"], mode="fit")
+    box(sc, (X(1.6), 20.5, Z(5.6)), (X(14.4), 21.5, Z(14.4)), T["trim"], mode="fit")
+    box(sc, (X(3.5), 13.5, Z(5.9)), (X(12.5), 19.5, Z(6)), T["screen"], faces=("north",), mode="fit")
+    if lit:
+        box(sc, (X(3.5), 13.5, Z(5.85)), (X(12.5), 19.5, Z(5.85)), T["screen_glow"], faces=("north",), mode="fit", emissive=True)
+    octo(sc, "x", (13.6, Z(3.2)), X(2.5), X(8), 3.4, T["paper"], end0=T["band"], end1=T["band"], seg=5.5)
+    box(sc, (X(2.5), 12, Z(2.5)), (X(3.2), 13, Z(4)), T["band"], mode="fit")
+    box(sc, (X(10), 12, Z(2)), (X(13.5), 12.8, Z(4.5)), T["trim"], mode="fit")
+    box(sc, (X(10.8), 12.8, Z(2.6)), (X(12.8), 13.5, Z(3.4)), T["brass"], mode="fit")
+
+
+def weather(sc, lit=True, parts=False):
+    """The console at x 16..32, z 0..16 (the heart's centre at (24, 8)); the mast at (24, 24); the snow gauge west of it,
+    the instrument shelter east. parts=True also draws the moving parts in a fixed pose (pictures only)."""
+    T = TEX
+    console(sc, 16, 0, lit)
+    # the mast: a flange, a thin steel pole with bands and step bolts, a side arm for the vane, a hub on top, a lamp
+    box(sc, (20, 0, 20), (28, 1.5, 28), T["angle"], mode="fit")
+    octo(sc, "y", (24, 24), 1.5, 76, 3.4, T["pole"], seg=9.3)
+    for y in (16, 32, 48, 64):
+        octo(sc, "y", (24, 24), y, y + 1.2, 4.4, T["band"], seg=1.2)
+    for k, y in enumerate(range(6, 62, 7)):
+        if k % 2 == 0:
+            box(sc, (25.6, y, 23.5), (27.6, y + 0.8, 24.5), T["band"], mode="fit")
+        else:
+            box(sc, (20.4, y, 23.5), (22.4, y + 0.8, 24.5), T["band"], mode="fit")
+    box(sc, (25.5, 67, 23.4), (31.5, 68.2, 24.6), T["pole"], mode="fit")
+    box(sc, (30.9, 66, 23.5), (31.9, 70, 24.5), T["band"], mode="fit")
+    octo(sc, "y", (24, 24), 76, 77.5, 3, T["band"], seg=1.5)
+    box(sc, (23, 81, 23), (25, 83, 25), T["lamp"], mode="fit", emissive=lit)
+    box(sc, (23.4, 79, 23.4), (24.6, 81, 24.6), T["pole"], mode="fit")
+    if lit:
+        sc.add_light((24, 82, 24), (1.0, 0.25, 0.2), 30)
+    # the instrument shelter: four legs, a louvred box, a white roof, a brass latch
+    for lx, lz in ((34, 18), (45, 18), (34, 29), (45, 29)):
+        box(sc, (lx, 0, lz), (lx + 1.2, 9, lz + 1.2), T["roof"], mode="fit")
+    box(sc, (33, 9, 17), (47, 21, 31), {"side": T["louver"], "up": T["roof"], "down": T["roof"]}, mode="fit")
+    box(sc, (32.4, 21, 16.4), (47.6, 22.6, 31.6), T["roof"], mode="fit")
+    box(sc, (44.5, 14, 16.6), (45.5, 16, 17), T["brass"], mode="fit")
+    # the snow gauge: a post, a steel cylinder, a flared wind shield, a funnel lip
+    box(sc, (7.2, 0, 23.2), (8.8, 8, 24.8), T["pole"], mode="fit")
+    octo(sc, "y", (8, 24), 8, 16, 5, T["pole"], seg=8)
+    octo(sc, "y", (8, 24), 15.2, 16.4, 11, T["band"], seg=1.2)
+    octo(sc, "y", (8, 24), 16, 17, 6.2, T["angle"], seg=1)
+    for sx, sz in ((3.6, 24), (12.4, 24), (8, 19.6), (8, 28.4)):
+        box(sc, (sx - 0.4, 11, sz - 0.4), (sx + 0.4, 15.4, sz + 0.4), T["band"], mode="fit")
+    if parts:
+        for el in cups_elements():
+            el = dict(el, **{"from": [el["from"][0] + 24, el["from"][1] + 77.5, el["from"][2] + 24],
+                             "to": [el["to"][0] + 24, el["to"][1] + 77.5, el["to"][2] + 24]})
+            sc.add({"elements": [el]})
+        for el in vane_elements():
+            el = dict(el, **{"from": [el["from"][0] + 31.4, el["from"][1] + 70, el["from"][2] + 24],
+                             "to": [el["to"][0] + 31.4, el["to"][1] + 70, el["to"][2] + 24]})
+            if "rotation" in el:
+                o = el["rotation"]["origin"]
+                el["rotation"] = dict(el["rotation"], origin=[o[0] + 31.4, o[1] + 70, o[2] + 24])
+            sc.add({"elements": [el]})
+
+
+def _els(fn):
+    sink = C.ModelSink()
+    fn(sink)
+    return sink.main
+
+
+def cups_elements():
+    """Four cups on a cross, around (0, 0, 0): a hub, thin arms, black cups (the renderer spins it with the wind)."""
+    T = TEX
+
+    def build(sc):
+        octo(sc, "y", (0, 0), 0, 2.2, 2.4, T["band"], seg=2.2)
+        box(sc, (-8, 1, -0.3), (8, 1.6, 0.3), T["band"], mode="fit")
+        box(sc, (-0.3, 1, -8), (0.3, 1.6, 8), T["band"], mode="fit")
+        for cx, cz in ((8, 0), (-8, 0), (0, 8), (0, -8)):
+            box(sc, (cx - 1.5, 0, cz - 1.5), (cx + 1.5, 2.8, cz + 1.5), T["cup"], mode="fit")
+    return _els(build)
+
+
+def vane_elements():
+    """The wind vane on its pivot at (0, 0, 0): an arrow along +x with a red fin at the tail."""
+    T = TEX
+
+    def build(sc):
+        box(sc, (-0.4, -2, -0.4), (0.4, 1.5, 0.4), T["band"], mode="fit")
+        box(sc, (-7, 0.4, -0.35), (6, 1.1, 0.35), T["pole"], mode="fit")
+        box(sc, (5.2, -0.4, -0.3), (7.2, 1.6, 0.3), T["band"], mode="fit", rot=("z", 45, (6.2, 0.6, 0)))
+        box(sc, (-7.5, -1.6, -0.2), (-3.5, 2.8, 0.2), T["fin"], mode="fit")
+    return _els(build)
+
+
+def block_model(elements, particle):
+    """A loose block model from elements already in 0..16 block pixels."""
+    return C.model_json(elements, (0, 0, 0), 1.0, particle)
+
+
+def loose_blocks():
+    """Models of the weather station's loose blocks (what the player places before forming)."""
+    T = TEX
+    out = {}
+
+    def mast(sc):
+        box(sc, (6, 0, 6), (10, 16, 10), T["pole"], mode="fit")
+        box(sc, (5.5, 7, 5.5), (10.5, 8.2, 10.5), T["band"], mode="fit")
+        box(sc, (10, 11, 7.5), (12, 11.8, 8.5), T["band"], mode="fit")
+    out["weather_mast"] = block_model(_els(mast), T["pole"])
+
+    def anemometer(sc):
+        box(sc, (6.5, 0, 6.5), (9.5, 6, 9.5), T["pole"], mode="fit")
+        for el in cups_elements():
+            sc.add({"elements": [dict(el, **{"from": [el["from"][0] + 8, el["from"][1] + 6, el["from"][2] + 8],
+                                             "to": [el["to"][0] + 8, el["to"][1] + 6, el["to"][2] + 8]})]})
+    out["anemometer"] = block_model(_els(anemometer), T["cup"])
+
+    def shelter(sc):
+        for lx, lz in ((2, 2), (12.8, 2), (2, 12.8), (12.8, 12.8)):
+            box(sc, (lx, 0, lz), (lx + 1.2, 5, lz + 1.2), T["roof"], mode="fit")
+        box(sc, (1.5, 5, 1.5), (14.5, 14, 14.5), {"side": T["louver"], "up": T["roof"], "down": T["roof"]}, mode="fit")
+        box(sc, (1, 14, 1), (15, 15, 15), T["roof"], mode="fit")
+    out["instrument_shelter"] = block_model(_els(shelter), T["roof"])
+
+    def gauge(sc):
+        box(sc, (7.2, 0, 7.2), (8.8, 7, 8.8), T["pole"], mode="fit")
+        box(sc, (5.5, 7, 5.5), (10.5, 14, 10.5), T["pole"], mode="fit")
+        box(sc, (4, 13, 4), (12, 14, 12), T["band"], mode="fit")
+        box(sc, (5, 14, 5), (11, 15, 11), T["angle"], mode="fit")
+    out["snow_gauge"] = block_model(_els(gauge), T["pole"])
+
+    def heart(sc):
+        console(sc, 0, 0, lit=False)
+    out["weather_station"] = block_model(_els(heart), T["enamel"])
+    return out
+
+
 # ------------------------------------------------------------------ writing and previews
 
 def write_models(repo):
     out = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/models/block/station")
     os.makedirs(out, exist_ok=True)
     stats = {}
-    for name, fn, offset, scale, particle in (("snow_melter", melter, MELTER_OFFSET, MELTER_SCALE, TEX["copper"]),):
+    for name, fn, offset, scale, particle in (("snow_melter", melter, MELTER_OFFSET, MELTER_SCALE, TEX["copper"]),
+                                              ("weather_station", weather, WEATHER_OFFSET, WEATHER_SCALE, TEX["enamel"])):
         sink = GameSink()
         fn(sink, lit=True)
         for suffix, elements in (("", sink.main), ("_glow", sink.glow)):
@@ -383,6 +630,17 @@ def write_models(repo):
                 json.dump(model, fh, separators=(",", ":"))
                 fh.write("\n")
             stats[name + suffix] = len(elements)
+    for name, els in (("weather_cups", cups_elements()), ("weather_vane", vane_elements())):
+        model = C.model_json(els, PART_OFFSET, 1.0, TEX["band"])
+        with open(os.path.join(out, f"{name}.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(model, fh, separators=(",", ":"))
+            fh.write("\n")
+        stats[name] = len(els)
+    blocks = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/models/block")
+    for name, model in loose_blocks().items():
+        with open(os.path.join(blocks, f"{name}.json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(model, fh, separators=(",", ":"))
+            fh.write("\n")
     return stats
 
 
@@ -394,10 +652,22 @@ def save_textures(repo):
             img.save(os.path.join(out, key[len(NS):] + ".png"))
 
 
-def preview(out_dir):
+def preview(out_dir, what=("melter", "weather")):
     import furnace_preview as FP
     from model_render import Scene
     os.makedirs(out_dir, exist_ok=True)
+    if "weather" in what:
+        for tag, ambient, bg, yaw in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255), -34),
+                                      ("day", (0.95, 0.97, 1.0), (170, 196, 226, 255), -34),
+                                      ("back", (0.95, 0.97, 1.0), (170, 196, 226, 255), 146)):
+            sc = Scene(C.resolver())
+            C.ground(sc, -24, 80, -24, 64)
+            weather(sc, lit=True, parts=True)
+            img = sc.render(760, 900, yaw=yaw, pitch=20, scale=6.4, center=(24, 40, 16), ambient=ambient, background=bg)
+            img = FP.bloom(img, sc.last_glow) if tag == "night" else img.convert("RGB")
+            img.save(os.path.join(out_dir, f"weather_{tag}.png"))
+    if "melter" not in what:
+        return
     for tag, ambient, bg, yaw in (("night", (0.36, 0.42, 0.58), (17, 23, 38, 255), -34),
                                   ("day", (0.95, 0.97, 1.0), (170, 196, 226, 255), -34),
                                   ("back", (0.95, 0.97, 1.0), (170, 196, 226, 255), 146)):

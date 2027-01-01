@@ -102,6 +102,30 @@ def melter():
     return w.img
 
 
+MOON = ["..xxx..", ".xxx...", "xxx....", "xxx....", "xxx....", ".xxx...", "..xxx.."]
+WIND = ["xxxxxx..", "......x.", "xxxxx.x.", ".....x..", "xxxxxxx.", ".......x", "xxxxx..x", "......x."]
+
+
+def weather():
+    """Weather station: 176 x 124, no inventory. A strip of the coming 24 hours (x 16..159, y 19..29: 6 px an hour),
+    the air as a curve under it (x 16..159, y 36..89), now and the countdowns at the bottom (y 95..118)."""
+    w = G.Win(176, 124, (6, 15, 169, 119))
+    d = w.d
+    w.trough(16, 19, 144, 11)
+    for h in range(0, 25, 6):
+        x = 16 + h * 6
+        d.line((x, 31, x, 33), fill="#8e877c")
+    w.trough(16, 36, 144, 54)
+    # bottom: compass for the wind, the snowflake and the moon of the countdowns
+    d.ellipse((96, 96, 118, 118), fill="#15110f", outline="#3d352e")
+    for a, (dx, dy) in ((0, (0, -9)), (1, (9, 0)), (2, (0, 9)), (3, (-9, 0))):
+        d.point((107 + dx, 107 + dy), fill="#8e877c")
+    d.point((107, 98), fill="#c9461c")
+    w.sprite(124, 98, G.FLAKE, {"x": "#8fd0f2"})
+    w.sprite(124, 110, MOON, {"x": "#c9a0f0"})
+    return w.img
+
+
 def preview(img, out_dir, name):
     os.makedirs(out_dir, exist_ok=True)
     img.crop((0, 0, 176, 166)).resize((176 * 3, 166 * 3), Image.NEAREST).save(os.path.join(out_dir, name + "_x3.png"))
@@ -117,10 +141,11 @@ def main():
     repo = args[0] if args else os.path.dirname(HERE)
     gui = os.path.join(repo, "mods/frost-escalation/src/main/resources/assets/frostescalation/textures/gui")
     os.makedirs(gui, exist_ok=True)
-    img = melter()
-    img.save(os.path.join(gui, "snow_melter.png"))
-    if out:
-        preview(img, out, "snow_melter")
+    for name, fn in (("snow_melter", melter), ("weather_station", weather)):
+        img = fn()
+        img.save(os.path.join(gui, f"{name}.png"))
+        if out:
+            preview(img, out, name)
     print("ok")
 
 
