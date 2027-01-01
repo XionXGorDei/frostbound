@@ -62,17 +62,20 @@ public abstract class MachinePartBlock<K extends Enum<K> & StringRepresentable &
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        HeatSourceBlockEntity source = sourceOf(level, pos);
-        if (source != null) source.open((ServerPlayer) player);
+        if (machineOf(level, pos) instanceof FormedMachine machine) machine.open((ServerPlayer) player);
         return InteractionResult.CONSUME;
     }
 
     @Nullable
     public HeatSourceBlockEntity sourceOf(Level level, BlockPos pos) {
+        return machineOf(level, pos) instanceof HeatSourceBlockEntity source ? source : null;
+    }
+
+    /** The block entity of the formed heart this part belongs to. */
+    @Nullable
+    public BlockEntity machineOf(Level level, BlockPos pos) {
         BlockPos heart = multiblock().findHeart(level, pos);
-        if (heart == null) return null;
-        BlockEntity be = level.getBlockEntity(heart);
-        return be instanceof HeatSourceBlockEntity source ? source : null;
+        return heart == null ? null : level.getBlockEntity(heart);
     }
 
     @Override

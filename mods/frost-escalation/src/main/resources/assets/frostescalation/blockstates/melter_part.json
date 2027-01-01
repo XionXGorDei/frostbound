@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "kind=firebrick": {
+      "model": "frostescalation:block/melter_part_firebrick"
+    },
+    "kind=grate": {
+      "model": "frostescalation:block/melter_part_grate"
+    },
+    "kind=tank": {
+      "model": "frostescalation:block/melter_part_tank"
+    },
+    "kind=hopper": {
+      "model": "frostescalation:block/melter_part_hopper"
+    }
+  }
+}

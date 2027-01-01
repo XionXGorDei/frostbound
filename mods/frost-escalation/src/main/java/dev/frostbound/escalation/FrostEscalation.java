@@ -58,6 +58,7 @@ public final class FrostEscalation {
         dev.frostbound.escalation.furnace.Furnaces.register(modBus, container);
         dev.frostbound.escalation.heating.Heating.register(modBus, container);
         dev.frostbound.escalation.greenhouse.Greenhouses.register(modBus, container);
+        dev.frostbound.escalation.station.Stations.register(modBus, container);
         WinterVillagers.register(modBus, container);
 
         NeoForge.EVENT_BUS.register(DayTicker.class);
@@ -75,6 +76,7 @@ public final class FrostEscalation {
             dev.frostbound.escalation.client.underfrost.UnderfrostClient.init(modBus);
             dev.frostbound.escalation.client.furnace.FurnaceClient.init(modBus);
             dev.frostbound.escalation.client.heating.HeatingClient.init(modBus);
+            dev.frostbound.escalation.client.station.StationClient.init(modBus);
         }
     }
 

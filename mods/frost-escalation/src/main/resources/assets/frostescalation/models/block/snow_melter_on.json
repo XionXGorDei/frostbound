@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "frostescalation:block/station/melter_heart_front_on",
+    "side": "frostescalation:block/furnace_firebrick",
+    "top": "frostescalation:block/furnace_firebrick"
+  }
+}

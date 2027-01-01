@@ -1,0 +1,1 @@
+{"textures":{"t0":"frostescalation:block/station/melter_door_glow","particle":"frostescalation:block/station/melter_copper"},"elements":[{"from":[0.475,-7.025,-8.45],"to":[7.525,-1.475,-8.4],"faces":{"north":{"texture":"#t0","uv":[0,0,16,16]}},"shade":false}]}

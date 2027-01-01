@@ -37,6 +37,10 @@
     "frostescalation:climate_controller",
     "frostescalation:grow_lamp",
     "frostescalation:sprinkler",
-    "frostescalation:humidifier"
+    "frostescalation:humidifier",
+    "frostescalation:snow_melter",
+    "frostescalation:melter_tank",
+    "frostescalation:melter_hopper",
+    "frostescalation:melter_part"
   ]
 }

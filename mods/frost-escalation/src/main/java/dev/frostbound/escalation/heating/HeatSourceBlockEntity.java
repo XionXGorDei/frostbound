@@ -37,7 +37,7 @@ import net.minecraft.world.phys.AABB;
  * heat they take, adds what the pipes lose on the way, gives all of it when it can and shares what it has when it
  * cannot ("по нужде": the coldest rooms want most), and pays for what it gave (fuel, energy).
  */
-public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuProvider {
+public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuProvider, FormedMachine {
     public static final int CHIPS = 24;
     public static final int DATA_COUNT = 8 + CHIPS + 4;
     public static final int NO_ROOM = Short.MIN_VALUE;
@@ -144,6 +144,7 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
         return getBlockState().getValue(MachineHeartBlock.FORMED);
     }
 
+    @Override
     public int tier() {
         return tier;
     }
@@ -173,7 +174,8 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
     /** World positions of its heat outlets, where the heat main starts. */
     public abstract List<BlockPos> outlets();
 
-    void onFormed() {
+    @Override
+    public void onFormed() {
         scanTimer = 0;
         ticks = 19;
     }
@@ -221,6 +223,7 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
 
     // ------------------------------------------------------------------ the player
 
+    @Override
     public void open(ServerPlayer player) {
         player.openMenu(this, buf -> buf.writeBlockPos(worldPosition));
     }
@@ -258,9 +261,11 @@ public abstract class HeatSourceBlockEntity extends BlockEntity implements MenuP
         return network;
     }
 
+    @Override
     public void dropContents(Level level, BlockPos pos) {}
 
     /** The machine is gone or taken apart: its own room and body warm nobody. */
+    @Override
     public void forget() {
         if (level != null) FurnaceRooms.remove(level, worldPosition);
     }

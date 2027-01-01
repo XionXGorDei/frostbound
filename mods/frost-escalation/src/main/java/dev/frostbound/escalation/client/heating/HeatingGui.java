@@ -13,21 +13,21 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Mth;
 
 /** Drawing pieces shared by the boiler and reactor windows: numbers, the gauge needle, the radiator chips. */
-final class HeatingGui {
-    static final int TEXT = 0xF2E6CF, ORANGE = 0xF59A3A, RED = 0xF07A62, BLUE = 0x8FD0F2, BRASS_DARK = 0x3B2614;
+public final class HeatingGui {
+    public static final int TEXT = 0xF2E6CF, ORANGE = 0xF59A3A, RED = 0xF07A62, BLUE = 0x8FD0F2, BRASS_DARK = 0x3B2614;
 
     private HeatingGui() {}
 
-    static String signed(double c) {
+    public static String signed(double c) {
         long r = Math.round(c);
         return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r) + "°";
     }
 
-    static String fmt(double c) {
+    public static String fmt(double c) {
         return String.format(Locale.ROOT, "%+.1f", c);
     }
 
-    static boolean inside(int x, int y, int rx, int ry, int w, int h) {
+    public static boolean inside(int x, int y, int rx, int ry, int w, int h) {
         return x >= rx && x < rx + w && y >= ry && y < ry + h;
     }
 

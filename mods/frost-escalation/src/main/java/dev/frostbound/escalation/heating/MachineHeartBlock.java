@@ -38,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Controller of a multiblock heat source (the boiler, the thaw reactor). Clicked with an empty hand while the blocks
+ * Controller of a multiblock machine (the boiler, the thaw reactor, the snow melter...). Clicked with an empty hand while the blocks
  * around it are right, it forms the machine; otherwise it shows ghosts of what is missing. Formed, it opens the window.
  */
 public abstract class MachineHeartBlock extends BaseEntityBlock {
@@ -102,7 +102,7 @@ public abstract class MachineHeartBlock extends BaseEntityBlock {
 
     public void click(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         if (state.getValue(FORMED)) {
-            if (level.getBlockEntity(pos) instanceof HeatSourceBlockEntity source) source.open(player);
+            if (level.getBlockEntity(pos) instanceof FormedMachine machine) machine.open(player);
             return;
         }
         Direction facing = state.getValue(FACING);
@@ -114,7 +114,7 @@ public abstract class MachineHeartBlock extends BaseEntityBlock {
             BlockPos c = multiblock().centre(pos, facing);
             level.sendParticles(ParticleTypes.CLOUD, c.getX() + 0.5, c.getY() + 1.5, c.getZ() + 0.5, 40, 1.8, 1.4, 1.8, 0.02);
             player.displayClientMessage(Component.translatable(formedMessage()).withStyle(ChatFormatting.GOLD), true);
-            if (level.getBlockEntity(pos) instanceof HeatSourceBlockEntity source) source.onFormed();
+            if (level.getBlockEntity(pos) instanceof FormedMachine machine) machine.onFormed();
             return;
         }
         PacketDistributor.sendToPlayer(player, MachineGhostsPayload.of(problems, 200));
@@ -135,9 +135,9 @@ public abstract class MachineHeartBlock extends BaseEntityBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {
-            if (level.getBlockEntity(pos) instanceof HeatSourceBlockEntity source) {
-                source.dropContents(level, pos);
-                source.forget();
+            if (level.getBlockEntity(pos) instanceof FormedMachine machine) {
+                machine.dropContents(level, pos);
+                machine.forget();
             }
             if (state.getValue(FORMED)) multiblock().unform(level, pos, state.getValue(FACING), pos);
         }
