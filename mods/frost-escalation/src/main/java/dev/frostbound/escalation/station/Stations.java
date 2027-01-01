@@ -11,6 +11,7 @@ import dev.frostbound.escalation.FrostEscalation;
 import dev.frostbound.escalation.heating.MachineHeartBlock;
 import dev.frostbound.escalation.heating.MachineHeartItem;
 import dev.frostbound.escalation.heating.Multiblock;
+import dev.frostbound.escalation.heating.MultiblockGuide;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -196,6 +197,10 @@ public final class Stations {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
+        MultiblockGuide.add(MELTER_PATTERN, MELTER_HEART, "snow_melter", 1);
+        MultiblockGuide.add(WEATHER_PATTERN, WEATHER_HEART, "weather_station", 1);
+        MultiblockGuide.add(RadioKind::guide, RADIO_HEART, "radio_station", 2);
+        MultiblockGuide.add(PANEL_PATTERN, PANEL_HEART, "control_panel", 3);
         modBus.addListener(Stations::addToTabs);
         modBus.addListener(Stations::capabilities);
         NeoForge.EVENT_BUS.addListener(Stations::commands);

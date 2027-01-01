@@ -5,9 +5,11 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import dev.frostbound.escalation.heating.Multiblock;
+import dev.frostbound.escalation.heating.MultiblockGuide;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Blocks of the radio mast. The radio station (HEART) in front; behind it the mast footing with at least six mast
@@ -57,5 +59,17 @@ public enum RadioKind implements StringRepresentable, Multiblock.Kind {
         list.add(new Multiblock.Entry<>(new BlockPos(3, 0, 1), ANCHOR));
         list.add(new Multiblock.Entry<>(new BlockPos(0, 0, 4), ANCHOR));
         return list;
+    }
+
+    /** The mast as the JEI page draws it: the pattern with the sections in their bands, and the antenna the station checks apart. */
+    public static List<MultiblockGuide.Part> guide() {
+        List<MultiblockGuide.Part> parts = new ArrayList<>();
+        for (Multiblock.Entry<RadioKind> e : pattern()) {
+            BlockState state = e.kind().block().defaultBlockState();
+            if (e.kind() == SECTION) state = state.setValue(MastSectionBlock.RED, Math.floorMod(e.local().getY(), 2) == 0);
+            parts.add(new MultiblockGuide.Part(e.local(), state));
+        }
+        parts.add(new MultiblockGuide.Part(new BlockPos(0, MIN_SECTIONS + 1, 1), Stations.MAST_ANTENNA.get()));
+        return parts;
     }
 }

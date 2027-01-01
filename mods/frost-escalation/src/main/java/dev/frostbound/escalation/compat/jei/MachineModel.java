@@ -84,7 +84,7 @@ final class MachineModel {
         for (MultiblockGuide.Part p : parts) {
             int layer = ys.headSet(p.local().getY()).size() + 1;
             boolean isHeart = p.block() == heart && p.local().equals(BlockPos.ZERO);
-            placed.add(new Placed(p.local().getX(), p.local().getY(), p.local().getZ(), p.block().defaultBlockState(), layer, isHeart));
+            placed.add(new Placed(p.local().getX(), p.local().getY(), p.local().getZ(), p.state(), layer, isHeart));
             if (!isHeart) counts.computeIfAbsent(p.block(), b -> new int[layerY.length])[layer - 1]++;
         }
         blocks = List.copyOf(placed);
