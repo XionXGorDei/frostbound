@@ -650,8 +650,8 @@ hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
 metafile = true
 
 [[files]]
-file = "mods/frostescalation-0.12.0.jar"
-hash = "5b449b6c2e2fc9bae18b8987318afa5bcc4dc86dc630e09800ad75493685eecb"
+file = "mods/frostescalation-0.13.0.jar"
+hash = "c584d442975ed65f0d65fa3d4b0a9cf7fefb7cc2736c37f9d00e20b9e5b3ef4d"
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
