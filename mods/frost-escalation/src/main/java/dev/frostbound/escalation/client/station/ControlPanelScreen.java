@@ -102,8 +102,8 @@ public class ControlPanelScreen extends AbstractContainerScreen<ControlMenu> {
             if (HeatingGui.inside(mouseX - x, mouseY - y, LIST_X, LIST_Y + r * ROW, 182, ROW)) g.fill(x + 9, ry + 1, x + 190, ry + ROW, 0xFF2A2420);
             glyph(g, x + 11, ry + 3, type(k));
             int value = Mth.clamp(field(k, 3), 0, 100);
-            g.fill(x + 104, ry + 4, x + 152, ry + 8, 0xFF15110F);
-            if (value > 0) g.fill(x + 104, ry + 4, x + 104 + 48 * value / 100, ry + 8, ALERT[alert(k)]);
+            g.fill(x + 98, ry + 4, x + 140, ry + 8, 0xFF15110F);
+            if (value > 0) g.fill(x + 98, ry + 4, x + 98 + 42 * value / 100, ry + 8, ALERT[alert(k)]);
             int a = alert(k);
             g.fill(x + 184, ry + 4, x + 188, ry + 8, ALERT[a]);
         }
@@ -146,11 +146,11 @@ public class ControlPanelScreen extends AbstractContainerScreen<ControlMenu> {
             int k = list.get(scroll + r);
             int ry = LIST_Y + r * ROW + 2;
             Component name = Component.translatable("gui.frostescalation.panel.type." + type(k));
-            g.drawString(font, font.plainSubstrByWidth(name.getString(), 80), 20, ry, HeatingGui.TEXT, false);
+            g.drawString(font, font.plainSubstrByWidth(name.getString(), 74), 20, ry, HeatingGui.TEXT, false);
             int dx = field(k, 1), dz = field(k, 2);
             int dist = (int) Math.round(Math.sqrt((double) dx * dx + (double) dz * dz));
             String where = Component.translatable("gui.frostescalation.panel.m", dist).getString() + " " + arrow(dx, dz);
-            g.drawString(font, where, 156, ry, 0xB0A898, false);
+            g.drawString(font, where, 180 - font.width(where), ry, 0xB0A898, false);
         }
     }
 

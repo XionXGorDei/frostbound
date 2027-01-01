@@ -253,13 +253,10 @@ public class RadioBlockEntity extends BlockEntity implements MenuProvider, Forme
         trader.setDespawnDelay(StationConfig.RADIO_CARAVAN_STAY.get());
         trader.setWanderTarget(worldPosition);
         server.addFreshEntity(trader);
+        // like the vanilla spawner: into the world first, then on the trader's lead
         for (int k = 0; k < 2; k++) {
-            TraderLlama llama = EntityType.TRADER_LLAMA.create(server);
-            if (llama == null) continue;
-            llama.moveTo(spot.getX() + 0.5 + (k == 0 ? 1.5 : -1.5), spot.getY(), spot.getZ() + 0.5, 0, 0);
-            llama.finalizeSpawn(server, server.getCurrentDifficultyAt(spot), MobSpawnType.EVENT, null);
-            llama.setLeashedTo(trader, true);
-            server.addFreshEntity(llama);
+            TraderLlama llama = EntityType.TRADER_LLAMA.spawn(server, spot, MobSpawnType.EVENT);
+            if (llama != null) llama.setLeashedTo(trader, true);
         }
         lastCaravan = server.getGameTime();
         setChanged();
