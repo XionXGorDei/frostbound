@@ -144,6 +144,8 @@ public final class Heating {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
+        MultiblockGuide.add(BOILER_PATTERN, BOILER_HEART, "boiler", 2);
+        MultiblockGuide.add(REACTOR_PATTERN, REACTOR_CONTROLLER, "reactor", 3);
         modBus.addListener(Heating::addToTabs);
         modBus.addListener(Heating::capabilities);
         modBus.addListener(Heating::payloads);

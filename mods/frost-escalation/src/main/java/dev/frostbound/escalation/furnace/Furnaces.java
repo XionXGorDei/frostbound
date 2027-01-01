@@ -3,6 +3,7 @@ package dev.frostbound.escalation.furnace;
 import com.mojang.serialization.Codec;
 
 import dev.frostbound.escalation.FrostEscalation;
+import dev.frostbound.escalation.heating.MultiblockGuide;
 import dev.frostbound.escalation.net.FurnaceGhostsPayload;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -99,6 +100,7 @@ public final class Furnaces {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         COMPONENTS.register(modBus);
+        MultiblockGuide.add(FurnacePattern.ENTRIES, FurnacePattern.Entry::local, e -> e.kind().block(), HEART, "settlement_furnace", 1);
         modBus.addListener(Furnaces::addToTabs);
         modBus.addListener(Furnaces::capabilities);
         modBus.addListener(Furnaces::payloads);

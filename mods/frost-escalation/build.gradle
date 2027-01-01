@@ -38,6 +38,16 @@ repositories {
         }
         filter { includeGroup "maven.modrinth" }
     }
+    // JEI's own maven: its API to compile against and the full JEI for dev runs.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "BlameJared"
+                url = "https://maven.blamejared.com"
+            }
+        }
+        filter { includeGroup "mezz.jei" }
+    }
 }
 
 base {
@@ -143,12 +153,16 @@ dependencies {
         localRuntime "maven.modrinth:cold-sweat:LTu4f6QB"
     }
 
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // JEI 19.76.1.484 (the jar of pack/mods/jei.pw.toml): the "Multiblocks" page. Compile only against its API: the mod
+    // runs without JEI, JEI itself loads compat.jei.FrostJeiPlugin when it is there.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:19.76.1.484"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:19.76.1.484"
+    // -PwithJei puts JEI into the dev runs too (runClient, runClientTest), to look at the page: the pack's own files,
+    // JEI and the MezzConfig library it needs (pack/mods/mezzconfig.pw.toml).
+    if (project.hasProperty('withJei')) {
+        localRuntime "maven.modrinth:jei:Eynzc0hl"
+        localRuntime "maven.modrinth:mezzconfig:SRjy4ICI"
+    }
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
