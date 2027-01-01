@@ -300,9 +300,9 @@ def radiator_model(models):
         # the pipe joins at the back
         {"from": [6, 6, 15], "to": [10, 10, 16], "faces": {f: {"texture": "#pipe"} for f in ("south", "east", "west", "up", "down")}},
     ]
-    write_json(os.path.join(models, "radiator.json"), {"textures": {"fins": H + "radiator", "side": H + "radiator_side",
-                                                                    "pipe": H + "copper_pipe", "particle": H + "radiator"},
-                                                       "elements": els})
+    write_json(os.path.join(models, "radiator.json"), C.item_model({"textures": {"fins": H + "radiator", "side": H + "radiator_side",
+                                                                                 "pipe": H + "copper_pipe", "particle": H + "radiator"},
+                                                                    "elements": els}))
 
 
 def write(repo):

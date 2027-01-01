@@ -525,3 +525,35 @@ def model_json(elements, offset, scale, particle):
     tex_map = {v: k for k, v in textures.items()}
     tex_map["particle"] = particle
     return {"textures": tex_map, "elements": out}
+
+
+def item_model(model):
+    """A block model that is also its item: the vanilla block transforms (hand, ground, frame, a 3/4 icon) instead of
+    none, which drew the item a whole block big in the hand and its back flat in a slot. A model that sticks out of
+    its block gets an icon scaled down and centred to fit the slot, as a full block fits it."""
+    model = dict(model, parent="minecraft:block/block")
+    els = model.get("elements", [])
+    if not els:
+        return model
+    # the gui transform: 30 degrees down, 225 around, 0.625; the slot is 16 px and a full block takes 14.1 x 15.7
+    ax, ay = math.radians(30), math.radians(225)
+    rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+    ry = np.array([[math.cos(ay), 0, math.sin(ay)], [0, 1, 0], [-math.sin(ay), 0, math.cos(ay)]])
+    rot = rx @ ry
+    pts = []
+    for e in els:
+        lo, hi = e["from"], e["to"]
+        for cx in (lo[0], hi[0]):
+            for cy in (lo[1], hi[1]):
+                for cz in (lo[2], hi[2]):
+                    pts.append(rot @ ((np.array([cx, cy, cz]) - 8) * 0.625))
+    pts = np.array(pts)
+    x0, y0 = pts[:, 0].min(), pts[:, 1].min()
+    x1, y1 = pts[:, 0].max(), pts[:, 1].max()
+    if x0 >= -8.2 and x1 <= 8.2 and y0 >= -8.2 and y1 <= 8.2:
+        return model
+    k = min(1.0, 15.7 / (y1 - y0), 15.5 / (x1 - x0))
+    model["display"] = {"gui": {"rotation": [30, 225, 0],
+                                "translation": [round(-(x0 + x1) / 2 * k, 2) + 0.0, round(-(y0 + y1) / 2 * k, 2) + 0.0, 0],
+                                "scale": [round(0.625 * k, 3)] * 3}}
+    return model

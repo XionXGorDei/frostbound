@@ -826,8 +826,21 @@ def vane_elements():
 
 
 def block_model(elements, particle):
-    """A loose block model from elements already in 0..16 block pixels."""
-    return C.model_json(elements, (0, 0, 0), 1.0, particle)
+    """A loose block model from elements already in 0..16 block pixels, with the transforms of its item."""
+    return C.item_model(C.model_json(elements, (0, 0, 0), 1.0, particle))
+
+
+def _lowered(elements, dy):
+    """Elements moved down by dy pixels: a part drawn over the block below, stored in its own block above it."""
+    out = []
+    for el in elements:
+        e = dict(el, **{"from": [el["from"][0], el["from"][1] - dy, el["from"][2]],
+                        "to": [el["to"][0], el["to"][1] - dy, el["to"][2]]})
+        if el.get("rotation"):
+            o = el["rotation"]["origin"]
+            e["rotation"] = dict(el["rotation"], origin=[o[0], o[1] - dy, o[2]])
+        out.append(e)
+    return out
 
 
 def loose_blocks():
@@ -887,7 +900,8 @@ def loose_blocks():
             el["neoforge_data"] = {"block_light": 15, "sky_light": 15}
     out["mast_antenna"] = ant
     out["panel_desk"] = block_model(_els(lambda sc: desk(sc, 0, 16)), T["graphite"])
-    out["panel_screen"] = block_model(_els(lambda sc: monitor(sc, 0, lit=False)), T["graphite"])
+    # the monitor stands on the desk below: its stand reaches down onto the desk top
+    out["panel_screen"] = block_model(_lowered(_els(lambda sc: monitor(sc, 0, lit=False)), 16), T["graphite"])
     out["control_panel"] = block_model(_els(lambda sc: desk(sc, 0, 16, stick=True)), T["graphite"])
     return out
 

@@ -151,29 +151,29 @@ def write(repo):
     states = os.path.join(assets, "blockstates")
     glow = {"neoforge_data": {"block_light": 15, "sky_light": 15}}
 
-    write_json(os.path.join(models, "climate_controller.json"), {
+    write_json(os.path.join(models, "climate_controller.json"), C.item_model({
         "textures": {"front": H + "climate_controller", "side": H + "brass_band", "particle": H + "brass_band"},
-        "elements": [box([2, 2, 12], [14, 14, 16], dict(all_faces("#side", ("north",)), north={"texture": "#front"}))]})
-    write_json(os.path.join(models, "grow_lamp.json"), {
+        "elements": [box([2, 2, 12], [14, 14, 16], dict(all_faces("#side", ("north",)), north={"texture": "#front"}))]}))
+    write_json(os.path.join(models, "grow_lamp.json"), C.item_model({
         "textures": {"glow": H + "grow_lamp_glow", "metal": H + "copper_pipe", "particle": H + "grow_lamp_glow"},
         "elements": [box([7, 9, 7], [9, 16, 9], all_faces("#metal", ("down",))),
                      box([4, 8, 4], [12, 10, 12], all_faces("#metal")),
-                     box([3, 4, 3], [13, 8, 13], all_faces("#glow"), glow)]})
-    write_json(os.path.join(models, "sprinkler.json"), {
+                     box([3, 4, 3], [13, 8, 13], all_faces("#glow"), glow)]}))
+    write_json(os.path.join(models, "sprinkler.json"), C.item_model({
         "textures": {"head": "minecraft:block/cut_copper", "pipe": H + "copper_pipe", "particle": "minecraft:block/cut_copper"},
         "elements": [box([7, 10, 7], [9, 16, 9], all_faces("#pipe", ("down",))),
                      box([4, 7, 4], [12, 10, 12], all_faces("#head")),
-                     box([7, 5, 7], [9, 7, 9], all_faces("#pipe"))]})
+                     box([7, 5, 7], [9, 7, 9], all_faces("#pipe"))]}))
     for drying in (False, True):
         side = H + ("humidifier_side_drying" if drying else "humidifier_side")
-        write_json(os.path.join(models, "humidifier" + ("_drying" if drying else "") + ".json"), {
+        write_json(os.path.join(models, "humidifier" + ("_drying" if drying else "") + ".json"), C.item_model({
             "textures": {"side": side, "top": H + "humidifier_top", "bottom": "minecraft:block/cut_copper", "particle": side},
             "elements": [box([1, 0, 1], [15, 13, 15], {"north": {"texture": "#side"}, "south": {"texture": "#side"},
                                                      "east": {"texture": "#side"}, "west": {"texture": "#side"},
                                                      "down": {"texture": "#bottom"}, "up": {"texture": "#top"}}),
                          box([3, 13, 3], [13, 15, 13], {"north": {"texture": "#bottom"}, "south": {"texture": "#bottom"},
                                                        "east": {"texture": "#bottom"}, "west": {"texture": "#bottom"},
-                                                       "up": {"texture": "#top"}})]})
+                                                       "up": {"texture": "#top"}})]}))
 
     write_json(os.path.join(states, "climate_controller.json"), {"variants": {
         f"facing={f}": {"model": f"{NS}:block/climate_controller", **({"y": y} if y else {})} for f, y in FACINGS.items()}})

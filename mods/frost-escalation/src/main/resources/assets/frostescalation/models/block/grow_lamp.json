@@ -102,5 +102,6 @@
         "sky_light": 15
       }
     }
-  ]
+  ],
+  "parent": "minecraft:block/block"
 }
