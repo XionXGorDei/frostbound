@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "red=true": {
+      "model": "frostescalation:block/mast_section_red"
+    },
+    "red=false": {
+      "model": "frostescalation:block/mast_section_white"
+    }
+  }
+}

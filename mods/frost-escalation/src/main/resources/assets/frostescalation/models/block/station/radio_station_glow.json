@@ -1,0 +1,1 @@
+{"textures":{"t0":"frostescalation:block/station/rd_front_glow","particle":"frostescalation:block/station/rd_olive"},"elements":[{"from":[11.4833,-2.1833,1.9667],"to":[15.1833,0.6833,2.0],"faces":{"north":{"texture":"#t0","uv":[0,0,16,16]}},"shade":false}]}

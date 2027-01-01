@@ -25,6 +25,11 @@ public final class OutsideTemperature {
         return provider.celsius(level, pos) + FurnaceWeather.outsideOffset(level);
     }
 
+    /** The air now without the weather offsets (blizzard, Frost Night): for the weather station's forecast. */
+    public static double base(ServerLevel level, BlockPos pos) {
+        return provider.celsius(level, pos);
+    }
+
     /** Snowy plains (0.0) about -15 C, plains (0.8) about +9 C; a few degrees warmer at noon. */
     private static double fromBiome(ServerLevel level, BlockPos pos) {
         double base = (level.getBiome(pos).value().getBaseTemperature() - 0.5) * 30.0;

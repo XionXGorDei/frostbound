@@ -13,6 +13,8 @@ public class WorldDays extends SavedData {
     private long onlineTicks;
     private Epoch lastAnnouncedEpoch = Epoch.FIRST_SNOW;
     private int blizzardTicks;
+    private long nextBlizzardAt = -1;
+    private int nextBlizzardLength;
     private long nextNightDay = -1;
     private long warnedNightDay = -1;
     private boolean nightActive;
@@ -32,6 +34,8 @@ public class WorldDays extends SavedData {
         int epoch = tag.getInt("lastEpoch");
         data.lastAnnouncedEpoch = Epoch.values()[Math.min(Math.max(epoch, 0), Epoch.values().length - 1)];
         data.blizzardTicks = tag.getInt("blizzardTicks");
+        data.nextBlizzardAt = tag.contains("nextBlizzardAt") ? tag.getLong("nextBlizzardAt") : -1;
+        data.nextBlizzardLength = tag.getInt("nextBlizzardLength");
         data.nextNightDay = tag.contains("nextNightDay") ? tag.getLong("nextNightDay") : -1;
         data.warnedNightDay = tag.contains("warnedNightDay") ? tag.getLong("warnedNightDay") : -1;
         data.nightActive = tag.getBoolean("nightActive");
@@ -47,6 +51,8 @@ public class WorldDays extends SavedData {
         tag.putLong("onlineTicks", onlineTicks);
         tag.putInt("lastEpoch", lastAnnouncedEpoch.ordinal());
         tag.putInt("blizzardTicks", blizzardTicks);
+        tag.putLong("nextBlizzardAt", nextBlizzardAt);
+        tag.putInt("nextBlizzardLength", nextBlizzardLength);
         tag.putLong("nextNightDay", nextNightDay);
         tag.putLong("warnedNightDay", warnedNightDay);
         tag.putBoolean("nightActive", nightActive);
@@ -91,6 +97,21 @@ public class WorldDays extends SavedData {
 
     public void setBlizzardTicks(int ticks) {
         blizzardTicks = Math.max(ticks, 0);
+        setDirty();
+    }
+
+    /** Overworld game time the next blizzard is due at (rolled ahead so the weather station can forecast it), -1 if none. */
+    public long nextBlizzardAt() {
+        return nextBlizzardAt;
+    }
+
+    public int nextBlizzardLength() {
+        return nextBlizzardLength;
+    }
+
+    public void scheduleBlizzard(long at, int length) {
+        nextBlizzardAt = at;
+        nextBlizzardLength = length;
         setDirty();
     }
 

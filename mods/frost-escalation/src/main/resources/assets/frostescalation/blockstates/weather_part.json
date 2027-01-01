@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "kind=mast": {
+      "model": "frostescalation:block/weather_part_mast"
+    },
+    "kind=anemometer": {
+      "model": "frostescalation:block/weather_part_anemometer"
+    },
+    "kind=shelter": {
+      "model": "frostescalation:block/weather_part_shelter"
+    },
+    "kind=gauge": {
+      "model": "frostescalation:block/weather_part_gauge"
+    }
+  }
+}

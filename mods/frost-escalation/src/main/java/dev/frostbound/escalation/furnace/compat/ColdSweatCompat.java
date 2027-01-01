@@ -56,6 +56,28 @@ public final class ColdSweatCompat {
         OutsideTemperature.use((level, pos) -> WorldHelper.getRoughTemperatureAt(level, pos) * C_PER_UNIT);
         // a greenhouse warmed by a hearth or boiler on hot fuel, before there is a settlement furnace
         HearthWarmth.use(ColdSweatCompat::hearthReaches, ColdSweatCompat::hearthsNear);
+        // the weather station's forecast follows Cold Sweat's curve of the day
+        dev.frostbound.escalation.station.WeatherForecast.use(ColdSweatCompat::dayCurve);
+    }
+
+    /** Cold Sweat's world air at a time of day: the biome's range blended by its time multiplier (cos between the
+     *  hottest and the coldest time of its config), in Celsius. */
+    private static double dayCurve(net.minecraft.server.level.ServerLevel level, BlockPos pos, long dayTime) {
+        var range = WorldHelper.getBiomeTemperatureRange(level, level.getBiome(pos));
+        double min = range.getFirst(), max = range.getSecond();
+        long hot = com.momosoftworks.coldsweat.config.ConfigSettings.HOTTEST_TIME.get();
+        long cold = com.momosoftworks.coldsweat.config.ConfigSettings.COLDEST_TIME.get();
+        double m;
+        if (hot == cold) {
+            m = 0;
+        } else {
+            long hotToCold = Math.floorMod(cold - hot, 24000L);
+            long since = Math.floorMod(dayTime - hot, 24000L);
+            double angle = since <= hotToCold ? (double) since / hotToCold * Math.PI
+                    : Math.PI + (double) (since - hotToCold) / (24000L - hotToCold) * Math.PI;
+            m = Math.cos(angle);
+        }
+        return (min + (max - min) * (m + 1) / 2) * C_PER_UNIT;
     }
 
     private static String hearthsNear(Level level, List<BlockPos> cells) {

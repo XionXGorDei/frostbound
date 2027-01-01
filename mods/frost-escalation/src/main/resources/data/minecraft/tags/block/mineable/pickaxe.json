@@ -37,6 +37,26 @@
     "frostescalation:climate_controller",
     "frostescalation:grow_lamp",
     "frostescalation:sprinkler",
-    "frostescalation:humidifier"
+    "frostescalation:humidifier",
+    "frostescalation:snow_melter",
+    "frostescalation:melter_tank",
+    "frostescalation:melter_hopper",
+    "frostescalation:melter_part",
+    "frostescalation:weather_station",
+    "frostescalation:weather_mast",
+    "frostescalation:anemometer",
+    "frostescalation:instrument_shelter",
+    "frostescalation:snow_gauge",
+    "frostescalation:weather_part",
+    "frostescalation:radio_station",
+    "frostescalation:mast_footing",
+    "frostescalation:mast_antenna",
+    "frostescalation:guy_anchor",
+    "frostescalation:mast_section",
+    "frostescalation:radio_part",
+    "frostescalation:control_panel",
+    "frostescalation:panel_desk",
+    "frostescalation:panel_screen",
+    "frostescalation:panel_part"
   ]
 }

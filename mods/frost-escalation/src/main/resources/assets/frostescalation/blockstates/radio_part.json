@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "kind=footing": {
+      "model": "frostescalation:block/radio_part_footing"
+    },
+    "kind=section": {
+      "model": "frostescalation:block/radio_part_section"
+    },
+    "kind=anchor": {
+      "model": "frostescalation:block/radio_part_anchor"
+    }
+  }
+}

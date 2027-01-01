@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:mast_footing",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:radio_part",
+                  "properties": {
+                    "kind": "footing"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:mast_section",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:radio_part",
+                  "properties": {
+                    "kind": "section"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:guy_anchor",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:radio_part",
+                  "properties": {
+                    "kind": "anchor"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

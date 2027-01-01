@@ -1,0 +1,72 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:weather_mast",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:weather_part",
+                  "properties": {
+                    "kind": "mast"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:anemometer",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:weather_part",
+                  "properties": {
+                    "kind": "anemometer"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:instrument_shelter",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:weather_part",
+                  "properties": {
+                    "kind": "shelter"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "frostescalation:snow_gauge",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "frostescalation:weather_part",
+                  "properties": {
+                    "kind": "gauge"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

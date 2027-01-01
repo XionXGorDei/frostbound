@@ -25,6 +25,11 @@ public final class Multiblock<K extends Enum<K> & StringRepresentable & Multiblo
     /** A block of the pattern; {@link #block()} is the loose block that is built and given back. */
     public interface Kind {
         Block block();
+
+        /** The block stays itself when the machine forms (drawn by its own model, like the sections of a radio mast). */
+        default boolean keepsBlock() {
+            return false;
+        }
     }
 
     public record Entry<K>(BlockPos local, K kind) {}
@@ -108,6 +113,7 @@ public final class Multiblock<K extends Enum<K> & StringRepresentable & Multiblo
         busy = true;
         try {
             for (Entry<K> e : entries) {
+                if (e.kind().keepsBlock()) continue;
                 BlockPos pos = toWorld(heartPos, facing, e.local());
                 level.setBlock(pos, part.get().defaultBlockState().setValue(kindProperty, e.kind()), Block.UPDATE_ALL);
             }
@@ -124,6 +130,7 @@ public final class Multiblock<K extends Enum<K> & StringRepresentable & Multiblo
         busy = true;
         try {
             for (Entry<K> e : entries) {
+                if (e.kind().keepsBlock()) continue;
                 BlockPos pos = toWorld(heartPos, facing, e.local());
                 if (pos.equals(removed)) continue;
                 BlockState state = level.getBlockState(pos);
